@@ -86,6 +86,26 @@ final List<RouteBase> routes = <RouteBase>[
   ),
 ];
 
+final GoRouter _router = GoRouter(
+  navigatorKey: ezRootNav,
+  initialLocation: homePath,
+  errorBuilder: (_, __) => const ErrorScreen(),
+  routes: <RouteBase>[
+    // Home
+    GoRoute(
+      path: homePath,
+      name: homeName,
+      pageBuilder: (BuildContext pbc, GoRouterState pbs) => ezPageBuilder(
+        configWatcher(pbc),
+        pbc,
+        pbs,
+        const HomeScreen(),
+      ),
+      routes: routes,
+    ),
+  ],
+);
+
 // Define the app //
 
 class LiminalLauncher extends StatelessWidget {
@@ -123,25 +143,7 @@ class _TheMagic extends StatelessWidget {
         locale: storedLocale,
         el10n: storedOUILang,
         appCache: LiminalCache(storedLocale, storedLang),
-        routerConfig: GoRouter(
-          navigatorKey: ezRootNav,
-          initialLocation: homePath,
-          errorBuilder: (_, __) => const ErrorScreen(),
-          routes: <RouteBase>[
-            // Home
-            GoRoute(
-              path: homePath,
-              name: homeName,
-              pageBuilder: (BuildContext pbc, GoRouterState pbs) => ezPageBuilder(
-                configWatcher(pbc),
-                pbc,
-                pbs,
-                const HomeScreen(),
-              ),
-              routes: routes,
-            ),
-          ],
-        ),
+        routerConfig: _router,
       );
 }
 
