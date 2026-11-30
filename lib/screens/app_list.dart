@@ -228,7 +228,7 @@ class _AppListScreenState extends State<AppListScreen> {
                   kid: Padding(
                     padding: EdgeInsets.only(top: config.spacing),
                     child: EzTextField(
-                      constraints: ezTextFieldConstraints(context, prop: 0.5),
+                      constraints: ezTextFieldConstraints(context, ratio: 0.5),
                       controller: searchControl,
                       hintText: l10n(config).gSearch,
                       onChanged: (_) => setState(() {}),
