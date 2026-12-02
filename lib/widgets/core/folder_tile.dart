@@ -16,6 +16,8 @@ import 'package:material_ui/material_ui.dart';
 
 //* Core Widget *//
 
+// TODO: fix re-order, then audit the others to see if they might share the issue
+
 class FolderTile extends StatefulWidget {
   final EzProvider config;
   final AppInfoProvider appInfo;
