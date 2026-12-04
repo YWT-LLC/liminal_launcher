@@ -68,7 +68,7 @@ class AppTile extends StatefulWidget {
           ((pos == null) != (hAlign == null)) && (hAlign == null) == (vAlign == null),
           'Provide pos OR (hAlign AND vAlign)',
         ),
-        super(key: ValueKey<String>('${app.id}-${state.index}')) {
+        super(key: ValueKey<String>('${app.package}-${state.index}')) {
     if (data != null) {
       _tp = data![0]; // Not used here; tracked so local updates don't clobber it
       _name = data![1];
@@ -472,18 +472,18 @@ List<Widget> _baseMC(
       ),
 
       // Show/hide
-      appInfo.hidden(config).contains(app.id)
+      appInfo.hidden(config).contains(app.package)
           ? EzMenuButton(
               config,
               label: l10n(config).mcShow,
               icon: EzIcon(config, Icons.visibility),
-              onPressed: () => appInfo.showApp(config, app.id),
+              onPressed: () => appInfo.showApp(config, app.package),
             )
           : EzMenuButton(
               config,
               label: l10n(config).mcHide,
               icon: EzIcon(config, Icons.visibility_off),
-              onPressed: () => appInfo.hideApp(config, context, app.id),
+              onPressed: () => appInfo.hideApp(config, context, app.package),
             ),
 
       // Banish
@@ -1209,7 +1209,7 @@ Future<void> editApp(
       await appInfo.updateApp(config,
           lane: lane,
           index: index,
-          id: app.id,
+          package: app.package,
           extra: _appEntry(
             tp: initConfig.tp,
             name: validateName(config, renameCon.text) == null
@@ -1233,7 +1233,7 @@ Future<void> editApp(
         config,
         lane: lane,
         index: index,
-        id: app.id,
+        package: app.package,
         extra: _appEntry(
           tp: initConfig.tp,
           name: app.label,

@@ -11,52 +11,41 @@ import 'package:material_ui/material_ui.dart';
 // App Info //
 
 class AppInfo {
-  final String _package;
-  final String _label;
-  String id;
+  final String package;
+  final String label;
   final Uint8List? icon;
-  final bool removable;
   final int installDate;
   final int packageSize;
+  final bool removable;
 
-  /// [Object] to store app information
-  /// Label, package, and icon
-  /// [AppInfo]s with == packages are ==
-  AppInfo({
-    required String package,
-    required String label,
+  const AppInfo({
+    required this.package,
+    required this.label,
     this.icon,
-    required this.removable,
     required this.installDate,
     required this.packageSize,
-  })  : _label = label,
-        _package = package,
-        id = package + idSplit + label;
+    required this.removable,
+  });
 
   factory AppInfo.fromMap(Map<String, dynamic> map) => AppInfo(
         package: map['package'] ?? nullAppPackage,
         label: map['label'] ?? nullAppLabel,
         icon: map['icon'],
-        removable: map['removable'] ?? false,
         installDate: map['installDate'] ?? 0,
         packageSize: map['packageSize'] ?? 0,
+        removable: map['removable'] ?? false,
       );
 
-  String get package => _package;
-
-  String get label => _label;
+  @override
+  int get hashCode => package.hashCode;
 
   @override
-  int get hashCode => id.hashCode;
-
-  @override
-  bool operator ==(Object other) => other is AppInfo && id == other.id;
+  bool operator ==(Object other) => other is AppInfo && package == other.package;
 
   @override
   String toString() => '''<AppInfo> {
-  package: $_package
-  label: $_label,
-  id: $id,
+  package: $package
+  label: $label,
   icon: ${icon == null ? 'null' : 'present'},
   removable: $removable,
   installDate: $installDate,
@@ -65,13 +54,13 @@ class AppInfo {
 }
 
 /// Helpful for creating [AppInfo] lists
-/// [nullAppLabel], [nullAppPackage], false, 0, 0
-final AppInfo nullApp = AppInfo(
+/// [nullAppLabel], [nullAppPackage], 0, 0, false
+const AppInfo nullApp = AppInfo(
   label: nullAppLabel,
   package: nullAppPackage,
-  removable: false,
   installDate: 0,
   packageSize: 0,
+  removable: false,
 );
 
 // List Config //

@@ -550,7 +550,7 @@ String _eventEntry({
       tp,
       size.value,
       isCalendar.toString(),
-      shareDest?.id ?? 'null',
+      shareDest?.package ?? 'null',
       useAppIcon?.toString() ?? 'null'
     ].join(configSplit);
 

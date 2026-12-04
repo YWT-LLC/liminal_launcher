@@ -31,7 +31,7 @@ class AppInfoProvider extends ChangeNotifier {
 
   AppInfoProvider(List<AppInfo> apps)
       : _apps = apps,
-        _appMap = <String, AppInfo>{for (AppInfo app in apps) app.id: app} {
+        _appMap = <String, AppInfo>{for (AppInfo app in apps) app.package: app} {
     // Build the matrices
     _darkHomeMatrix = _buildHomeMatrix(EzManager.get(darkHomeDataKey));
     _lightHomeMatrix = _buildHomeMatrix(EzManager.get(lightHomeDataKey));
@@ -75,7 +75,7 @@ class AppInfoProvider extends ChangeNotifier {
                     showCloseIcon: false,
                   ).closed;
                 }
-                await _clearHomeOf(null, app.id, true);
+                await _clearHomeOf(null, app.package, true);
               }
             }
             break;
@@ -88,7 +88,7 @@ class AppInfoProvider extends ChangeNotifier {
     final AppInfo installed = AppInfo.fromMap(appInfoMap);
 
     _apps.add(installed);
-    _appMap[installed.id] = installed;
+    _appMap[installed.package] = installed;
 
     sort(LSConfig.safeLookup(EzManager.get(listSortKey)), EzManager.get(ascListKey));
     notifyListeners();
@@ -209,16 +209,18 @@ class AppInfoProvider extends ChangeNotifier {
   Future<void> addApp(
     EzProvider config, {
     required int lane,
-    required String id,
+    required String package,
     required Future<void> Function() editNew,
   }) async {
     if (interlinked || config.isDark) {
-      _darkHomeMatrix[lane].add(<String>[id, defaultAppEntry(id.split(idSplit)[1])].join(idSplit));
+      _darkHomeMatrix[lane]
+          .add(<String>[package, defaultAppEntry(package.split(idSplit)[1])].join(idSplit));
       unawaited(_saveDarkMatrix(List<List<String>>.from(_darkHomeMatrix)));
     }
 
     if (interlinked || !config.isDark) {
-      _lightHomeMatrix[lane].add(<String>[id, defaultAppEntry(id.split(idSplit)[1])].join(idSplit));
+      _lightHomeMatrix[lane]
+          .add(<String>[package, defaultAppEntry(package.split(idSplit)[1])].join(idSplit));
       unawaited(_saveLightMatrix(List<List<String>>.from(_lightHomeMatrix)));
     }
 
@@ -511,16 +513,16 @@ class AppInfoProvider extends ChangeNotifier {
     EzProvider config, {
     required int lane,
     required int index,
-    required String id,
+    required String package,
     required String extra,
   }) async {
     if (interlinked || config.isDark) {
-      _darkHomeMatrix[lane][index] = <String>[id, extra].join(idSplit);
+      _darkHomeMatrix[lane][index] = <String>[package, extra].join(idSplit);
       unawaited(_saveDarkMatrix(List<List<String>>.from(_darkHomeMatrix)));
     }
 
     if (interlinked || !config.isDark) {
-      _lightHomeMatrix[lane][index] = <String>[id, extra].join(idSplit);
+      _lightHomeMatrix[lane][index] = <String>[package, extra].join(idSplit);
       unawaited(_saveLightMatrix(List<List<String>>.from(_lightHomeMatrix)));
     }
 
@@ -673,12 +675,12 @@ class AppInfoProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> hideApp(EzProvider config, BuildContext context, String id) async {
+  Future<void> hideApp(EzProvider config, BuildContext context, String package) async {
     bool? both;
 
     if (interlinked || config.isDark) {
-      if (_darkHidden.contains(id)) return;
-      final bool worthAsk = !interlinked && !_lightHidden.contains(id);
+      if (_darkHidden.contains(package)) return;
+      final bool worthAsk = !interlinked && !_lightHidden.contains(package);
 
       if (_darkHidden.isEmpty || worthAsk) {
         both = await showDialog(
@@ -708,7 +710,7 @@ class AppInfoProvider extends ChangeNotifier {
                       config,
                       text: config.ezL10n.gYes,
                       onPressed: () {
-                        _lightHidden.add(id);
+                        _lightHidden.add(package);
                         unawaited(
                             EzManager.setStringList(lightHiddenIDsKey, _lightHidden.toList()));
                         Navigator.of(dCon).pop(true);
@@ -721,13 +723,13 @@ class AppInfoProvider extends ChangeNotifier {
         );
       }
 
-      _darkHidden.add(id);
+      _darkHidden.add(package);
       unawaited(EzManager.setStringList(darkHiddenIDsKey, _darkHidden.toList()));
     }
 
     if (interlinked || !config.isDark) {
-      if (_lightHidden.contains(id)) return;
-      final bool worthAsk = !interlinked && !_darkHidden.contains(id);
+      if (_lightHidden.contains(package)) return;
+      final bool worthAsk = !interlinked && !_darkHidden.contains(package);
 
       if (worthAsk && context.mounted) {
         both = await showDialog(
@@ -756,7 +758,7 @@ class AppInfoProvider extends ChangeNotifier {
                 config,
                 text: config.ezL10n.gYes,
                 onPressed: () {
-                  _darkHidden.add(id);
+                  _darkHidden.add(package);
                   unawaited(EzManager.setStringList(darkHiddenIDsKey, _darkHidden.toList()));
                   Navigator.of(dCon).pop(true);
                 },
@@ -767,17 +769,17 @@ class AppInfoProvider extends ChangeNotifier {
         );
       }
 
-      _lightHidden.add(id);
+      _lightHidden.add(package);
       unawaited(EzManager.setStringList(lightHiddenIDsKey, _lightHidden.toList()));
     }
 
-    await _clearHomeOf(config, id, both ?? interlinked);
+    await _clearHomeOf(config, package, both ?? interlinked);
   }
 
-  Future<bool> showApp(EzProvider config, String id, {bool batch = false}) async {
+  Future<bool> showApp(EzProvider config, String package, {bool batch = false}) async {
     if (interlinked || config.isDark) {
-      if (!_darkHidden.contains(id)) return false;
-      final bool worthAsk = !batch && !interlinked && _lightHidden.contains(id);
+      if (!_darkHidden.contains(package)) return false;
+      final bool worthAsk = !batch && !interlinked && _lightHidden.contains(package);
 
       if (worthAsk && ezRootIsMounted) {
         await showDialog(
@@ -791,7 +793,7 @@ class AppInfoProvider extends ChangeNotifier {
                 config,
                 text: config.ezL10n.gYes,
                 onPressed: () {
-                  _lightHidden.remove(id);
+                  _lightHidden.remove(package);
                   unawaited(EzManager.setStringList(lightHiddenIDsKey, _lightHidden.toList()));
                 },
               ),
@@ -802,13 +804,13 @@ class AppInfoProvider extends ChangeNotifier {
         );
       }
 
-      _darkHidden.remove(id);
+      _darkHidden.remove(package);
       unawaited(EzManager.setStringList(darkHiddenIDsKey, _darkHidden.toList()));
     }
 
     if (interlinked || !config.isDark) {
-      if (!_lightHidden.contains(id)) return false;
-      final bool worthAsk = !batch && !interlinked && _darkHidden.contains(id);
+      if (!_lightHidden.contains(package)) return false;
+      final bool worthAsk = !batch && !interlinked && _darkHidden.contains(package);
 
       if (worthAsk && ezRootIsMounted && ezRootContext.mounted) {
         await showDialog(
@@ -822,7 +824,7 @@ class AppInfoProvider extends ChangeNotifier {
                 config,
                 text: config.ezL10n.gYes,
                 onPressed: () {
-                  _darkHidden.remove(id);
+                  _darkHidden.remove(package);
                   unawaited(EzManager.setStringList(darkHiddenIDsKey, _darkHidden.toList()));
                 },
               ),
@@ -833,7 +835,7 @@ class AppInfoProvider extends ChangeNotifier {
         );
       }
 
-      _lightHidden.remove(id);
+      _lightHidden.remove(package);
       unawaited(EzManager.setStringList(lightHiddenIDsKey, _lightHidden.toList()));
     }
 
@@ -888,17 +890,17 @@ class AppInfoProvider extends ChangeNotifier {
     switch (choice) {
       case curr:
         if (config.isDark) {
-          _darkBanished.add(app.id);
+          _darkBanished.add(app.package);
           unawaited(EzManager.setStringList(darkBanishIDsKey, _darkBanished.toList()));
         } else {
-          _lightBanished.add(app.id);
+          _lightBanished.add(app.package);
           unawaited(EzManager.setStringList(lightBanishIDsKey, _lightBanished.toList()));
         }
         break;
 
       case both:
-        _darkBanished.add(app.id);
-        _lightBanished.add(app.id);
+        _darkBanished.add(app.package);
+        _lightBanished.add(app.package);
         unawaited(EzManager.setStringList(darkBanishIDsKey, _darkBanished.toList()));
         unawaited(EzManager.setStringList(lightBanishIDsKey, _lightBanished.toList()));
         break;
@@ -907,7 +909,7 @@ class AppInfoProvider extends ChangeNotifier {
         return false;
     }
 
-    await _clearHomeOf(config, app.id, choice == both);
+    await _clearHomeOf(config, app.package, choice == both);
     return true;
   }
 
@@ -967,18 +969,18 @@ class AppInfoProvider extends ChangeNotifier {
     if (!batch) notifyListeners();
   }
 
-  Future<void> _clearHomeOf(EzProvider? config, String id, bool both) async {
+  Future<void> _clearHomeOf(EzProvider? config, String package, bool both) async {
     await ezNoTouch(config, () async {
       if (config == null || both || config.isDark) {
         final List<List<String>> copy = List<List<String>>.from(_darkHomeMatrix);
 
         if (config == null) {
-          if (_darkHidden.contains(id)) {
-            _darkHidden.remove(id);
+          if (_darkHidden.contains(package)) {
+            _darkHidden.remove(package);
             unawaited(EzManager.setStringList(darkHiddenIDsKey, _darkHidden.toList()));
           }
-          if (_darkBanished.contains(id)) {
-            _darkBanished.remove(id);
+          if (_darkBanished.contains(package)) {
+            _darkBanished.remove(package);
             unawaited(EzManager.setStringList(darkBanishIDsKey, _darkBanished.toList()));
           }
         }
@@ -992,7 +994,7 @@ class AppInfoProvider extends ChangeNotifier {
 
             switch (delim) {
               case idSplit:
-                if (item.startsWith(id)) _darkHomeMatrix[lane].removeAt(index);
+                if (item.startsWith(package)) _darkHomeMatrix[lane].removeAt(index);
                 break;
 
               case folderSplit:
@@ -1000,7 +1002,7 @@ class AppInfoProvider extends ChangeNotifier {
 
                 if (parts.length > 2) {
                   final List<String> keeping = List<String>.from(parts.sublist(2));
-                  keeping.removeWhere((String entry) => entry.startsWith(id));
+                  keeping.removeWhere((String entry) => entry.startsWith(package));
 
                   if (keeping.length != (parts.length - 2)) {
                     _darkHomeMatrix[lane][index] = <String>[
@@ -1026,12 +1028,12 @@ class AppInfoProvider extends ChangeNotifier {
         final List<List<String>> copy = List<List<String>>.from(_lightHomeMatrix);
 
         if (config == null) {
-          if (_lightHidden.contains(id)) {
-            _lightHidden.remove(id);
+          if (_lightHidden.contains(package)) {
+            _lightHidden.remove(package);
             unawaited(EzManager.setStringList(lightHiddenIDsKey, _lightHidden.toList()));
           }
-          if (_lightBanished.contains(id)) {
-            _lightBanished.remove(id);
+          if (_lightBanished.contains(package)) {
+            _lightBanished.remove(package);
             unawaited(EzManager.setStringList(lightBanishIDsKey, _lightBanished.toList()));
           }
         }
@@ -1045,7 +1047,7 @@ class AppInfoProvider extends ChangeNotifier {
 
             switch (delim) {
               case idSplit:
-                if (item.startsWith(id)) _lightHomeMatrix[lane].removeAt(index);
+                if (item.startsWith(package)) _lightHomeMatrix[lane].removeAt(index);
                 break;
 
               case folderSplit:
@@ -1053,7 +1055,7 @@ class AppInfoProvider extends ChangeNotifier {
 
                 if (parts.length > 2) {
                   final List<String> keeping = List<String>.from(parts.sublist(2));
-                  keeping.removeWhere((String entry) => entry.startsWith(id));
+                  keeping.removeWhere((String entry) => entry.startsWith(package));
 
                   if (keeping.length != (parts.length - 2)) {
                     _lightHomeMatrix[lane][index] = <String>[
@@ -1076,8 +1078,8 @@ class AppInfoProvider extends ChangeNotifier {
       }
 
       if (config == null) {
-        _apps.remove(_appMap[id]);
-        _appMap.remove(id);
+        _apps.remove(_appMap[package]);
+        _appMap.remove(package);
       }
     });
 

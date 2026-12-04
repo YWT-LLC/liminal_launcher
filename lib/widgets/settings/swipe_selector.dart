@@ -87,7 +87,7 @@ class _SwipeSelectorState extends State<SwipeSelector> {
                   return;
                 }
 
-                await EzManager.setString(widget._key, newApp.id);
+                await EzManager.setString(widget._key, newApp.package);
                 setState(() => app = newApp);
 
                 if (context.mounted) Navigator.of(context).pop();

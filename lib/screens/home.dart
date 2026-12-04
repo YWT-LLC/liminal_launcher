@@ -109,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
                       include: false,
                       onSelected: (AppInfo app) => appInfo.addApp(
                         config,
-                        id: app.id,
+                        package: app.package,
                         lane: lane,
                         editNew: () => editApp(
                           config,
@@ -523,7 +523,7 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
           tiles.add(
             marked.value == pos
                 ? ValueListenableBuilder<EdgeInsets>(
-                    key: ValueKey<String>('$lane-$index-${app.id}'),
+                    key: ValueKey<String>('$lane-$index-${app.package}'),
                     valueListenable: editTilePadding,
                     builder: (_, EdgeInsets padding, __) => Container(
                       padding: padding,
@@ -548,7 +548,7 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
                     ),
                   )
                 : Padding(
-                    key: ValueKey<String>('$lane-$index-${app.id}'),
+                    key: ValueKey<String>('$lane-$index-${app.package}'),
                     padding: tilePadding(config, data[0], editing),
                     child: AppTile(
                       config,

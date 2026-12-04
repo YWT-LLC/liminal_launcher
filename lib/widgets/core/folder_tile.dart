@@ -127,14 +127,14 @@ class _AppFolderState extends State<FolderTile> {
               children: <Widget>[
                 EzWrap(
                   children: widget.appList
-                      .map((String id) => widget.appInfo.appMap.containsKey(id)
+                      .map((String package) => widget.appInfo.appMap.containsKey(package)
                           ? ezWrap(
                               widget.config,
                               child: AppTile(
                                 widget.config,
                                 appInfo: widget.appInfo,
                                 state: state,
-                                app: widget.appInfo.appMap[id]!,
+                                app: widget.appInfo.appMap[package]!,
                                 location: AppLocation.folder,
                                 onSelected: (AppInfo app) async {
                                   Navigator.of(mCon).pop();
@@ -276,17 +276,6 @@ List<Widget> _menuChildren(
   required FolderConfig initConfig,
 }) =>
     <Widget>[
-      // Add apps
-      _EditFolder(
-        config,
-        appInfo,
-        pContext: context,
-        initConfig: initConfig,
-        lane: pos.lane,
-        index: pos.index,
-        appearance: false,
-      ),
-
       // Edit appearance
       _EditFolder(
         config,
@@ -296,6 +285,17 @@ List<Widget> _menuChildren(
         lane: pos.lane,
         index: pos.index,
         appearance: true,
+      ),
+
+      // Add apps
+      _EditFolder(
+        config,
+        appInfo,
+        pContext: context,
+        initConfig: initConfig,
+        lane: pos.lane,
+        index: pos.index,
+        appearance: false,
       ),
 
       // Dupe
@@ -990,8 +990,8 @@ Future<void> editFolder(
                               localContent: appsNotif,
                               listContent: <ListContent>{ListContent.hidden, ListContent.banished},
                               include: false,
-                              onSelected: (AppInfo app) async =>
-                                  appsNotif.value = List<String>.from(appsNotif.value)..add(app.id),
+                              onSelected: (AppInfo app) async => appsNotif.value =
+                                  List<String>.from(appsNotif.value)..add(app.package),
                               title: EzTextButton(
                                 config,
                                 onPressed: doNothing,
@@ -1011,20 +1011,20 @@ Future<void> editFolder(
                         ReorderableListView(
                           onReorderItem: (int oldIndex, int newIndex) {
                             if (oldIndex == newIndex) return;
-
                             final List<String> update = List<String>.from(apps);
+
                             final String element = update.removeAt(oldIndex);
                             update.insert(newIndex, element);
 
                             appsNotif.value = update;
                           },
                           children: apps
-                              .map((String id) {
-                                final AppInfo? app = appInfo.appMap[id];
+                              .map((String package) {
+                                final AppInfo? app = appInfo.appMap[package];
                                 if (app == null) return null;
 
                                 return InkWell(
-                                  key: ValueKey<String>(id),
+                                  key: ValueKey<String>(package),
                                   child: Container(
                                     width: double.infinity,
                                     padding: EdgeInsets.symmetric(vertical: config.spacing / 2),
@@ -1058,7 +1058,7 @@ Future<void> editFolder(
                                               icon: EzIcon(config, Icons.remove),
                                               tooltip: config.ezL10n.gRemove,
                                               onPressed: () => appsNotif.value =
-                                                  List<String>.from(apps)..remove(id),
+                                                  List<String>.from(apps)..remove(package),
                                             ),
                                           ],
                                         ),
@@ -1096,7 +1096,7 @@ Future<void> editFolder(
                                     },
                                     include: false,
                                     onSelected: (AppInfo app) async => appsNotif.value =
-                                        List<String>.from(appsNotif.value)..add(app.id),
+                                        List<String>.from(appsNotif.value)..add(app.package),
                                     title: EzTextButton(
                                       config,
                                       onPressed: doNothing,
@@ -1252,7 +1252,7 @@ class _EditFolder extends StatelessWidget {
             index: index,
             appearance: true,
           ),
-          label: l10n(config).gEdit,
+          label: l10n(config).fldAppearance,
           icon: EzIcon(config, Icons.edit),
         )
       : EzMenuButton(
@@ -1266,7 +1266,7 @@ class _EditFolder extends StatelessWidget {
             index: index,
             appearance: false,
           ),
-          label: l10n(config).gAdd,
-          icon: EzIcon(config, Icons.add),
+          label: l10n(config).fldApps,
+          icon: EzIcon(config, Icons.edit),
         );
 }
