@@ -8,8 +8,6 @@ import './export.dart';
 import 'package:open_ui/open_ui.dart';
 import 'package:flutter/foundation.dart';
 
-// TODO: triple check the kotlin before doing this
-
 // External //
 
 Future<void> migrateStoredData() async {
@@ -101,12 +99,8 @@ String _tileIdToPackage(String tile) {
       ].join(folderSplit);
 
     case widgetSplit:
-      // TODO: wtf?
-      final int bodyStart = tile.indexOf(widgetSplit) + widgetSplit.length;
-      final String head = tile.substring(0, bodyStart);
-      final String body = tile.substring(bodyStart);
-
-      return head + body.split(configSplit).map(_idToPackage).join(configSplit);
+      if (!tile.contains(idSplit)) return tile;
+      return tile.split(configSplit).map(_idToPackage).join(configSplit);
 
     default:
       return tile;
