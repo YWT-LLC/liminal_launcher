@@ -364,6 +364,7 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
       final List<_TutorialStep> steps = tutorialSteps();
       final _TutorialStep step = steps[tutorialStep!];
       final int position = tutorialStep! + 1;
+      final bool canExit = tile && tutorialStep == 0;
 
       // Keep the arrow inside the dialog, which has a min width of 280
       final double maxOffset = max(0, 140 - widget.config.marginVal - (widget.config.iconSize / 2));
@@ -383,6 +384,8 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
         nextMessage: '$position/${steps.length}\t>>',
         nextSemantics: l10n(widget.config).tutStep(position, steps.length),
         onNext: () => _nextTutorial(steps.length),
+        backMessage: canExit ? widget.config.ezL10n.gCancel : null,
+        onBack: canExit ? () => widget.completer.complete(null) : null,
       );
     }
 
