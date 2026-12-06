@@ -875,23 +875,23 @@ class LangFr extends Lang {
       'Utilisez ceci pour sélectionner rapidement une valeur basée sur vos paramètres de mise en page par défaut, ou sur la taille de votre écran.';
 
   @override
-  String get tutLeave => 'Leave now?';
+  String get tutLeave => 'Quitter maintenant ?';
 
   @override
   String get tutMove =>
-      'Utilisez ces boutons pour déplacer l\'espaceur vers le haut ou le bas de sa colonne.';
+      'Utilisez ces boutons pour déplacer l\'espaceur vers le haut ou le bas dans sa colonne.';
 
   @override
   String get tutMoveLanes =>
-      'Utilisez ces boutons pour déplacer l\'espaceur vers le haut/bas de sa colonne, ou vers la gauche/droite dans d\'autres colonnes.';
+      'Utilisez ces boutons pour déplacer l\'espaceur vers le haut/bas dans sa colonne, ou vers la gauche/droite dans d\'autres colonnes.';
 
   @override
   String get tutRepo1 =>
-      'Bienvenue dans votre premier repositionnement !\nTous les boutons seront désactivés jusqu\'à la fin du tutoriel.\nVoici comment tout fonctionne...\n\nUtilisez ceci pour choisir le côté à ajuster.\n\nUtilisez le curseur en bas pour modifier la valeur.';
+      'Bienvenue dans votre premier repositionnement !\n\nRemarque : le repositionnement sert à ajuster précisément la marge intérieure.\nLa marge intérieure par défaut peut être définie dans les paramètres de mise en page des boutons.\nSi vous voulez réorganiser votre écran, il est généralement préférable d\'utiliser des espaceurs et des colonnes.';
 
   @override
   String get tutRepo2 =>
-      'All the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.';
+      'Tous les boutons seront désactivés jusqu\'à la fin du tutoriel.\nVoici comment tout fonctionne...\n\nUtilisez ceci pour choisir le côté à ajuster.\n\nUtilisez le curseur en bas pour modifier la valeur.';
 
   @override
   String get tutSpacer =>

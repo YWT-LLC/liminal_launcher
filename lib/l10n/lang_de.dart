@@ -871,7 +871,7 @@ class LangDe extends Lang {
       'Wähle hiermit schnell einen Wert, der auf deinen Standard-Layouteinstellungen oder der Größe deines Bildschirms basiert.';
 
   @override
-  String get tutLeave => 'Leave now?';
+  String get tutLeave => 'Jetzt verlassen?';
 
   @override
   String get tutMove =>
@@ -883,11 +883,11 @@ class LangDe extends Lang {
 
   @override
   String get tutRepo1 =>
-      'Willkommen bei deiner ersten Neupositionierung!\nAlle Buttons sind deaktiviert, bis das Tutorial abgeschlossen ist.\nSo funktioniert alles...\n\nWähle hiermit, welche Seite angepasst werden soll.\n\nMit dem Schieberegler unten änderst du den Wert.';
+      'Willkommen bei deiner ersten Neupositionierung!\n\nHinweis: Neupositionieren ist für die Feinabstimmung des Innenabstands gedacht.\nDer Standard-Innenabstand kann in den Layout-Einstellungen der Buttons festgelegt werden.\nWenn du deinen Bildschirm neu anordnen möchtest, sind Abstandshalter und Spuren meist die bessere Wahl.';
 
   @override
   String get tutRepo2 =>
-      'All the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.';
+      'Alle Buttons sind deaktiviert, bis das Tutorial abgeschlossen ist.\nSo funktioniert alles...\n\nWähle hiermit, welche Seite angepasst werden soll.\n\nMit dem Schieberegler unten änderst du den Wert.';
 
   @override
   String get tutSpacer =>

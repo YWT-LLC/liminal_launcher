@@ -870,7 +870,7 @@ class LangEs extends Lang {
       'Usa esto para seleccionar rápidamente un valor basado en tus ajustes de diseño predeterminados o en el tamaño de tu pantalla.';
 
   @override
-  String get tutLeave => 'Leave now?';
+  String get tutLeave => '¿Salir ahora?';
 
   @override
   String get tutMove =>
@@ -882,11 +882,11 @@ class LangEs extends Lang {
 
   @override
   String get tutRepo1 =>
-      '¡Te damos la bienvenida a tu primer reposicionamiento!\nTodos los botones estarán desactivados hasta que completes el tutorial.\nAsí funciona todo...\n\nUsa esto para elegir qué lado ajustar.\n\nUsa el control deslizante de la parte inferior para cambiar el valor.';
+      '¡Te damos la bienvenida a tu primer reposicionamiento!\n\nNota: reposicionar sirve para ajustar el relleno con precisión.\nEl relleno predeterminado se puede configurar en los ajustes de disposición de los botones.\nSi quieres reorganizar tu pantalla, normalmente es mejor usar espaciadores y carriles.';
 
   @override
   String get tutRepo2 =>
-      'All the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.';
+      'Todos los botones estarán desactivados hasta que completes el tutorial.\nAsí funciona todo...\n\nUsa esto para elegir qué lado ajustar.\n\nUsa el control deslizante de la parte inferior para cambiar el valor.';
 
   @override
   String get tutSpacer =>
