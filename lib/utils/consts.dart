@@ -19,12 +19,12 @@ const String appName = 'Liminal Launcher';
 const String androidPackage = 'llc.ywt.liminal_launcher';
 
 /// Liminal Launcher [AppInfo]
-final AppInfo self = AppInfo(
+const AppInfo self = AppInfo(
   label: appName,
   package: androidPackage,
-  removable: false,
   installDate: 0,
   packageSize: 0,
+  removable: false,
 );
 
 /// Delay for home screen navigation when reaching the edge of a list
