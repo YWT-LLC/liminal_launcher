@@ -377,9 +377,9 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
           ),
         ),
         content: step.content,
-        acceptMessage: '$position/${steps.length}\t>>',
-        acceptSemantics: l10n(widget.config).tutStep(position, steps.length),
-        onAccept: () => _nextTutorial(steps.length),
+        nextMessage: '$position/${steps.length}\t>>',
+        nextSemantics: l10n(widget.config).tutStep(position, steps.length),
+        onNext: () => _nextTutorial(steps.length),
       );
     }
 
