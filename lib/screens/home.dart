@@ -110,6 +110,7 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
                       onSelected: (AppInfo app) => appInfo.addApp(
                         config,
                         package: app.package,
+                        name: app.label,
                         lane: lane,
                         editNew: () => editApp(
                           config,

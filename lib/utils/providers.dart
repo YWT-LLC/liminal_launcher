@@ -210,17 +210,16 @@ class AppInfoProvider extends ChangeNotifier {
     EzProvider config, {
     required int lane,
     required String package,
+    required String name,
     required Future<void> Function() editNew,
   }) async {
     if (interlinked || config.isDark) {
-      _darkHomeMatrix[lane]
-          .add(<String>[package, defaultAppEntry(package.split(idSplit)[1])].join(idSplit));
+      _darkHomeMatrix[lane].add(<String>[package, defaultAppEntry(name)].join(idSplit));
       unawaited(_saveDarkMatrix(List<List<String>>.from(_darkHomeMatrix)));
     }
 
     if (interlinked || !config.isDark) {
-      _lightHomeMatrix[lane]
-          .add(<String>[package, defaultAppEntry(package.split(idSplit)[1])].join(idSplit));
+      _lightHomeMatrix[lane].add(<String>[package, defaultAppEntry(name)].join(idSplit));
       unawaited(_saveLightMatrix(List<List<String>>.from(_lightHomeMatrix)));
     }
 
