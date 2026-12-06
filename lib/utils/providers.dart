@@ -419,10 +419,10 @@ class AppInfoProvider extends ChangeNotifier {
       switch (delim) {
         case idSplit:
           final List<String> bigParts = _darkHomeMatrix[lane][index].split(idSplit);
-          final List<String> lilParts = bigParts[2].split(configSplit);
+          final List<String> lilParts = bigParts[1].split(configSplit);
 
           lilParts[0] = entry;
-          bigParts[2] = lilParts.join(configSplit);
+          bigParts[1] = lilParts.join(configSplit);
           _darkHomeMatrix[lane][index] = bigParts.join(idSplit);
           break;
 
@@ -465,10 +465,10 @@ class AppInfoProvider extends ChangeNotifier {
       switch (delim) {
         case idSplit:
           final List<String> bigParts = _lightHomeMatrix[lane][index].split(idSplit);
-          final List<String> lilParts = bigParts[2].split(configSplit);
+          final List<String> lilParts = bigParts[1].split(configSplit);
 
           lilParts[0] = entry;
-          bigParts[2] = lilParts.join(configSplit);
+          bigParts[1] = lilParts.join(configSplit);
           _lightHomeMatrix[lane][index] = bigParts.join(idSplit);
           break;
 

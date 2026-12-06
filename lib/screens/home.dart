@@ -516,10 +516,10 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
         case idSplit:
           final List<String> items = entry.split(idSplit);
 
-          final AppInfo? app = appInfo.appMap[<String>[items[0], items[1]].join(idSplit)];
+          final AppInfo? app = appInfo.appMap[items[0]];
           if (app == null) continue;
 
-          final List<String> data = items[2].split(configSplit);
+          final List<String> data = items[1].split(configSplit);
 
           tiles.add(
             marked.value == pos

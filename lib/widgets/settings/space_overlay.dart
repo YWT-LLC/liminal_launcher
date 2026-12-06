@@ -91,7 +91,7 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
   late AxisDirection side = AxisDirection.up;
 
   late final List<String> paddingEntries = (switch (initDelim) {
-    idSplit => initData[2],
+    idSplit => initData[1],
     _ => initData[1],
   })
       .split(configSplit)[0]
@@ -164,7 +164,7 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
         tile = true;
 
         final List<String> paddingEntries = (switch (newDelim) {
-          idSplit => newData[2],
+          idSplit => newData[1],
           _ => newData[1],
         })
             .split(configSplit)[0]
