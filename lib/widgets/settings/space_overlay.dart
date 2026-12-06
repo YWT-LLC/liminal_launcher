@@ -68,6 +68,8 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
 
   // Shared
   bool showControls = true;
+  int? tutorialStep;
+
   double step = 1.0;
 
   int currLane = marked.value!.lane;
@@ -108,6 +110,33 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
 
   late double rBack = double.tryParse(paddingEntries[3]) ?? halfSpace;
   late double right = rBack;
+
+  // Define custom functions //
+
+  /// Start/resume tutorial
+  void _checkTutorial() {
+    if (tutorialStep != null) return;
+    if ((tile ? EzManager.get(shownRepoTutorialKey) : EzManager.get(shownSpacerTutorialKey)) ==
+        true) {
+      return;
+    }
+
+    showControls = true;
+    tutorialStep = 0;
+    setState(() {});
+  }
+
+  Future<void> _nextTutorial(int total) async {
+    if (tutorialStep == null) return;
+
+    if (tutorialStep! < total - 1) {
+      setState(() => tutorialStep = tutorialStep! + 1);
+      return;
+    }
+
+    await EzManager.setBool(tile ? shownRepoTutorialKey : shownSpacerTutorialKey, true);
+    setState(() => tutorialStep = null);
+  }
 
   // Init //
 
@@ -191,7 +220,7 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
       }
     });
 
-    if (mounted) setState(() {});
+    if (mounted) _checkTutorial();
   }
 
   @override
@@ -210,6 +239,7 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
     }
 
     marked.addListener(_newMark);
+    _checkTutorial();
   }
 
   @override
@@ -281,6 +311,74 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
       }
 
       setState(() {});
+    }
+
+    List<_TutorialStep> tutorialSteps() {
+      final double rowHeight = max(appIS, kMinInteractiveDimension);
+      final double rowOne = safeTop(context) + rowHeight;
+
+      // Distance between the center of each button in the first row
+      final double gap = (rowHeight + appIS) * (widget.config.isLTR ? 1 : -1);
+
+      return <_TutorialStep>[
+        // Slider select
+        _TutorialStep(
+          tile ? l10n(widget.config).tutSide : l10n(widget.config).tutAxis,
+          top: rowOne,
+          arrowOffset: -gap,
+        ),
+
+        // Key/quick values
+        _TutorialStep(l10n(widget.config).tutKey, top: rowOne),
+
+        // Edits
+        _TutorialStep(
+          tile ? l10n(widget.config).tutTileEdits : l10n(widget.config).tutSpacerEdits,
+          top: rowOne,
+          arrowOffset: gap,
+        ),
+
+        // Move (conditional)
+        if (!tile)
+          _TutorialStep(
+            numLanes > 1 ? l10n(widget.config).tutMoveLanes : l10n(widget.config).tutMove,
+            top: rowOne + rowHeight,
+          ),
+
+        // Show/hide
+        _TutorialStep(
+          l10n(widget.config).tutHide,
+          top: max(rowOne, widget.config.spacing + widget.config.iconSize),
+          arrow: standardFlow(widget.config) ? Icons.north_west : Icons.north_east,
+          arrowOffset: standardFlow(widget.config) ? -fullWidth : fullWidth,
+        ),
+      ];
+    }
+
+    Widget tutorial() {
+      final List<_TutorialStep> steps = tutorialSteps();
+      final _TutorialStep step = steps[tutorialStep!];
+      final int position = tutorialStep! + 1;
+
+      // Keep the arrow inside the dialog, which has a min width of 280
+      final double maxOffset = max(0, 140 - widget.config.marginVal - (widget.config.iconSize / 2));
+
+      return EzTutorial(
+        widget.config,
+        top: step.top,
+        left: 0,
+        right: 0,
+        title: Center(
+          child: Transform.translate(
+            offset: Offset(step.arrowOffset.clamp(-maxOffset, maxOffset), 0),
+            child: EzIcon(widget.config, step.arrow, fill: widget.config.onSurfaceFiller),
+          ),
+        ),
+        content: step.content,
+        acceptMessage: '$position/${steps.length}\t>>',
+        acceptSemantics: l10n(widget.config).tutStep(position, steps.length),
+        onAccept: () => _nextTutorial(steps.length),
+      );
     }
 
     // Return the build //
@@ -798,6 +896,13 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
                   ],
                 ),
               ),
+
+              // Tutorial (conditional) //
+              if (tutorialStep != null) ...<Widget>[
+                // So the mode can't change mid-tutorial
+                const Positioned.fill(child: AbsorbPointer()),
+                tutorial(),
+              ],
             ]),
           );
   }
@@ -852,5 +957,23 @@ Future<void> editSpacing(
             index: data.index,
             entry: data.entry,
           );
+  });
+}
+
+//* Tutorial *//
+
+class _TutorialStep {
+  final String content;
+  final double top;
+  final IconData arrow;
+
+  /// Horizontal distance from center
+  final double arrowOffset;
+
+  const _TutorialStep(
+    this.content, {
+    required this.top,
+    this.arrow = Icons.arrow_upward,
+    this.arrowOffset = 0,
   });
 }
