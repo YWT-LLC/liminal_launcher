@@ -62,7 +62,10 @@ const String listSortKey = 'listSort';
 const String ascListKey = 'ascList';
 const String wrapListKey = 'wrapList';
 
-/// Intro, ID lists, and sorting keys
+const String modelVersionKey = 'modelVersion';
+const int currModelVersion = 1;
+
+/// Behind the scenes keys, not to be reset
 const Map<String, Type> limBTSKeys = <String, Type>{
   // ID lists
   darkHomeDataKey: List<String>,
@@ -80,6 +83,9 @@ const Map<String, Type> limBTSKeys = <String, Type>{
   listSortKey: String,
   ascListKey: bool,
   wrapListKey: bool,
+
+  // "Schema"
+  modelVersionKey: int,
 };
 
 // List //
@@ -238,6 +244,9 @@ final Map<String, Object> liminalDefault = <String, Object>{
   listSortKey: ListSort.name.value,
   ascListKey: true,
   wrapListKey: false,
+
+  // "Schema"
+  modelVersionKey: 0,
 
   // List //
   // Home

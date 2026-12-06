@@ -170,6 +170,9 @@ void main() async {
     neverReset: neverResetPairs.keys.toSet(),
   );
 
+  // Handle major model changes
+  await migrateStoredData();
+
   // Run the app //
 
   final (Locale storedLocale, OUILang storedOUILang) = await ezStoredL10n();

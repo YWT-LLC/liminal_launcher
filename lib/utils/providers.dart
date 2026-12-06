@@ -394,6 +394,8 @@ class AppInfoProvider extends ChangeNotifier {
 
   Future<void> reloadFromStorage(EzProvider config) async {
     await ezNoTouch(config, () async {
+      await idToPackageAudit();
+
       _darkHidden = Set<String>.from(EzManager.get(darkHiddenIDsKey));
       _lightHidden = Set<String>.from(EzManager.get(lightHiddenIDsKey));
 
