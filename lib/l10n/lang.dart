@@ -63,7 +63,8 @@ import 'lang_fr.dart' deferred as lang_fr;
 /// be consistent with the languages listed in the Lang.supportedLocales
 /// property.
 abstract class Lang {
-  Lang(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  Lang(String locale)
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -1907,7 +1908,8 @@ class _LangDelegate extends LocalizationsDelegate<Lang> {
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['de', 'en', 'es', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['de', 'en', 'es', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_LangDelegate old) => false;
@@ -1920,7 +1922,9 @@ Future<Lang> lookupLang(Locale locale) {
       {
         switch (locale.countryCode) {
           case 'US':
-            return lang_en.loadLibrary().then((dynamic _) => lang_en.LangEnUs());
+            return lang_en
+                .loadLibrary()
+                .then((dynamic _) => lang_en.LangEnUs());
         }
         break;
       }
@@ -1938,7 +1942,8 @@ Future<Lang> lookupLang(Locale locale) {
       return lang_fr.loadLibrary().then((dynamic _) => lang_fr.LangFr());
   }
 
-  throw FlutterError('Lang.delegate failed to load unsupported locale "$locale". This is likely '
+  throw FlutterError(
+      'Lang.delegate failed to load unsupported locale "$locale". This is likely '
       'an issue with the localizations generation tool. Please file an issue '
       'on GitHub with a reproducible sample app and the gen-l10n configuration '
       'that was used.');

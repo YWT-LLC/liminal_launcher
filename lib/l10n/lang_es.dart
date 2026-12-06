@@ -118,7 +118,8 @@ class LangEs extends Lang {
   String get dpsAlign => 'Alinear';
 
   @override
-  String get dpsAlignHint => 'Ícono de Liminal Launcher usado para la vista previa de alineación';
+  String get dpsAlignHint =>
+      'Ícono de Liminal Launcher usado para la vista previa de alineación';
 
   @override
   String get dpsHideStatus => 'Ocultar barra de estado';
@@ -397,7 +398,8 @@ class LangEs extends Lang {
   String get gsQuickLaunch => 'Inicio rápido';
 
   @override
-  String get gsRelinked => 'Si se vuelve a vincular, se te preguntará qué versión conservar.';
+  String get gsRelinked =>
+      'Si se vuelve a vincular, se te preguntará qué versión conservar.';
 
   @override
   String get gsSecurity => 'Seguridad';
@@ -423,7 +425,8 @@ class LangEs extends Lang {
   }
 
   @override
-  String get gsThemedHome => '¡La lista de inicio también puede estar basada en temas!';
+  String get gsThemedHome =>
+      '¡La lista de inicio también puede estar basada en temas!';
 
   @override
   String get hsApp => 'Aplicación';
@@ -495,7 +498,8 @@ class LangEs extends Lang {
   String get hsWidget => 'Widget';
 
   @override
-  String get hsWithCurr => 'Con tus valores actuales de...\n\ntamaño de ícono (';
+  String get hsWithCurr =>
+      'Con tus valores actuales de...\n\ntamaño de ícono (';
 
   @override
   String get hsWithMin => ' Con los valores mínimos, pueden caber hasta ';
@@ -734,7 +738,8 @@ class LangEs extends Lang {
   String get mltWideEnabled => 'Con los mosaicos anchos habilitados...\n';
 
   @override
-  String get mltWideWidth => 'cada carril (con un elemento) tendrá el ancho de una pantalla.\n';
+  String get mltWideWidth =>
+      'cada carril (con un elemento) tendrá el ancho de una pantalla.\n';
 
   @override
   String pBanishApp(Object app) {
@@ -857,7 +862,8 @@ class LangEs extends Lang {
   String get togTitle => 'Controles multimedia';
 
   @override
-  String get tutHide => 'Usa el botón de la esquina para mostrar/ocultar los controles superiores.';
+  String get tutHide =>
+      'Usa el botón de la esquina para mostrar/ocultar los controles superiores.';
 
   @override
   String get tutKey =>

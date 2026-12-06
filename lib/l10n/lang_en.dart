@@ -375,7 +375,8 @@ class LangEn extends Lang {
   String get gsListRipple => 'List ripple animation';
 
   @override
-  String get gsNoBothHome => 'Note: the home pages have no \"update both\" system (';
+  String get gsNoBothHome =>
+      'Note: the home pages have no \"update both\" system (';
 
   @override
   String get gsOpenReset => 'Reset after open';
@@ -395,7 +396,8 @@ class LangEn extends Lang {
   String get gsQuickLaunch => 'Quick launch';
 
   @override
-  String get gsRelinked => 'If/when re-linked, you will be asked which version to keep.';
+  String get gsRelinked =>
+      'If/when re-linked, you will be asked which version to keep.';
 
   @override
   String get gsSecurity => 'Security';
@@ -433,7 +435,8 @@ class LangEn extends Lang {
   String get hsCanFit => '...values, you can fit up to ';
 
   @override
-  String get hsDescription => 'It\'s geared toward minimalism,\nbut has limitless customization.';
+  String get hsDescription =>
+      'It\'s geared toward minimalism,\nbut has limitless customization.';
 
   @override
   String get hsEditAuth => 'Authenticate to edit the launcher';
@@ -442,7 +445,8 @@ class LangEn extends Lang {
   String get hsFolder => 'Folder';
 
   @override
-  String get hsGetStarted => 'Long press the home screen to get started.\nThank you, and enjoy!';
+  String get hsGetStarted =>
+      'Long press the home screen to get started.\nThank you, and enjoy!';
 
   @override
   String get hsHiddenAuth => 'Authenticate to see hidden apps';
@@ -712,10 +716,12 @@ class LangEn extends Lang {
       'lanes will be sized by their widest item & your spacing setting(s).\n';
 
   @override
-  String get mltOnlyButton => 'apps and folders can/will be activated only by their button(s).\n';
+  String get mltOnlyButton =>
+      'apps and folders can/will be activated only by their button(s).\n';
 
   @override
-  String get mltPagesDisabled => 'With pages disabled, all lanes share one horizontal scroll.\n';
+  String get mltPagesDisabled =>
+      'With pages disabled, all lanes share one horizontal scroll.\n';
 
   @override
   String get mltPagesEnabled =>
@@ -728,7 +734,8 @@ class LangEn extends Lang {
   String get mltWideEnabled => 'With wide tiles enabled...\n';
 
   @override
-  String get mltWideWidth => 'each lane (with an item) will be the width of one screen.\n';
+  String get mltWideWidth =>
+      'each lane (with an item) will be the width of one screen.\n';
 
   @override
   String pBanishApp(Object app) {
@@ -736,7 +743,8 @@ class LangEn extends Lang {
   }
 
   @override
-  String get pHiddenReminder => 'Swipe up while editing to open the hidden apps list.';
+  String get pHiddenReminder =>
+      'Swipe up while editing to open the hidden apps list.';
 
   @override
   String get pHideDarkToo => 'Hide for dark mode too?';
@@ -958,7 +966,8 @@ class LangEn extends Lang {
   String get wsTheBasics => 'That\'s the basics!';
 
   @override
-  String get wsWallpaperDesc => 'Want to keep your current wallpaper?\nJust skip this step.';
+  String get wsWallpaperDesc =>
+      'Want to keep your current wallpaper?\nJust skip this step.';
 
   @override
   String get wsWallpapers => 'Wallpapers';
@@ -1335,7 +1344,8 @@ class LangEnUs extends LangEn {
   String get gsListRipple => 'List ripple animation';
 
   @override
-  String get gsNoBothHome => 'Note: the home pages have no \"update both\" system (';
+  String get gsNoBothHome =>
+      'Note: the home pages have no \"update both\" system (';
 
   @override
   String get gsOpenReset => 'Reset after open';
@@ -1355,7 +1365,8 @@ class LangEnUs extends LangEn {
   String get gsQuickLaunch => 'Quick launch';
 
   @override
-  String get gsRelinked => 'If/when re-linked, you will be asked which version to keep.';
+  String get gsRelinked =>
+      'If/when re-linked, you will be asked which version to keep.';
 
   @override
   String get gsSecurity => 'Security';
@@ -1393,7 +1404,8 @@ class LangEnUs extends LangEn {
   String get hsCanFit => '...values, you can fit up to ';
 
   @override
-  String get hsDescription => 'It\'s geared toward minimalism,\nbut has limitless customization.';
+  String get hsDescription =>
+      'It\'s geared toward minimalism,\nbut has limitless customization.';
 
   @override
   String get hsEditAuth => 'Authenticate to edit the launcher';
@@ -1402,7 +1414,8 @@ class LangEnUs extends LangEn {
   String get hsFolder => 'Folder';
 
   @override
-  String get hsGetStarted => 'Long press the home screen to get started.\nThank you, and enjoy!';
+  String get hsGetStarted =>
+      'Long press the home screen to get started.\nThank you, and enjoy!';
 
   @override
   String get hsHiddenAuth => 'Authenticate to see hidden apps';
@@ -1672,10 +1685,12 @@ class LangEnUs extends LangEn {
       'lanes will be sized by their widest item & your spacing setting(s).\n';
 
   @override
-  String get mltOnlyButton => 'apps and folders can/will be activated only by their button(s).\n';
+  String get mltOnlyButton =>
+      'apps and folders can/will be activated only by their button(s).\n';
 
   @override
-  String get mltPagesDisabled => 'With pages disabled, all lanes share one horizontal scroll.\n';
+  String get mltPagesDisabled =>
+      'With pages disabled, all lanes share one horizontal scroll.\n';
 
   @override
   String get mltPagesEnabled =>
@@ -1688,7 +1703,8 @@ class LangEnUs extends LangEn {
   String get mltWideEnabled => 'With wide tiles enabled...\n';
 
   @override
-  String get mltWideWidth => 'each lane (with an item) will be the width of one screen.\n';
+  String get mltWideWidth =>
+      'each lane (with an item) will be the width of one screen.\n';
 
   @override
   String pBanishApp(Object app) {
@@ -1696,7 +1712,8 @@ class LangEnUs extends LangEn {
   }
 
   @override
-  String get pHiddenReminder => 'Swipe up while editing to open the hidden apps list.';
+  String get pHiddenReminder =>
+      'Swipe up while editing to open the hidden apps list.';
 
   @override
   String get pHideDarkToo => 'Hide for dark mode too?';
@@ -1918,7 +1935,8 @@ class LangEnUs extends LangEn {
   String get wsTheBasics => 'That\'s the basics!';
 
   @override
-  String get wsWallpaperDesc => 'Want to keep your current wallpaper?\nJust skip this step.';
+  String get wsWallpaperDesc =>
+      'Want to keep your current wallpaper?\nJust skip this step.';
 
   @override
   String get wsWallpapers => 'Wallpapers';

@@ -118,7 +118,8 @@ class LangFr extends Lang {
   String get dpsAlign => 'Aligner';
 
   @override
-  String get dpsAlignHint => 'Icône de Liminal Launcher utilisée pour l\'aperçu de l\'alignement';
+  String get dpsAlignHint =>
+      'Icône de Liminal Launcher utilisée pour l\'aperçu de l\'alignement';
 
   @override
   String get dpsHideStatus => 'Masquer la barre d\'état';
@@ -157,7 +158,8 @@ class LangFr extends Lang {
   String get evtNewTask => 'Nouvelle tâche';
 
   @override
-  String get evtNoCalendarBody => 'Impossible de trouver une application de calendrier par défaut.';
+  String get evtNoCalendarBody =>
+      'Impossible de trouver une application de calendrier par défaut.';
 
   @override
   String get evtNoCalendarLabel =>
@@ -341,16 +343,19 @@ class LangFr extends Lang {
   String get gsAppList => 'Liste des applications';
 
   @override
-  String get gsAuthForHidden => 'S\'authentifier pour voir les applications masquées';
+  String get gsAuthForHidden =>
+      'S\'authentifier pour voir les applications masquées';
 
   @override
   String get gsAuthTimeout => 'Délai d\'authentification (min)';
 
   @override
-  String get gsAuthToEdit => 'S\'authentifier pour modifier les listes/paramètres';
+  String get gsAuthToEdit =>
+      'S\'authentifier pour modifier les listes/paramètres';
 
   @override
-  String get gsAutoSearch => 'Recherche automatique dans la liste des applications';
+  String get gsAutoSearch =>
+      'Recherche automatique dans la liste des applications';
 
   @override
   String get gsEditReset => 'Réinitialiser l\'accueil après modification';
@@ -423,7 +428,8 @@ class LangFr extends Lang {
   }
 
   @override
-  String get gsThemedHome => 'La liste d\'accueil peut aussi être basée sur le thème !';
+  String get gsThemedHome =>
+      'La liste d\'accueil peut aussi être basée sur le thème !';
 
   @override
   String get hsApp => 'Application';
@@ -449,7 +455,8 @@ class LangFr extends Lang {
       'Faites un appui long sur l\'écran d\'accueil pour commencer.\nMerci, et profitez bien !';
 
   @override
-  String get hsHiddenAuth => 'S\'authentifier pour voir les applications masquées';
+  String get hsHiddenAuth =>
+      'S\'authentifier pour voir les applications masquées';
 
   @override
   String get hsHome => 'Accueil';
@@ -495,10 +502,12 @@ class LangFr extends Lang {
   String get hsWidget => 'Widget';
 
   @override
-  String get hsWithCurr => 'Avec vos valeurs actuelles de...\n\ntaille d\'icône (';
+  String get hsWithCurr =>
+      'Avec vos valeurs actuelles de...\n\ntaille d\'icône (';
 
   @override
-  String get hsWithMin => ' Avec les valeurs minimales, vous pouvez faire tenir jusqu\'à ';
+  String get hsWithMin =>
+      ' Avec les valeurs minimales, vous pouvez faire tenir jusqu\'à ';
 
   @override
   String get inAlarm => 'Alarme';
@@ -734,7 +743,8 @@ class LangFr extends Lang {
   String get mltWideEnabled => 'Avec les tuiles larges activées...\n';
 
   @override
-  String get mltWideWidth => 'chaque colonne (contenant un élément) aura la largeur d\'un écran.\n';
+  String get mltWideWidth =>
+      'chaque colonne (contenant un élément) aura la largeur d\'un écran.\n';
 
   @override
   String pBanishApp(Object app) {
@@ -957,7 +967,8 @@ class LangFr extends Lang {
   }
 
   @override
-  String get wsSwipeClear => 'Appuyez longuement sur une application pour la retirer.';
+  String get wsSwipeClear =>
+      'Appuyez longuement sur une application pour la retirer.';
 
   @override
   String get wsSwipeDesc =>
