@@ -118,8 +118,7 @@ class LangEs extends Lang {
   String get dpsAlign => 'Alinear';
 
   @override
-  String get dpsAlignHint =>
-      'Ícono de Liminal Launcher usado para la vista previa de alineación';
+  String get dpsAlignHint => 'Ícono de Liminal Launcher usado para la vista previa de alineación';
 
   @override
   String get dpsHideStatus => 'Ocultar barra de estado';
@@ -398,8 +397,7 @@ class LangEs extends Lang {
   String get gsQuickLaunch => 'Inicio rápido';
 
   @override
-  String get gsRelinked =>
-      'Si se vuelve a vincular, se te preguntará qué versión conservar.';
+  String get gsRelinked => 'Si se vuelve a vincular, se te preguntará qué versión conservar.';
 
   @override
   String get gsSecurity => 'Seguridad';
@@ -425,8 +423,7 @@ class LangEs extends Lang {
   }
 
   @override
-  String get gsThemedHome =>
-      '¡La lista de inicio también puede estar basada en temas!';
+  String get gsThemedHome => '¡La lista de inicio también puede estar basada en temas!';
 
   @override
   String get hsApp => 'Aplicación';
@@ -498,8 +495,7 @@ class LangEs extends Lang {
   String get hsWidget => 'Widget';
 
   @override
-  String get hsWithCurr =>
-      'Con tus valores actuales de...\n\ntamaño de ícono (';
+  String get hsWithCurr => 'Con tus valores actuales de...\n\ntamaño de ícono (';
 
   @override
   String get hsWithMin => ' Con los valores mínimos, pueden caber hasta ';
@@ -738,8 +734,7 @@ class LangEs extends Lang {
   String get mltWideEnabled => 'Con los mosaicos anchos habilitados...\n';
 
   @override
-  String get mltWideWidth =>
-      'cada carril (con un elemento) tendrá el ancho de una pantalla.\n';
+  String get mltWideWidth => 'cada carril (con un elemento) tendrá el ancho de una pantalla.\n';
 
   @override
   String pBanishApp(Object app) {
@@ -862,15 +857,11 @@ class LangEs extends Lang {
   String get togTitle => 'Controles multimedia';
 
   @override
-  String get tutHide =>
-      'Usa el botón de la esquina para mostrar/ocultar los controles superiores.';
+  String get tutHide => 'Usa el botón de la esquina para mostrar/ocultar los controles superiores.';
 
   @override
   String get tutKey =>
       'Usa esto para seleccionar rápidamente un valor basado en tus ajustes de diseño predeterminados o en el tamaño de tu pantalla.';
-
-  @override
-  String get tutLeave => '¿Salir ahora?';
 
   @override
   String get tutMove =>
@@ -881,12 +872,8 @@ class LangEs extends Lang {
       'Usa estos botones para mover el espaciador hacia arriba/abajo en su carril, o hacia la izquierda/derecha a otros carriles.';
 
   @override
-  String get tutRepo1 =>
-      '¡Te damos la bienvenida a tu primer reposicionamiento!\n\nNota: reposicionar sirve para ajustar el relleno con precisión.\nEl relleno predeterminado se puede configurar en los ajustes de disposición de los botones.\nSi quieres reorganizar tu pantalla, normalmente es mejor usar espaciadores y carriles.';
-
-  @override
-  String get tutRepo2 =>
-      'Todos los botones estarán desactivados hasta que completes el tutorial.\nAsí funciona todo...\n\nUsa esto para elegir qué lado ajustar.\n\nUsa el control deslizante de la parte inferior para cambiar el valor.';
+  String get tutRepo =>
+      '¡Te damos la bienvenida a tu primer reposicionamiento!\n\nNota: reposicionar sirve para ajustar el relleno con precisión.\nEl relleno predeterminado se puede configurar en los ajustes de disposición de los botones.\nSi quieres reorganizar tu pantalla, normalmente es mejor usar espaciadores y carriles.\n\nTodos los botones estarán desactivados hasta que completes el tutorial.\nAsí funciona todo...\n\nUsa esto para elegir qué lado ajustar.\n\nUsa el control deslizante de la parte inferior para cambiar el valor.';
 
   @override
   String get tutSpacer =>

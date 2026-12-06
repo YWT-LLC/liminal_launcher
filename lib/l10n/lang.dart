@@ -63,8 +63,7 @@ import 'lang_fr.dart' deferred as lang_fr;
 /// be consistent with the languages listed in the Lang.supportedLocales
 /// property.
 abstract class Lang {
-  Lang(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  Lang(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -1718,12 +1717,6 @@ abstract class Lang {
   /// **'Use this to quick select a value based on your default layout settings, or the size of your screen.'**
   String get tutKey;
 
-  /// No description provided for @tutLeave.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave now?'**
-  String get tutLeave;
-
   /// No description provided for @tutMove.
   ///
   /// In en, this message translates to:
@@ -1736,17 +1729,11 @@ abstract class Lang {
   /// **'Use these to move the spacer up/down its lane, or move left/right to other lanes.'**
   String get tutMoveLanes;
 
-  /// No description provided for @tutRepo1.
+  /// No description provided for @tutRepo.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to your first reposition!\n\nNote: reposition is for fine tuning padding.\nDefault padding can be set in the button layout settings.\nIf you want to re-arrange your screen, it\'s usually better to use spacers and lanes.'**
-  String get tutRepo1;
-
-  /// No description provided for @tutRepo2.
-  ///
-  /// In en, this message translates to:
-  /// **'All the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.'**
-  String get tutRepo2;
+  /// **'Welcome to your first reposition!\n\nNote: reposition is for fine tuning padding.\nDefault padding can be set in the button layout settings.\nIf you want to re-arrange your screen, it\'s usually better to use spacers and lanes.\n\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.'**
+  String get tutRepo;
 
   /// No description provided for @tutSpacer.
   ///
@@ -1920,8 +1907,7 @@ class _LangDelegate extends LocalizationsDelegate<Lang> {
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['de', 'en', 'es', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['de', 'en', 'es', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_LangDelegate old) => false;
@@ -1934,9 +1920,7 @@ Future<Lang> lookupLang(Locale locale) {
       {
         switch (locale.countryCode) {
           case 'US':
-            return lang_en
-                .loadLibrary()
-                .then((dynamic _) => lang_en.LangEnUs());
+            return lang_en.loadLibrary().then((dynamic _) => lang_en.LangEnUs());
         }
         break;
       }
@@ -1954,8 +1938,7 @@ Future<Lang> lookupLang(Locale locale) {
       return lang_fr.loadLibrary().then((dynamic _) => lang_fr.LangFr());
   }
 
-  throw FlutterError(
-      'Lang.delegate failed to load unsupported locale "$locale". This is likely '
+  throw FlutterError('Lang.delegate failed to load unsupported locale "$locale". This is likely '
       'an issue with the localizations generation tool. Please file an issue '
       'on GitHub with a reproducible sample app and the gen-l10n configuration '
       'that was used.');

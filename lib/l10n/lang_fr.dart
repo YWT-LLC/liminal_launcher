@@ -118,8 +118,7 @@ class LangFr extends Lang {
   String get dpsAlign => 'Aligner';
 
   @override
-  String get dpsAlignHint =>
-      'Icône de Liminal Launcher utilisée pour l\'aperçu de l\'alignement';
+  String get dpsAlignHint => 'Icône de Liminal Launcher utilisée pour l\'aperçu de l\'alignement';
 
   @override
   String get dpsHideStatus => 'Masquer la barre d\'état';
@@ -158,8 +157,7 @@ class LangFr extends Lang {
   String get evtNewTask => 'Nouvelle tâche';
 
   @override
-  String get evtNoCalendarBody =>
-      'Impossible de trouver une application de calendrier par défaut.';
+  String get evtNoCalendarBody => 'Impossible de trouver une application de calendrier par défaut.';
 
   @override
   String get evtNoCalendarLabel =>
@@ -343,19 +341,16 @@ class LangFr extends Lang {
   String get gsAppList => 'Liste des applications';
 
   @override
-  String get gsAuthForHidden =>
-      'S\'authentifier pour voir les applications masquées';
+  String get gsAuthForHidden => 'S\'authentifier pour voir les applications masquées';
 
   @override
   String get gsAuthTimeout => 'Délai d\'authentification (min)';
 
   @override
-  String get gsAuthToEdit =>
-      'S\'authentifier pour modifier les listes/paramètres';
+  String get gsAuthToEdit => 'S\'authentifier pour modifier les listes/paramètres';
 
   @override
-  String get gsAutoSearch =>
-      'Recherche automatique dans la liste des applications';
+  String get gsAutoSearch => 'Recherche automatique dans la liste des applications';
 
   @override
   String get gsEditReset => 'Réinitialiser l\'accueil après modification';
@@ -428,8 +423,7 @@ class LangFr extends Lang {
   }
 
   @override
-  String get gsThemedHome =>
-      'La liste d\'accueil peut aussi être basée sur le thème !';
+  String get gsThemedHome => 'La liste d\'accueil peut aussi être basée sur le thème !';
 
   @override
   String get hsApp => 'Application';
@@ -455,8 +449,7 @@ class LangFr extends Lang {
       'Faites un appui long sur l\'écran d\'accueil pour commencer.\nMerci, et profitez bien !';
 
   @override
-  String get hsHiddenAuth =>
-      'S\'authentifier pour voir les applications masquées';
+  String get hsHiddenAuth => 'S\'authentifier pour voir les applications masquées';
 
   @override
   String get hsHome => 'Accueil';
@@ -502,12 +495,10 @@ class LangFr extends Lang {
   String get hsWidget => 'Widget';
 
   @override
-  String get hsWithCurr =>
-      'Avec vos valeurs actuelles de...\n\ntaille d\'icône (';
+  String get hsWithCurr => 'Avec vos valeurs actuelles de...\n\ntaille d\'icône (';
 
   @override
-  String get hsWithMin =>
-      ' Avec les valeurs minimales, vous pouvez faire tenir jusqu\'à ';
+  String get hsWithMin => ' Avec les valeurs minimales, vous pouvez faire tenir jusqu\'à ';
 
   @override
   String get inAlarm => 'Alarme';
@@ -743,8 +734,7 @@ class LangFr extends Lang {
   String get mltWideEnabled => 'Avec les tuiles larges activées...\n';
 
   @override
-  String get mltWideWidth =>
-      'chaque colonne (contenant un élément) aura la largeur d\'un écran.\n';
+  String get mltWideWidth => 'chaque colonne (contenant un élément) aura la largeur d\'un écran.\n';
 
   @override
   String pBanishApp(Object app) {
@@ -875,9 +865,6 @@ class LangFr extends Lang {
       'Utilisez ceci pour sélectionner rapidement une valeur basée sur vos paramètres de mise en page par défaut, ou sur la taille de votre écran.';
 
   @override
-  String get tutLeave => 'Quitter maintenant ?';
-
-  @override
   String get tutMove =>
       'Utilisez ces boutons pour déplacer l\'espaceur vers le haut ou le bas dans sa colonne.';
 
@@ -886,12 +873,8 @@ class LangFr extends Lang {
       'Utilisez ces boutons pour déplacer l\'espaceur vers le haut/bas dans sa colonne, ou vers la gauche/droite dans d\'autres colonnes.';
 
   @override
-  String get tutRepo1 =>
-      'Bienvenue dans votre premier repositionnement !\n\nRemarque : le repositionnement sert à ajuster précisément la marge intérieure.\nLa marge intérieure par défaut peut être définie dans les paramètres de mise en page des boutons.\nSi vous voulez réorganiser votre écran, il est généralement préférable d\'utiliser des espaceurs et des colonnes.';
-
-  @override
-  String get tutRepo2 =>
-      'Tous les boutons seront désactivés jusqu\'à la fin du tutoriel.\nVoici comment tout fonctionne...\n\nUtilisez ceci pour choisir le côté à ajuster.\n\nUtilisez le curseur en bas pour modifier la valeur.';
+  String get tutRepo =>
+      'Bienvenue dans votre premier repositionnement !\n\nRemarque : le repositionnement sert à ajuster précisément la marge intérieure.\nLa marge intérieure par défaut peut être définie dans les paramètres de mise en page des boutons.\nSi vous voulez réorganiser votre écran, il est généralement préférable d\'utiliser des espaceurs et des colonnes.\n\nTous les boutons seront désactivés jusqu\'à la fin du tutoriel.\nVoici comment tout fonctionne...\n\nUtilisez ceci pour choisir le côté à ajuster.\n\nUtilisez le curseur en bas pour modifier la valeur.';
 
   @override
   String get tutSpacer =>
@@ -974,8 +957,7 @@ class LangFr extends Lang {
   }
 
   @override
-  String get wsSwipeClear =>
-      'Appuyez longuement sur une application pour la retirer.';
+  String get wsSwipeClear => 'Appuyez longuement sur une application pour la retirer.';
 
   @override
   String get wsSwipeDesc =>

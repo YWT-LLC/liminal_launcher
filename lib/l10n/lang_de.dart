@@ -118,8 +118,7 @@ class LangDe extends Lang {
   String get dpsAlign => 'Ausrichten';
 
   @override
-  String get dpsAlignHint =>
-      'Liminal Launcher-Symbol für Ausrichtungsvorschau verwendet';
+  String get dpsAlignHint => 'Liminal Launcher-Symbol für Ausrichtungsvorschau verwendet';
 
   @override
   String get dpsHideStatus => 'Statusleiste ausblenden';
@@ -158,8 +157,7 @@ class LangDe extends Lang {
   String get evtNewTask => 'Neue Aufgabe';
 
   @override
-  String get evtNoCalendarBody =>
-      'Es wurde keine Standard-Kalender-App gefunden.';
+  String get evtNoCalendarBody => 'Es wurde keine Standard-Kalender-App gefunden.';
 
   @override
   String get evtNoCalendarLabel =>
@@ -349,8 +347,7 @@ class LangDe extends Lang {
   String get gsAuthTimeout => 'Authentifizierungs-Timeout (Minuten)';
 
   @override
-  String get gsAuthToEdit =>
-      'Authentifizieren, um Listen/Einstellungen zu bearbeiten';
+  String get gsAuthToEdit => 'Authentifizieren, um Listen/Einstellungen zu bearbeiten';
 
   @override
   String get gsAutoSearch => 'Automatische Suche in der App-Liste';
@@ -366,8 +363,7 @@ class LangDe extends Lang {
   String get gsHomeRipple => 'Startbildschirm-Wellen-Animation';
 
   @override
-  String get gsIndependent =>
-      ').\nDie Listen sind völlig unabhängig voneinander.';
+  String get gsIndependent => ').\nDie Listen sind völlig unabhängig voneinander.';
 
   @override
   String get gsKeepWhich => 'Welches Layout behalten?';
@@ -379,8 +375,7 @@ class LangDe extends Lang {
   String get gsListRipple => 'Listen-Wellen-Animation';
 
   @override
-  String get gsNoBothHome =>
-      'Hinweis: Die Startseiten haben kein „beide aktualisieren“-System (';
+  String get gsNoBothHome => 'Hinweis: Die Startseiten haben kein „beide aktualisieren“-System (';
 
   @override
   String get gsOpenReset => 'Nach dem Öffnen zurücksetzen';
@@ -427,8 +422,7 @@ class LangDe extends Lang {
   }
 
   @override
-  String get gsThemedHome =>
-      'Die Startbildschirm-Liste kann auch themenbezogen sein!';
+  String get gsThemedHome => 'Die Startbildschirm-Liste kann auch themenbezogen sein!';
 
   @override
   String get hsApp => 'App';
@@ -871,9 +865,6 @@ class LangDe extends Lang {
       'Wähle hiermit schnell einen Wert, der auf deinen Standard-Layouteinstellungen oder der Größe deines Bildschirms basiert.';
 
   @override
-  String get tutLeave => 'Jetzt verlassen?';
-
-  @override
   String get tutMove =>
       'Verschiebe hiermit den Abstandshalter in seiner Spur nach oben oder unten.';
 
@@ -882,12 +873,8 @@ class LangDe extends Lang {
       'Verschiebe hiermit den Abstandshalter in seiner Spur nach oben/unten, oder nach links/rechts in andere Spuren.';
 
   @override
-  String get tutRepo1 =>
-      'Willkommen bei deiner ersten Neupositionierung!\n\nHinweis: Neupositionieren ist für die Feinabstimmung des Innenabstands gedacht.\nDer Standard-Innenabstand kann in den Layout-Einstellungen der Buttons festgelegt werden.\nWenn du deinen Bildschirm neu anordnen möchtest, sind Abstandshalter und Spuren meist die bessere Wahl.';
-
-  @override
-  String get tutRepo2 =>
-      'Alle Buttons sind deaktiviert, bis das Tutorial abgeschlossen ist.\nSo funktioniert alles...\n\nWähle hiermit, welche Seite angepasst werden soll.\n\nMit dem Schieberegler unten änderst du den Wert.';
+  String get tutRepo =>
+      'Willkommen bei deiner ersten Neupositionierung!\n\nHinweis: Neupositionieren ist für die Feinabstimmung des Innenabstands gedacht.\nDer Standard-Innenabstand kann in den Layout-Einstellungen der Buttons festgelegt werden.\nWenn du deinen Bildschirm neu anordnen möchtest, sind Abstandshalter und Spuren meist die bessere Wahl.\n\nAlle Buttons sind deaktiviert, bis das Tutorial abgeschlossen ist.\nSo funktioniert alles...\n\nWähle hiermit, welche Seite angepasst werden soll.\n\nMit dem Schieberegler unten änderst du den Wert.';
 
   @override
   String get tutSpacer =>
@@ -922,8 +909,7 @@ class LangDe extends Lang {
       'Was vielleicht ungewohnt ist: Liminal nutzt Drag & Drop nur zum Umsortieren von Listen.\n\nWenn du Apps zu einem Ordner hinzufügen möchtest, gibt es dafür eigene Buttons.\nWenn du eine App neu positionieren möchtest, gibt es dafür eigene Buttons.\n\nDrag & Drop ist zwar schnell, aber auch ungenau.\nDie Anpassung in Liminal ist pixelgenau.';
 
   @override
-  String get wsGetStarted =>
-      'Lass uns mit ein paar allgemeinen Einstellungen beginnen.';
+  String get wsGetStarted => 'Lass uns mit ein paar allgemeinen Einstellungen beginnen.';
 
   @override
   String get wsHeadsUp =>
