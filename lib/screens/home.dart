@@ -837,6 +837,14 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
 
   // Init //
 
+  void _onMarked() => mounted ? setState(() {}) : doNothing();
+
+  @override
+  void initState() {
+    super.initState();
+    marked.addListener(_onMarked);
+  }
+
   @override
   Future<void> afterFirstLayout(BuildContext context) async {
     // Check for welcome message(s)
@@ -1038,5 +1046,11 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
         },
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    marked.removeListener(_onMarked);
+    super.dispose();
   }
 }
