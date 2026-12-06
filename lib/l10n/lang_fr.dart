@@ -867,10 +867,6 @@ class LangFr extends Lang {
   String get togTitle => 'Contrôles multimédias';
 
   @override
-  String get tutAxis =>
-      'Bienvenue dans votre premier espaceur !\nTous les boutons seront désactivés jusqu\'à la fin du tutoriel.\nVoici comment tout fonctionne...\n\nUtilisez ceci pour choisir la dimension à ajuster.\n\nUtilisez le curseur en bas pour modifier la valeur.';
-
-  @override
   String get tutHide =>
       'Utilisez le bouton dans le coin pour afficher/masquer les commandes du haut.';
 
@@ -887,8 +883,16 @@ class LangFr extends Lang {
       'Utilisez ces boutons pour déplacer l\'espaceur vers le haut/bas de sa colonne, ou vers la gauche/droite dans d\'autres colonnes.';
 
   @override
-  String get tutSide =>
+  String get tutRepo1 =>
       'Bienvenue dans votre premier repositionnement !\nTous les boutons seront désactivés jusqu\'à la fin du tutoriel.\nVoici comment tout fonctionne...\n\nUtilisez ceci pour choisir le côté à ajuster.\n\nUtilisez le curseur en bas pour modifier la valeur.';
+
+  @override
+  String get tutRepo2 =>
+      'All the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.';
+
+  @override
+  String get tutSpacer =>
+      'Bienvenue dans votre premier espaceur !\nTous les boutons seront désactivés jusqu\'à la fin du tutoriel.\nVoici comment tout fonctionne...\n\nUtilisez ceci pour choisir la dimension à ajuster.\n\nUtilisez le curseur en bas pour modifier la valeur.';
 
   @override
   String get tutSpacerEdits =>

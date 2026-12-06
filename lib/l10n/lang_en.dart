@@ -858,10 +858,6 @@ class LangEn extends Lang {
   String get togTitle => 'Media controls';
 
   @override
-  String get tutAxis =>
-      'Welcome to your first spacer!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which dimension should be adjusted.\n\nUse the slider at the bottom to change the value.';
-
-  @override
   String get tutHide => 'Use the corner button to show/hide the top controls.';
 
   @override
@@ -876,8 +872,16 @@ class LangEn extends Lang {
       'Use these to move the spacer up/down its lane, or move left/right to other lanes.';
 
   @override
-  String get tutSide =>
-      'Welcome to your first reposition!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.';
+  String get tutRepo1 =>
+      'Welcome to your first reposition!\n\nNote: reposition is for fine tuning padding. Default padding can be set in the button layout settings.\nIf you want to re-arrange your screen, it\'s usually better to use spacers and lanes.';
+
+  @override
+  String get tutRepo2 =>
+      'All the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.';
+
+  @override
+  String get tutSpacer =>
+      'Welcome to your first spacer!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which dimension should be adjusted.\n\nUse the slider at the bottom to change the value.';
 
   @override
   String get tutSpacerEdits =>
@@ -1827,10 +1831,6 @@ class LangEnUs extends LangEn {
   String get togTitle => 'Media controls';
 
   @override
-  String get tutAxis =>
-      'Welcome to your first spacer!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which dimension should be adjusted.\n\nUse the slider at the bottom to change the value.';
-
-  @override
   String get tutHide => 'Use the corner button to show/hide the top controls.';
 
   @override
@@ -1845,8 +1845,16 @@ class LangEnUs extends LangEn {
       'Use these to move the spacer up/down its lane, or move left/right to other lanes.';
 
   @override
-  String get tutSide =>
-      'Welcome to your first reposition!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.';
+  String get tutRepo1 =>
+      'Welcome to your first reposition!\n\nNote: reposition is for fine tuning padding. Default padding can be set in the button layout settings.\nIf you want to re-arrange your screen, it\'s usually better to use spacers and lanes.';
+
+  @override
+  String get tutRepo2 =>
+      'All the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.';
+
+  @override
+  String get tutSpacer =>
+      'Welcome to your first spacer!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which dimension should be adjusted.\n\nUse the slider at the bottom to change the value.';
 
   @override
   String get tutSpacerEdits =>

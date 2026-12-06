@@ -863,10 +863,6 @@ class LangDe extends Lang {
   String get togTitle => 'Mediensteuerung';
 
   @override
-  String get tutAxis =>
-      'Willkommen bei deinem ersten Abstandshalter!\nAlle Buttons sind deaktiviert, bis das Tutorial abgeschlossen ist.\nSo funktioniert alles...\n\nWähle hiermit, welche Dimension angepasst werden soll.\n\nMit dem Schieberegler unten änderst du den Wert.';
-
-  @override
   String get tutHide =>
       'Mit dem Button in der Ecke kannst du die oberen Bedienelemente ein-/ausblenden.';
 
@@ -883,8 +879,16 @@ class LangDe extends Lang {
       'Verschiebe hiermit den Abstandshalter in seiner Spur nach oben/unten, oder nach links/rechts in andere Spuren.';
 
   @override
-  String get tutSide =>
+  String get tutRepo1 =>
       'Willkommen bei deiner ersten Neupositionierung!\nAlle Buttons sind deaktiviert, bis das Tutorial abgeschlossen ist.\nSo funktioniert alles...\n\nWähle hiermit, welche Seite angepasst werden soll.\n\nMit dem Schieberegler unten änderst du den Wert.';
+
+  @override
+  String get tutRepo2 =>
+      'All the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.';
+
+  @override
+  String get tutSpacer =>
+      'Willkommen bei deinem ersten Abstandshalter!\nAlle Buttons sind deaktiviert, bis das Tutorial abgeschlossen ist.\nSo funktioniert alles...\n\nWähle hiermit, welche Dimension angepasst werden soll.\n\nMit dem Schieberegler unten änderst du den Wert.';
 
   @override
   String get tutSpacerEdits =>

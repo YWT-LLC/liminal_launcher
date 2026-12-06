@@ -1706,12 +1706,6 @@ abstract class Lang {
   /// **'Media controls'**
   String get togTitle;
 
-  /// No description provided for @tutAxis.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome to your first spacer!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which dimension should be adjusted.\n\nUse the slider at the bottom to change the value.'**
-  String get tutAxis;
-
   /// No description provided for @tutHide.
   ///
   /// In en, this message translates to:
@@ -1736,11 +1730,23 @@ abstract class Lang {
   /// **'Use these to move the spacer up/down its lane, or move left/right to other lanes.'**
   String get tutMoveLanes;
 
-  /// No description provided for @tutSide.
+  /// No description provided for @tutRepo1.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to your first reposition!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.'**
-  String get tutSide;
+  /// **'Welcome to your first reposition!\n\nNote: reposition is for fine tuning padding. Default padding can be set in the button layout settings.\nIf you want to re-arrange your screen, it\'s usually better to use spacers and lanes.'**
+  String get tutRepo1;
+
+  /// No description provided for @tutRepo2.
+  ///
+  /// In en, this message translates to:
+  /// **'All the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.'**
+  String get tutRepo2;
+
+  /// No description provided for @tutSpacer.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to your first spacer!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which dimension should be adjusted.\n\nUse the slider at the bottom to change the value.'**
+  String get tutSpacer;
 
   /// No description provided for @tutSpacerEdits.
   ///

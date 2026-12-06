@@ -862,10 +862,6 @@ class LangEs extends Lang {
   String get togTitle => 'Controles multimedia';
 
   @override
-  String get tutAxis =>
-      '¡Te damos la bienvenida a tu primer espaciador!\nTodos los botones estarán desactivados hasta que completes el tutorial.\nAsí funciona todo...\n\nUsa esto para elegir qué dimensión ajustar.\n\nUsa el control deslizante de la parte inferior para cambiar el valor.';
-
-  @override
   String get tutHide =>
       'Usa el botón de la esquina para mostrar/ocultar los controles superiores.';
 
@@ -882,8 +878,16 @@ class LangEs extends Lang {
       'Usa estos botones para mover el espaciador hacia arriba/abajo en su carril, o hacia la izquierda/derecha a otros carriles.';
 
   @override
-  String get tutSide =>
+  String get tutRepo1 =>
       '¡Te damos la bienvenida a tu primer reposicionamiento!\nTodos los botones estarán desactivados hasta que completes el tutorial.\nAsí funciona todo...\n\nUsa esto para elegir qué lado ajustar.\n\nUsa el control deslizante de la parte inferior para cambiar el valor.';
+
+  @override
+  String get tutRepo2 =>
+      'All the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.';
+
+  @override
+  String get tutSpacer =>
+      '¡Te damos la bienvenida a tu primer espaciador!\nTodos los botones estarán desactivados hasta que completes el tutorial.\nAsí funciona todo...\n\nUsa esto para elegir qué dimensión ajustar.\n\nUsa el control deslizante de la parte inferior para cambiar el valor.';
 
   @override
   String get tutSpacerEdits =>
