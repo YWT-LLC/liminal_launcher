@@ -859,30 +859,29 @@ class LangEn extends Lang {
 
   @override
   String get tutAxis =>
-      'Choose which dimension to resize: vertical (height) or horizontal (width).\n\nThe slider and arrows at the bottom will adjust your selection.';
+      'Welcome to your first spacer!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which dimension should be adjusted.\n\nUse the slider at the bottom to change the value.';
 
   @override
-  String get tutHide =>
-      'Are the top controls in the way?\n\nTap here to hide them, and again to bring them back.';
+  String get tutHide => 'Use the corner button to show/hide the top controls.';
 
   @override
   String get tutKey =>
-      'Quick values.\n\nSkip the slider and use one of your design settings (margin, spacing, icon size, etc.) or a fraction of the screen.';
+      'Use this to quick select a value based on your default layout settings, or the size of your screen.';
 
   @override
-  String get tutMove => 'Move the spacer up or down its lane.';
+  String get tutMove => 'Use these to move the spacer up or down its lane.';
 
   @override
   String get tutMoveLanes =>
-      'Move the spacer up or down its lane, or left and right to other lanes.';
+      'Use these to move the spacer up/down its lane, or move left/right to other lanes.';
 
   @override
   String get tutSide =>
-      'Choose which side of the item to add space to.\n\nThe slider and arrows at the bottom will adjust your selection.';
+      'Welcome to your first reposition!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.';
 
   @override
   String get tutSpacerEdits =>
-      'Done: save and exit\nDuplicate: save, then edit a copy\nReset: undo your resizing\nDelete: remove the spacer';
+      'Use this to wrap up...\n\nDone: save and exit\n\nDuplicate: save current, create and edit a copy\n\nReset: undo everything since the last save\n\nDelete: remove the spacer';
 
   @override
   String tutStep(Object step, Object total) {
@@ -890,7 +889,8 @@ class LangEn extends Lang {
   }
 
   @override
-  String get tutTileEdits => 'Done: save and exit\nReset: undo your changes';
+  String get tutTileEdits =>
+      'Use this to wrap up...\n\nDone: save and exit\n\nReset: undo everything since the last save';
 
   @override
   String get wsBothThemes =>
@@ -1828,30 +1828,29 @@ class LangEnUs extends LangEn {
 
   @override
   String get tutAxis =>
-      'Choose which dimension to resize: vertical (height) or horizontal (width).\n\nThe slider and arrows at the bottom will adjust your selection.';
+      'Welcome to your first spacer!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which dimension should be adjusted.\n\nUse the slider at the bottom to change the value.';
 
   @override
-  String get tutHide =>
-      'Are the top controls in the way?\n\nTap here to hide them, and again to bring them back.';
+  String get tutHide => 'Use the corner button to show/hide the top controls.';
 
   @override
   String get tutKey =>
-      'Quick values.\n\nSkip the slider and use one of your design settings (margin, spacing, icon size, etc.) or a fraction of the screen.';
+      'Use this to quick select a value based on your default layout settings, or the size of your screen.';
 
   @override
-  String get tutMove => 'Move the spacer up or down its lane.';
+  String get tutMove => 'Use these to move the spacer up or down its lane.';
 
   @override
   String get tutMoveLanes =>
-      'Move the spacer up or down its lane, or left and right to other lanes.';
+      'Use these to move the spacer up/down its lane, or move left/right to other lanes.';
 
   @override
   String get tutSide =>
-      'Choose which side of the item to add space to.\n\nThe slider and arrows at the bottom will adjust your selection.';
+      'Welcome to your first reposition!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.';
 
   @override
   String get tutSpacerEdits =>
-      'Done: save and exit\nDuplicate: save, then edit a copy\nReset: undo your resizing\nDelete: remove the spacer';
+      'Use this to wrap up...\n\nDone: save and exit\n\nDuplicate: save current, create and edit a copy\n\nReset: undo everything since the last save\n\nDelete: remove the spacer';
 
   @override
   String tutStep(Object step, Object total) {
@@ -1859,7 +1858,8 @@ class LangEnUs extends LangEn {
   }
 
   @override
-  String get tutTileEdits => 'Done: save and exit\nReset: undo your changes';
+  String get tutTileEdits =>
+      'Use this to wrap up...\n\nDone: save and exit\n\nReset: undo everything since the last save';
 
   @override
   String get wsBothThemes =>

@@ -1709,43 +1709,43 @@ abstract class Lang {
   /// No description provided for @tutAxis.
   ///
   /// In en, this message translates to:
-  /// **'Choose which dimension to resize: vertical (height) or horizontal (width).\n\nThe slider and arrows at the bottom will adjust your selection.'**
+  /// **'Welcome to your first spacer!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which dimension should be adjusted.\n\nUse the slider at the bottom to change the value.'**
   String get tutAxis;
 
   /// No description provided for @tutHide.
   ///
   /// In en, this message translates to:
-  /// **'Are the top controls in the way?\n\nTap here to hide them, and again to bring them back.'**
+  /// **'Use the corner button to show/hide the top controls.'**
   String get tutHide;
 
   /// No description provided for @tutKey.
   ///
   /// In en, this message translates to:
-  /// **'Quick values.\n\nSkip the slider and use one of your design settings (margin, spacing, icon size, etc.) or a fraction of the screen.'**
+  /// **'Use this to quick select a value based on your default layout settings, or the size of your screen.'**
   String get tutKey;
 
   /// No description provided for @tutMove.
   ///
   /// In en, this message translates to:
-  /// **'Move the spacer up or down its lane.'**
+  /// **'Use these to move the spacer up or down its lane.'**
   String get tutMove;
 
   /// No description provided for @tutMoveLanes.
   ///
   /// In en, this message translates to:
-  /// **'Move the spacer up or down its lane, or left and right to other lanes.'**
+  /// **'Use these to move the spacer up/down its lane, or move left/right to other lanes.'**
   String get tutMoveLanes;
 
   /// No description provided for @tutSide.
   ///
   /// In en, this message translates to:
-  /// **'Choose which side of the item to add space to.\n\nThe slider and arrows at the bottom will adjust your selection.'**
+  /// **'Welcome to your first reposition!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.'**
   String get tutSide;
 
   /// No description provided for @tutSpacerEdits.
   ///
   /// In en, this message translates to:
-  /// **'Done: save and exit\nDuplicate: save, then edit a copy\nReset: undo your resizing\nDelete: remove the spacer'**
+  /// **'Use this to wrap up...\n\nDone: save and exit\n\nDuplicate: save current, create and edit a copy\n\nReset: undo everything since the last save\n\nDelete: remove the spacer'**
   String get tutSpacerEdits;
 
   /// No description provided for @tutStep.
@@ -1757,7 +1757,7 @@ abstract class Lang {
   /// No description provided for @tutTileEdits.
   ///
   /// In en, this message translates to:
-  /// **'Done: save and exit\nReset: undo your changes'**
+  /// **'Use this to wrap up...\n\nDone: save and exit\n\nReset: undo everything since the last save'**
   String get tutTileEdits;
 
   /// No description provided for @wsBothThemes.

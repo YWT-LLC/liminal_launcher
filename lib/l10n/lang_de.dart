@@ -864,31 +864,31 @@ class LangDe extends Lang {
 
   @override
   String get tutAxis =>
-      'Wähle, welche Dimension du ändern möchtest: vertikal (Höhe) oder horizontal (Breite).\n\nDer Schieberegler und die Pfeile unten passen deine Auswahl an.';
+      'Willkommen bei deinem ersten Abstandshalter!\nAlle Buttons sind deaktiviert, bis das Tutorial abgeschlossen ist.\nSo funktioniert alles...\n\nWähle hiermit, welche Dimension angepasst werden soll.\n\nMit dem Schieberegler unten änderst du den Wert.';
 
   @override
   String get tutHide =>
-      'Sind die oberen Bedienelemente im Weg?\n\nTippe hier, um sie auszublenden, und erneut, um sie wieder einzublenden.';
+      'Mit dem Button in der Ecke kannst du die oberen Bedienelemente ein-/ausblenden.';
 
   @override
   String get tutKey =>
-      'Schnellwerte.\n\nÜberspringe den Schieberegler und nutze eine deiner Design-Einstellungen (Rand, Abstand, Symbolgröße usw.) oder einen Bruchteil des Bildschirms.';
+      'Wähle hiermit schnell einen Wert, der auf deinen Standard-Layouteinstellungen oder der Größe deines Bildschirms basiert.';
 
   @override
   String get tutMove =>
-      'Verschiebe den Abstandshalter in seiner Spur nach oben oder unten.';
+      'Verschiebe hiermit den Abstandshalter in seiner Spur nach oben oder unten.';
 
   @override
   String get tutMoveLanes =>
-      'Verschiebe den Abstandshalter in seiner Spur nach oben oder unten, oder nach links und rechts in andere Spuren.';
+      'Verschiebe hiermit den Abstandshalter in seiner Spur nach oben/unten, oder nach links/rechts in andere Spuren.';
 
   @override
   String get tutSide =>
-      'Wähle, auf welcher Seite des Elements du Abstand hinzufügen möchtest.\n\nDer Schieberegler und die Pfeile unten passen deine Auswahl an.';
+      'Willkommen bei deiner ersten Neupositionierung!\nAlle Buttons sind deaktiviert, bis das Tutorial abgeschlossen ist.\nSo funktioniert alles...\n\nWähle hiermit, welche Seite angepasst werden soll.\n\nMit dem Schieberegler unten änderst du den Wert.';
 
   @override
   String get tutSpacerEdits =>
-      'Fertig: speichern und beenden\nDuplizieren: speichern, dann eine Kopie bearbeiten\nZurücksetzen: Größenänderungen rückgängig machen\nLöschen: den Abstandshalter entfernen';
+      'Schließe hiermit ab...\n\nFertig: speichern und beenden\n\nDuplizieren: aktuellen speichern, Kopie erstellen und bearbeiten\n\nZurücksetzen: alles seit dem letzten Speichern rückgängig machen\n\nLöschen: den Abstandshalter entfernen';
 
   @override
   String tutStep(Object step, Object total) {
@@ -897,7 +897,7 @@ class LangDe extends Lang {
 
   @override
   String get tutTileEdits =>
-      'Fertig: speichern und beenden\nZurücksetzen: deine Änderungen rückgängig machen';
+      'Schließe hiermit ab...\n\nFertig: speichern und beenden\n\nZurücksetzen: alles seit dem letzten Speichern rückgängig machen';
 
   @override
   String get wsBothThemes =>

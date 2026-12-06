@@ -868,31 +868,31 @@ class LangFr extends Lang {
 
   @override
   String get tutAxis =>
-      'Choisissez la dimension à redimensionner : verticale (hauteur) ou horizontale (largeur).\n\nLe curseur et les flèches en bas ajusteront votre sélection.';
+      'Bienvenue dans votre premier espaceur !\nTous les boutons seront désactivés jusqu\'à la fin du tutoriel.\nVoici comment tout fonctionne...\n\nUtilisez ceci pour choisir la dimension à ajuster.\n\nUtilisez le curseur en bas pour modifier la valeur.';
 
   @override
   String get tutHide =>
-      'Les commandes du haut vous gênent ?\n\nAppuyez ici pour les masquer, et à nouveau pour les réafficher.';
+      'Utilisez le bouton dans le coin pour afficher/masquer les commandes du haut.';
 
   @override
   String get tutKey =>
-      'Valeurs rapides.\n\nPassez le curseur et utilisez l\'un de vos réglages de design (marge, espacement, taille d\'icône, etc.) ou une fraction de l\'écran.';
+      'Utilisez ceci pour sélectionner rapidement une valeur basée sur vos paramètres de mise en page par défaut, ou sur la taille de votre écran.';
 
   @override
   String get tutMove =>
-      'Déplacez l\'espaceur vers le haut ou le bas de sa colonne.';
+      'Utilisez ces boutons pour déplacer l\'espaceur vers le haut ou le bas de sa colonne.';
 
   @override
   String get tutMoveLanes =>
-      'Déplacez l\'espaceur vers le haut ou le bas de sa colonne, ou à gauche et à droite vers d\'autres colonnes.';
+      'Utilisez ces boutons pour déplacer l\'espaceur vers le haut/bas de sa colonne, ou vers la gauche/droite dans d\'autres colonnes.';
 
   @override
   String get tutSide =>
-      'Choisissez de quel côté de l\'élément ajouter de l\'espace.\n\nLe curseur et les flèches en bas ajusteront votre sélection.';
+      'Bienvenue dans votre premier repositionnement !\nTous les boutons seront désactivés jusqu\'à la fin du tutoriel.\nVoici comment tout fonctionne...\n\nUtilisez ceci pour choisir le côté à ajuster.\n\nUtilisez le curseur en bas pour modifier la valeur.';
 
   @override
   String get tutSpacerEdits =>
-      'Terminé : enregistrer et quitter\nDupliquer : enregistrer, puis modifier une copie\nRéinitialiser : annuler le redimensionnement\nSupprimer : retirer l\'espaceur';
+      'Utilisez ceci pour terminer...\n\nTerminé : enregistrer et quitter\n\nDupliquer : enregistrer l\'actuel, créer et modifier une copie\n\nRéinitialiser : annuler tout depuis le dernier enregistrement\n\nSupprimer : retirer l\'espaceur';
 
   @override
   String tutStep(Object step, Object total) {
@@ -901,7 +901,7 @@ class LangFr extends Lang {
 
   @override
   String get tutTileEdits =>
-      'Terminé : enregistrer et quitter\nRéinitialiser : annuler vos modifications';
+      'Utilisez ceci pour terminer...\n\nTerminé : enregistrer et quitter\n\nRéinitialiser : annuler tout depuis le dernier enregistrement';
 
   @override
   String get wsBothThemes =>
