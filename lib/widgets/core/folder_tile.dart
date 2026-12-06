@@ -1253,7 +1253,7 @@ class _EditFolder extends StatelessWidget {
             appearance: true,
           ),
           label: l10n(config).fldAppearance,
-          icon: EzIcon(config, Icons.edit),
+          icon: EzIcon(config, Icons.palette),
         )
       : EzMenuButton(
           config,
