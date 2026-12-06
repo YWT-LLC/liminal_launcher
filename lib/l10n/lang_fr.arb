@@ -271,6 +271,7 @@
   "wsBothThemes": "Cela mettra à jour les deux thèmes pour l'instant.\nVous pourrez modifier l'un ou l'autre à tout moment.",
   "wsChangeAnyTime": "Vous pouvez modifier cela à tout moment.\nEn passant de 2 > 1, vous devrez choisir lequel garder.",
   "wsDarkWallpaper": "Fond d'écran\nsombre",
+  "wsDragDesc": "Une chose qui peut surprendre : Liminal n'utilise le glisser-déposer que pour réorganiser les listes.\n\nSi vous voulez ajouter des applications à un dossier, il y a des boutons dédiés pour cela.\nSi vous voulez repositionner une application, il y a des boutons dédiés pour cela.\n\nLe glisser-déposer est rapide, mais il est aussi imprécis.\nLa personnalisation de Liminal est précise au pixel près.",
   "wsGetStarted": "Commençons par quelques réglages généraux.",
   "wsHeadsUp": "Attention !\nUtiliser un fond d'écran personnalisé (Liminal) remplace le fond d'écran du système (Android) par du noir uni.\nÀ moins que vous ne vouliez que l'un soit vide, mieux vaut définir les deux.",
   "wsHomes": "Accueils clair et sombre",

@@ -869,6 +869,10 @@ class LangEn extends Lang {
   String get wsDarkWallpaper => 'Dark\nwallpaper';
 
   @override
+  String get wsDragDesc =>
+      'One thing that may be unusual, is Liminal only uses drag & drop for re-arranging lists.\n\nIf you want to add apps to a folder, there are dedicated buttons for that.\nIf you want to reposition an app, there are dedicated buttons for that.\n\nWhile drag and drop is fast, it\'s also imprecise.\nLiminal customization is pixel perfect.';
+
+  @override
   String get wsGetStarted => 'Let\'s get started with some general settings.';
 
   @override
@@ -1797,6 +1801,10 @@ class LangEnUs extends LangEn {
 
   @override
   String get wsDarkWallpaper => 'Dark\nwallpaper';
+
+  @override
+  String get wsDragDesc =>
+      'One thing that may be unusual, is Liminal only uses drag & drop for re-arranging lists.\n\nIf you want to add apps to a folder, there are dedicated buttons for that.\nIf you want to reposition an app, there are dedicated buttons for that.\n\nWhile drag and drop is fast, it\'s also imprecise.\nLiminal customization is pixel perfect.';
 
   @override
   String get wsGetStarted => 'Let\'s get started with some general settings.';

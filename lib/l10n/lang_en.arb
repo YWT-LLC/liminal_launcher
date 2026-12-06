@@ -271,6 +271,7 @@
   "wsBothThemes": "This will update both themes for now.\nYou can update either at any point.",
   "wsChangeAnyTime": "You can change this any time.\nWhen going from 2 > 1, you will have to choose which to keep.",
   "wsDarkWallpaper": "Dark\nwallpaper",
+  "wsDragDesc": "One thing that may be unusual, is Liminal only uses drag & drop for re-arranging lists.\n\nIf you want to add apps to a folder, there are dedicated buttons for that.\nIf you want to reposition an app, there are dedicated buttons for that.\n\nWhile drag and drop is fast, it's also imprecise.\nLiminal customization is pixel perfect.",
   "wsGetStarted": "Let's get started with some general settings.",
   "wsHeadsUp": "Heads up!\nUsing a custom (Liminal) wallpaper sets your system (Android) wallpaper to solid black.\nUnless you want one to be blank, it's probably best to set both.",
   "wsHomes": "Light and dark homes",

@@ -873,6 +873,10 @@ class LangEs extends Lang {
   String get wsDarkWallpaper => 'Fondo\noscuro';
 
   @override
+  String get wsDragDesc =>
+      'Algo que puede resultar inusual es que Liminal solo usa arrastrar y soltar para reordenar listas.\n\nSi quieres añadir apps a una carpeta, hay botones específicos para eso.\nSi quieres cambiar la posición de una app, hay botones específicos para eso.\n\nAunque arrastrar y soltar es rápido, también es impreciso.\nLa personalización de Liminal es perfecta al píxel.';
+
+  @override
   String get wsGetStarted => 'Empecemos con algunos ajustes generales.';
 
   @override

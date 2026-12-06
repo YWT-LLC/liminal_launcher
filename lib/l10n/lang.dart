@@ -1724,6 +1724,12 @@ abstract class Lang {
   /// **'Dark\nwallpaper'**
   String get wsDarkWallpaper;
 
+  /// No description provided for @wsDragDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'One thing that may be unusual, is Liminal only uses drag & drop for re-arranging lists.\n\nIf you want to add apps to a folder, there are dedicated buttons for that.\nIf you want to reposition an app, there are dedicated buttons for that.\n\nWhile drag and drop is fast, it\'s also imprecise.\nLiminal customization is pixel perfect.'**
+  String get wsDragDesc;
+
   /// No description provided for @wsGetStarted.
   ///
   /// In en, this message translates to:

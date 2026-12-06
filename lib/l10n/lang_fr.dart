@@ -878,6 +878,10 @@ class LangFr extends Lang {
   String get wsDarkWallpaper => 'Fond d\'écran\nsombre';
 
   @override
+  String get wsDragDesc =>
+      'Une chose qui peut surprendre : Liminal n\'utilise le glisser-déposer que pour réorganiser les listes.\n\nSi vous voulez ajouter des applications à un dossier, il y a des boutons dédiés pour cela.\nSi vous voulez repositionner une application, il y a des boutons dédiés pour cela.\n\nLe glisser-déposer est rapide, mais il est aussi imprécis.\nLa personnalisation de Liminal est précise au pixel près.';
+
+  @override
   String get wsGetStarted => 'Commençons par quelques réglages généraux.';
 
   @override

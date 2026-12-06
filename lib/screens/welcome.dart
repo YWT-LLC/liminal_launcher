@@ -387,6 +387,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       title(config, l10n(config).wsTheBasics),
       config.centerLine,
       body(config, l10n(config).wsLaunchDesc),
+      config.centerLine,
+      body(config, l10n(config).wsDragDesc),
       config.separator,
       EzRow(
         config,

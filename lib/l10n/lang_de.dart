@@ -874,6 +874,10 @@ class LangDe extends Lang {
   String get wsDarkWallpaper => 'Dunkles\nHintergrundbild';
 
   @override
+  String get wsDragDesc =>
+      'Was vielleicht ungewohnt ist: Liminal nutzt Drag & Drop nur zum Umsortieren von Listen.\n\nWenn du Apps zu einem Ordner hinzufügen möchtest, gibt es dafür eigene Buttons.\nWenn du eine App neu positionieren möchtest, gibt es dafür eigene Buttons.\n\nDrag & Drop ist zwar schnell, aber auch ungenau.\nDie Anpassung in Liminal ist pixelgenau.';
+
+  @override
   String get wsGetStarted =>
       'Lass uns mit ein paar allgemeinen Einstellungen beginnen.';
 
