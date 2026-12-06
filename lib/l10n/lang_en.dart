@@ -865,6 +865,9 @@ class LangEn extends Lang {
       'Use this to quick select a value based on your default layout settings, or the size of your screen.';
 
   @override
+  String get tutLeave => 'Leave now?';
+
+  @override
   String get tutMove => 'Use these to move the spacer up or down its lane.';
 
   @override
@@ -873,7 +876,7 @@ class LangEn extends Lang {
 
   @override
   String get tutRepo1 =>
-      'Welcome to your first reposition!\n\nNote: reposition is for fine tuning padding. Default padding can be set in the button layout settings.\nIf you want to re-arrange your screen, it\'s usually better to use spacers and lanes.';
+      'Welcome to your first reposition!\n\nNote: reposition is for fine tuning padding.\nDefault padding can be set in the button layout settings.\nIf you want to re-arrange your screen, it\'s usually better to use spacers and lanes.';
 
   @override
   String get tutRepo2 =>
@@ -1838,6 +1841,9 @@ class LangEnUs extends LangEn {
       'Use this to quick select a value based on your default layout settings, or the size of your screen.';
 
   @override
+  String get tutLeave => 'Leave now?';
+
+  @override
   String get tutMove => 'Use these to move the spacer up or down its lane.';
 
   @override
@@ -1846,7 +1852,7 @@ class LangEnUs extends LangEn {
 
   @override
   String get tutRepo1 =>
-      'Welcome to your first reposition!\n\nNote: reposition is for fine tuning padding. Default padding can be set in the button layout settings.\nIf you want to re-arrange your screen, it\'s usually better to use spacers and lanes.';
+      'Welcome to your first reposition!\n\nNote: reposition is for fine tuning padding.\nDefault padding can be set in the button layout settings.\nIf you want to re-arrange your screen, it\'s usually better to use spacers and lanes.';
 
   @override
   String get tutRepo2 =>

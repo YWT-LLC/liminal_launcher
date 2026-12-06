@@ -870,6 +870,9 @@ class LangEs extends Lang {
       'Usa esto para seleccionar rápidamente un valor basado en tus ajustes de diseño predeterminados o en el tamaño de tu pantalla.';
 
   @override
+  String get tutLeave => 'Leave now?';
+
+  @override
   String get tutMove =>
       'Usa estos botones para mover el espaciador hacia arriba o hacia abajo en su carril.';
 

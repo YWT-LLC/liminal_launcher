@@ -871,6 +871,9 @@ class LangDe extends Lang {
       'Wähle hiermit schnell einen Wert, der auf deinen Standard-Layouteinstellungen oder der Größe deines Bildschirms basiert.';
 
   @override
+  String get tutLeave => 'Leave now?';
+
+  @override
   String get tutMove =>
       'Verschiebe hiermit den Abstandshalter in seiner Spur nach oben oder unten.';
 

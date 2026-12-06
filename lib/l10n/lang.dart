@@ -1718,6 +1718,12 @@ abstract class Lang {
   /// **'Use this to quick select a value based on your default layout settings, or the size of your screen.'**
   String get tutKey;
 
+  /// No description provided for @tutLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave now?'**
+  String get tutLeave;
+
   /// No description provided for @tutMove.
   ///
   /// In en, this message translates to:
@@ -1733,7 +1739,7 @@ abstract class Lang {
   /// No description provided for @tutRepo1.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to your first reposition!\n\nNote: reposition is for fine tuning padding. Default padding can be set in the button layout settings.\nIf you want to re-arrange your screen, it\'s usually better to use spacers and lanes.'**
+  /// **'Welcome to your first reposition!\n\nNote: reposition is for fine tuning padding.\nDefault padding can be set in the button layout settings.\nIf you want to re-arrange your screen, it\'s usually better to use spacers and lanes.'**
   String get tutRepo1;
 
   /// No description provided for @tutRepo2.

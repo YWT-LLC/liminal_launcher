@@ -875,6 +875,9 @@ class LangFr extends Lang {
       'Utilisez ceci pour sélectionner rapidement une valeur basée sur vos paramètres de mise en page par défaut, ou sur la taille de votre écran.';
 
   @override
+  String get tutLeave => 'Leave now?';
+
+  @override
   String get tutMove =>
       'Utilisez ces boutons pour déplacer l\'espaceur vers le haut ou le bas de sa colonne.';
 
