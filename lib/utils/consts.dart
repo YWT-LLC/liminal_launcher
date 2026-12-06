@@ -78,7 +78,7 @@ const Map<String, Type> limBTSKeys = <String, Type>{
   lightHiddenIDsKey: List<String>,
   lightBanishIDsKey: List<String>,
 
-  // Intro
+  // Intro/tutorial
   shownIntroKey: bool,
   shownRepoTutorialKey: bool,
   shownSpacerTutorialKey: bool,
@@ -241,10 +241,10 @@ final Map<String, Object> liminalDefault = <String, Object>{
   lightHiddenIDsKey: <String>[],
   lightBanishIDsKey: <String>[],
 
-  // Intro
+  // Intro/tutorial
   shownIntroKey: false,
-  shownRepoTutorialKey: true,
-  shownSpacerTutorialKey: true,
+  shownRepoTutorialKey: false,
+  shownSpacerTutorialKey: false,
 
   // App list screen
   listSortKey: ListSort.name.value,
