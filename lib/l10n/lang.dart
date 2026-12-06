@@ -446,6 +446,18 @@ abstract class Lang {
   /// **'Apps'**
   String get fldApps;
 
+  /// No description provided for @fldBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get fldBoth;
+
+  /// No description provided for @fldResetWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset...?'**
+  String get fldResetWhat;
+
   /// No description provided for @gAdd.
   ///
   /// In en, this message translates to:

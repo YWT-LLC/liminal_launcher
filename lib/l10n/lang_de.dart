@@ -193,6 +193,12 @@ class LangDe extends Lang {
   String get fldApps => 'Apps';
 
   @override
+  String get fldBoth => 'Beides';
+
+  @override
+  String get fldResetWhat => 'Zurücksetzen...?';
+
+  @override
   String get gAdd => 'Hinzufügen';
 
   @override

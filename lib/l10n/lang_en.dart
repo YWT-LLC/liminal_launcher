@@ -191,6 +191,12 @@ class LangEn extends Lang {
   String get fldApps => 'Apps';
 
   @override
+  String get fldBoth => 'Both';
+
+  @override
+  String get fldResetWhat => 'Reset...?';
+
+  @override
   String get gAdd => 'Add';
 
   @override
@@ -1113,6 +1119,12 @@ class LangEnUs extends LangEn {
 
   @override
   String get fldApps => 'Apps';
+
+  @override
+  String get fldBoth => 'Both';
+
+  @override
+  String get fldResetWhat => 'Reset...?';
 
   @override
   String get gAdd => 'Add';

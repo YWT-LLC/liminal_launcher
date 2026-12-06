@@ -333,6 +333,21 @@ List<Widget> _menuChildren(
 
       // Remove
       removeItem(config, appInfo, pos),
+
+      // Reset
+      EzMenuButton(
+        config,
+        label: l10n(config).gReset,
+        icon: EzIcon(config, Icons.refresh),
+        onPressed: () => _resetFolder(
+          config,
+          appInfo: appInfo,
+          context: context,
+          initConfig: initConfig,
+          lane: pos.lane,
+          index: pos.index,
+        ),
+      ),
     ];
 
 //* Add Widget *//
@@ -462,8 +477,8 @@ class FolderButton extends StatelessWidget {
       };
 }
 
-String defaultFolderEntry() => _folderEntry(
-      tp: nullTPS,
+String defaultFolderEntry({String? tp}) => _folderEntry(
+      tp: tp ?? nullTPS,
       icon: Icons.folder_outlined,
       iconSize: null,
       buttonType: null,
@@ -1218,6 +1233,62 @@ Future<void> editFolder(
     default:
       return;
   }
+}
+
+Future<void> _resetFolder(
+  EzProvider config, {
+  required AppInfoProvider appInfo,
+  required BuildContext context,
+  required FolderConfig initConfig,
+  required int lane,
+  required int index,
+}) async {
+  final (bool, bool)? choice = await showDialog<(bool, bool)>(
+    context: context,
+    builder: (BuildContext dCon) => EzAlertDialog(
+      config,
+      title: Text(l10n(config).fldResetWhat, textAlign: TextAlign.center),
+      actions: <Widget>[
+        EzAction(
+          config,
+          text: l10n(config).fldAppearance,
+          onPressed: () => Navigator.of(dCon).pop((true, false)),
+        ),
+        EzAction(
+          config,
+          text: l10n(config).fldApps,
+          onPressed: () => Navigator.of(dCon).pop((false, true)),
+        ),
+        EzAction(
+          config,
+          text: l10n(config).fldBoth,
+          onPressed: () => Navigator.of(dCon).pop((true, true)),
+        ),
+        EzAction(
+          config,
+          text: config.ezL10n.gCancel,
+          onPressed: () => Navigator.of(dCon).pop(),
+        ),
+      ],
+      needsClose: false,
+    ),
+  );
+  if (choice == null) return;
+
+  final (bool appearance, bool apps) = choice;
+  await ezNoTouch(
+    config,
+    () => appInfo.updateFolder(
+      config,
+      lane: lane,
+      index: index,
+      name: initConfig.name,
+      extra: appearance
+          ? defaultFolderEntry(tp: initConfig.tp)
+          : appInfo.homeItem(config, lane: lane, index: index).split(folderSplit)[1],
+      ids: apps ? <String>[] : initConfig.appList,
+    ),
+  );
 }
 
 class _EditFolder extends StatelessWidget {

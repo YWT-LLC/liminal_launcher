@@ -193,6 +193,12 @@ class LangFr extends Lang {
   String get fldApps => 'Applications';
 
   @override
+  String get fldBoth => 'Les deux';
+
+  @override
+  String get fldResetWhat => 'Réinitialiser... ?';
+
+  @override
   String get gAdd => 'Ajouter';
 
   @override

@@ -193,6 +193,12 @@ class LangEs extends Lang {
   String get fldApps => 'Aplicaciones';
 
   @override
+  String get fldBoth => 'Ambas';
+
+  @override
+  String get fldResetWhat => '¿Restablecer...?';
+
+  @override
   String get gAdd => 'Agregar';
 
   @override
