@@ -993,7 +993,7 @@ class AppInfoProvider extends ChangeNotifier {
 
             switch (delim) {
               case idSplit:
-                if (item.startsWith(package)) _darkHomeMatrix[lane].removeAt(index);
+                if (item.split(idSplit).first == package) _darkHomeMatrix[lane].removeAt(index);
                 break;
 
               case folderSplit:
@@ -1001,7 +1001,7 @@ class AppInfoProvider extends ChangeNotifier {
 
                 if (parts.length > 2) {
                   final List<String> keeping = List<String>.from(parts.sublist(2));
-                  keeping.removeWhere((String entry) => entry.startsWith(package));
+                  keeping.removeWhere((String entry) => entry == package);
 
                   if (keeping.length != (parts.length - 2)) {
                     _darkHomeMatrix[lane][index] = <String>[
@@ -1046,7 +1046,7 @@ class AppInfoProvider extends ChangeNotifier {
 
             switch (delim) {
               case idSplit:
-                if (item.startsWith(package)) _lightHomeMatrix[lane].removeAt(index);
+                if (item.split(idSplit).first == package) _lightHomeMatrix[lane].removeAt(index);
                 break;
 
               case folderSplit:
@@ -1054,7 +1054,7 @@ class AppInfoProvider extends ChangeNotifier {
 
                 if (parts.length > 2) {
                   final List<String> keeping = List<String>.from(parts.sublist(2));
-                  keeping.removeWhere((String entry) => entry.startsWith(package));
+                  keeping.removeWhere((String entry) => entry == package);
 
                   if (keeping.length != (parts.length - 2)) {
                     _lightHomeMatrix[lane][index] = <String>[
