@@ -325,17 +325,20 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
       return <_TutorialStep>[
         // Slider select
         _TutorialStep(
-          tile ? l10n(widget.config).tutRepo : l10n(widget.config).tutSpacer,
+          content: tile ? l10n(widget.config).tutRepo : l10n(widget.config).tutSpacer,
           top: rowOne,
           arrowOffset: -gap,
         ),
 
         // Key/quick values
-        _TutorialStep(l10n(widget.config).tutKey, top: rowOne),
+        _TutorialStep(
+          content: l10n(widget.config).tutKey,
+          top: rowOne,
+        ),
 
         // Edits
         _TutorialStep(
-          tile ? l10n(widget.config).tutTileEdits : l10n(widget.config).tutSpacerEdits,
+          content: tile ? l10n(widget.config).tutTileEdits : l10n(widget.config).tutSpacerEdits,
           top: rowOne,
           arrowOffset: gap,
         ),
@@ -343,13 +346,13 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
         // Move (conditional)
         if (!tile)
           _TutorialStep(
-            numLanes > 1 ? l10n(widget.config).tutMoveLanes : l10n(widget.config).tutMove,
+            content: numLanes > 1 ? l10n(widget.config).tutMoveLanes : l10n(widget.config).tutMove,
             top: rowOne + rowHeight,
           ),
 
         // Show/hide
         _TutorialStep(
-          l10n(widget.config).tutHide,
+          content: l10n(widget.config).tutHide,
           top: max(rowOne, widget.config.spacing + widget.config.iconSize),
           arrow: standardFlow(widget.config) ? Icons.north_west : Icons.north_east,
           arrowOffset: standardFlow(widget.config) ? -fullWidth : fullWidth,
@@ -357,7 +360,7 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
       ];
     }
 
-    Widget tutorial() {
+    Widget showTutorial() {
       final List<_TutorialStep> steps = tutorialSteps();
       final _TutorialStep step = steps[tutorialStep!];
       final int position = tutorialStep! + 1;
@@ -905,7 +908,7 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
               if (tutorialStep != null) ...<Widget>[
                 // So the mode can't change mid-tutorial
                 const Positioned.fill(child: AbsorbPointer()),
-                tutorial(),
+                showTutorial(),
               ],
             ]),
           );
@@ -974,8 +977,8 @@ class _TutorialStep {
   /// Horizontal distance from center
   final double arrowOffset;
 
-  const _TutorialStep(
-    this.content, {
+  const _TutorialStep({
+    required this.content,
     required this.top,
     this.arrow = Icons.arrow_upward,
     this.arrowOffset = 0,
