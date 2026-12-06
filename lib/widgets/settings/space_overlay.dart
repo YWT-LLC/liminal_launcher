@@ -325,7 +325,7 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
       return <_TutorialStep>[
         // Slider select
         _TutorialStep(
-          tile ? l10n(widget.config).tutSide : l10n(widget.config).tutAxis,
+          tile ? l10n(widget.config).tutRepo1 : l10n(widget.config).tutSpacer,
           top: rowOne,
           arrowOffset: -gap,
         ),
