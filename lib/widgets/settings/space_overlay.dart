@@ -59,10 +59,7 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
   late final double halfSpace = widget.config.spacing / 2;
 
   late final double fullHeight = heightOf(context);
-  late final double maxHeight = fullHeight * 0.75;
-
   late final double fullWidth = widthOf(context);
-  late final double maxWidth = fullWidth * 0.75;
 
   // Stateful data
 
@@ -282,16 +279,16 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
       if (tile) {
         switch (side) {
           case AxisDirection.up:
-            top = max(0, min(value, maxHeight * 0.5));
+            top = max(0, min(value, fullHeight * 0.3));
             break;
           case AxisDirection.down:
-            bottom = max(0, min(value, maxHeight * 0.5));
+            bottom = max(0, min(value, fullHeight * 0.333));
             break;
           case AxisDirection.left:
-            left = max(0, min(value, maxWidth * 0.5));
+            left = max(0, min(value, fullWidth * 0.333));
             break;
           case AxisDirection.right:
-            right = max(0, min(value, maxWidth * 0.5));
+            right = max(0, min(value, fullWidth * 0.333));
             break;
         }
 
@@ -303,15 +300,20 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
         );
       } else {
         if (axis == Axis.vertical) {
-          height = max(0, min(value, maxHeight));
+          height = max(0, min(value, fullHeight * 0.9));
         } else {
-          width = max(0, min(value, maxWidth));
+          width = max(0, min(value, fullWidth * 0.9));
         }
         editSpacerSize.value = Size(width, height);
       }
 
       setState(() {});
     }
+
+    final double fullLength =
+        (tile ? (side == AxisDirection.up || side == AxisDirection.down) : axis == Axis.vertical)
+            ? fullHeight
+            : fullWidth;
 
     List<_TutorialStep> tutorialSteps() {
       final double rowHeight = max(appIS, kMinInteractiveDimension);
@@ -516,11 +518,13 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
                                 widget.config.ezL10n.dsSpacing: widget.config.spacing,
                                 widget.config.ezL10n.tsIconSize: widget.config.iconSize,
                                 l10n(widget.config).mcIconButton: appIS,
-                                '1/4': (axis == Axis.vertical ? fullHeight : fullWidth) * 0.250,
-                                '1/3': (axis == Axis.vertical ? fullHeight : fullWidth) * 0.333,
-                                '1/2': (axis == Axis.vertical ? fullHeight : fullWidth) * 0.500,
-                                '2/3': (axis == Axis.vertical ? fullHeight : fullWidth) * 0.667,
-                                '3/4': (axis == Axis.vertical ? fullHeight : fullWidth) * 0.750,
+                                '1/4': fullLength * 0.250,
+                                '1/3': fullLength * 0.333,
+                                if (!tile) ...<String, double>{
+                                  '1/2': fullLength * 0.500,
+                                  '2/3': fullLength * 0.667,
+                                  '3/4': fullLength * 0.750,
+                                },
                               }
                                   .entries
                                   .map((MapEntry<String, double> entry) => EzMenuButton(
@@ -858,12 +862,12 @@ class _EditSpacingOverlayState extends State<_EditSpacingOverlay> {
                                 (!tile && axis == Axis.vertical))
                             ? Slider(
                                 value: tile ? (side == AxisDirection.up ? top : bottom) : height,
-                                max: maxHeight * (tile ? 0.5 : 1),
+                                max: fullHeight * (tile ? 0.333 : 0.9),
                                 onChanged: setValue,
                               )
                             : Slider(
                                 value: tile ? (side == AxisDirection.left ? left : right) : width,
-                                max: maxWidth * (tile ? 0.5 : 1),
+                                max: fullWidth * (tile ? 0.333 : 0.9),
                                 onChanged: setValue,
                               ),
                         replaceFill: widget.config.surfaceFill,
