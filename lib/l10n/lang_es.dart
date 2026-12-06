@@ -862,6 +862,43 @@ class LangEs extends Lang {
   String get togTitle => 'Controles multimedia';
 
   @override
+  String get tutAxis =>
+      'Elige qué dimensión redimensionar: vertical (altura) u horizontal (anchura).\n\nEl control deslizante y las flechas de la parte inferior ajustarán tu selección.';
+
+  @override
+  String get tutHide =>
+      '¿Te estorban los controles superiores?\n\nToca aquí para ocultarlos y otra vez para recuperarlos.';
+
+  @override
+  String get tutKey =>
+      'Valores rápidos.\n\nOmite el control deslizante y usa uno de tus ajustes de diseño (margen, espaciado, tamaño de ícono, etc.) o una fracción de la pantalla.';
+
+  @override
+  String get tutMove =>
+      'Mueve el espaciador hacia arriba o hacia abajo en su carril.';
+
+  @override
+  String get tutMoveLanes =>
+      'Mueve el espaciador hacia arriba o hacia abajo en su carril, o a la izquierda y a la derecha a otros carriles.';
+
+  @override
+  String get tutSide =>
+      'Elige a qué lado del elemento añadir espacio.\n\nEl control deslizante y las flechas de la parte inferior ajustarán tu selección.';
+
+  @override
+  String get tutSpacerEdits =>
+      'Listo: guardar y salir\nDuplicar: guardar y editar una copia\nRestablecer: deshacer los cambios de tamaño\nEliminar: quitar el espaciador';
+
+  @override
+  String tutStep(Object step, Object total) {
+    return 'Paso $step de $total. Continuar...';
+  }
+
+  @override
+  String get tutTileEdits =>
+      'Listo: guardar y salir\nRestablecer: deshacer tus cambios';
+
+  @override
   String get wsBothThemes =>
       'Por ahora, esto actualizará ambos temas.\nPuedes cambiar cualquiera de ellos en cualquier momento.';
 

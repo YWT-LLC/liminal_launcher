@@ -863,6 +863,43 @@ class LangDe extends Lang {
   String get togTitle => 'Mediensteuerung';
 
   @override
+  String get tutAxis =>
+      'Wähle, welche Dimension du ändern möchtest: vertikal (Höhe) oder horizontal (Breite).\n\nDer Schieberegler und die Pfeile unten passen deine Auswahl an.';
+
+  @override
+  String get tutHide =>
+      'Sind die oberen Bedienelemente im Weg?\n\nTippe hier, um sie auszublenden, und erneut, um sie wieder einzublenden.';
+
+  @override
+  String get tutKey =>
+      'Schnellwerte.\n\nÜberspringe den Schieberegler und nutze eine deiner Design-Einstellungen (Rand, Abstand, Symbolgröße usw.) oder einen Bruchteil des Bildschirms.';
+
+  @override
+  String get tutMove =>
+      'Verschiebe den Abstandshalter in seiner Spur nach oben oder unten.';
+
+  @override
+  String get tutMoveLanes =>
+      'Verschiebe den Abstandshalter in seiner Spur nach oben oder unten, oder nach links und rechts in andere Spuren.';
+
+  @override
+  String get tutSide =>
+      'Wähle, auf welcher Seite des Elements du Abstand hinzufügen möchtest.\n\nDer Schieberegler und die Pfeile unten passen deine Auswahl an.';
+
+  @override
+  String get tutSpacerEdits =>
+      'Fertig: speichern und beenden\nDuplizieren: speichern, dann eine Kopie bearbeiten\nZurücksetzen: Größenänderungen rückgängig machen\nLöschen: den Abstandshalter entfernen';
+
+  @override
+  String tutStep(Object step, Object total) {
+    return 'Schritt $step von $total. Weiter...';
+  }
+
+  @override
+  String get tutTileEdits =>
+      'Fertig: speichern und beenden\nZurücksetzen: deine Änderungen rückgängig machen';
+
+  @override
   String get wsBothThemes =>
       'Dies aktualisiert vorerst beide Themes.\nDu kannst jedes jederzeit einzeln anpassen.';
 

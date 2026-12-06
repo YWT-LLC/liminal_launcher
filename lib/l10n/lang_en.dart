@@ -858,6 +858,41 @@ class LangEn extends Lang {
   String get togTitle => 'Media controls';
 
   @override
+  String get tutAxis =>
+      'Choose which dimension to resize: vertical (height) or horizontal (width).\n\nThe slider and arrows at the bottom will adjust your selection.';
+
+  @override
+  String get tutHide =>
+      'Are the top controls in the way?\n\nTap here to hide them, and again to bring them back.';
+
+  @override
+  String get tutKey =>
+      'Quick values.\n\nSkip the slider and use one of your design settings (margin, spacing, icon size, etc.) or a fraction of the screen.';
+
+  @override
+  String get tutMove => 'Move the spacer up or down its lane.';
+
+  @override
+  String get tutMoveLanes =>
+      'Move the spacer up or down its lane, or left and right to other lanes.';
+
+  @override
+  String get tutSide =>
+      'Choose which side of the item to add space to.\n\nThe slider and arrows at the bottom will adjust your selection.';
+
+  @override
+  String get tutSpacerEdits =>
+      'Done: save and exit\nDuplicate: save, then edit a copy\nReset: undo your resizing\nDelete: remove the spacer';
+
+  @override
+  String tutStep(Object step, Object total) {
+    return 'Step $step of $total. Continue...';
+  }
+
+  @override
+  String get tutTileEdits => 'Done: save and exit\nReset: undo your changes';
+
+  @override
   String get wsBothThemes =>
       'This will update both themes for now.\nYou can update either at any point.';
 
@@ -1790,6 +1825,41 @@ class LangEnUs extends LangEn {
 
   @override
   String get togTitle => 'Media controls';
+
+  @override
+  String get tutAxis =>
+      'Choose which dimension to resize: vertical (height) or horizontal (width).\n\nThe slider and arrows at the bottom will adjust your selection.';
+
+  @override
+  String get tutHide =>
+      'Are the top controls in the way?\n\nTap here to hide them, and again to bring them back.';
+
+  @override
+  String get tutKey =>
+      'Quick values.\n\nSkip the slider and use one of your design settings (margin, spacing, icon size, etc.) or a fraction of the screen.';
+
+  @override
+  String get tutMove => 'Move the spacer up or down its lane.';
+
+  @override
+  String get tutMoveLanes =>
+      'Move the spacer up or down its lane, or left and right to other lanes.';
+
+  @override
+  String get tutSide =>
+      'Choose which side of the item to add space to.\n\nThe slider and arrows at the bottom will adjust your selection.';
+
+  @override
+  String get tutSpacerEdits =>
+      'Done: save and exit\nDuplicate: save, then edit a copy\nReset: undo your resizing\nDelete: remove the spacer';
+
+  @override
+  String tutStep(Object step, Object total) {
+    return 'Step $step of $total. Continue...';
+  }
+
+  @override
+  String get tutTileEdits => 'Done: save and exit\nReset: undo your changes';
 
   @override
   String get wsBothThemes =>

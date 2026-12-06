@@ -867,6 +867,43 @@ class LangFr extends Lang {
   String get togTitle => 'Contrôles multimédias';
 
   @override
+  String get tutAxis =>
+      'Choisissez la dimension à redimensionner : verticale (hauteur) ou horizontale (largeur).\n\nLe curseur et les flèches en bas ajusteront votre sélection.';
+
+  @override
+  String get tutHide =>
+      'Les commandes du haut vous gênent ?\n\nAppuyez ici pour les masquer, et à nouveau pour les réafficher.';
+
+  @override
+  String get tutKey =>
+      'Valeurs rapides.\n\nPassez le curseur et utilisez l\'un de vos réglages de design (marge, espacement, taille d\'icône, etc.) ou une fraction de l\'écran.';
+
+  @override
+  String get tutMove =>
+      'Déplacez l\'espaceur vers le haut ou le bas de sa colonne.';
+
+  @override
+  String get tutMoveLanes =>
+      'Déplacez l\'espaceur vers le haut ou le bas de sa colonne, ou à gauche et à droite vers d\'autres colonnes.';
+
+  @override
+  String get tutSide =>
+      'Choisissez de quel côté de l\'élément ajouter de l\'espace.\n\nLe curseur et les flèches en bas ajusteront votre sélection.';
+
+  @override
+  String get tutSpacerEdits =>
+      'Terminé : enregistrer et quitter\nDupliquer : enregistrer, puis modifier une copie\nRéinitialiser : annuler le redimensionnement\nSupprimer : retirer l\'espaceur';
+
+  @override
+  String tutStep(Object step, Object total) {
+    return 'Étape $step sur $total. Continuer...';
+  }
+
+  @override
+  String get tutTileEdits =>
+      'Terminé : enregistrer et quitter\nRéinitialiser : annuler vos modifications';
+
+  @override
   String get wsBothThemes =>
       'Cela mettra à jour les deux thèmes pour l\'instant.\nVous pourrez modifier l\'un ou l\'autre à tout moment.';
 

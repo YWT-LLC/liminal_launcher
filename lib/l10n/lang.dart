@@ -1706,6 +1706,60 @@ abstract class Lang {
   /// **'Media controls'**
   String get togTitle;
 
+  /// No description provided for @tutAxis.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which dimension to resize: vertical (height) or horizontal (width).\n\nThe slider and arrows at the bottom will adjust your selection.'**
+  String get tutAxis;
+
+  /// No description provided for @tutHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Are the top controls in the way?\n\nTap here to hide them, and again to bring them back.'**
+  String get tutHide;
+
+  /// No description provided for @tutKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick values.\n\nSkip the slider and use one of your design settings (margin, spacing, icon size, etc.) or a fraction of the screen.'**
+  String get tutKey;
+
+  /// No description provided for @tutMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the spacer up or down its lane.'**
+  String get tutMove;
+
+  /// No description provided for @tutMoveLanes.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the spacer up or down its lane, or left and right to other lanes.'**
+  String get tutMoveLanes;
+
+  /// No description provided for @tutSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which side of the item to add space to.\n\nThe slider and arrows at the bottom will adjust your selection.'**
+  String get tutSide;
+
+  /// No description provided for @tutSpacerEdits.
+  ///
+  /// In en, this message translates to:
+  /// **'Done: save and exit\nDuplicate: save, then edit a copy\nReset: undo your resizing\nDelete: remove the spacer'**
+  String get tutSpacerEdits;
+
+  /// No description provided for @tutStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}. Continue...'**
+  String tutStep(Object step, Object total);
+
+  /// No description provided for @tutTileEdits.
+  ///
+  /// In en, this message translates to:
+  /// **'Done: save and exit\nReset: undo your changes'**
+  String get tutTileEdits;
+
   /// No description provided for @wsBothThemes.
   ///
   /// In en, this message translates to:
