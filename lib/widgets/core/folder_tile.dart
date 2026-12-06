@@ -16,8 +16,6 @@ import 'package:material_ui/material_ui.dart';
 
 //* Core Widget *//
 
-// TODO: get re-ordering consistent, then return to todoist
-
 class FolderTile extends StatefulWidget {
   final EzProvider config;
   final AppInfoProvider appInfo;
