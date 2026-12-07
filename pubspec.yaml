@@ -35,7 +35,7 @@ dependencies:
     path: ../open_ui
 
 dev_dependencies:
-  dependency_validator: ^5.1.0
+  dependency_validator: ^5.1.1
   flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0
 
