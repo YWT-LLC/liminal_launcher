@@ -343,7 +343,7 @@ packages:
     source: hosted
     version: "6.0.0"
   flutter_localizations:
-    dependency: "direct main"
+    dependency: transitive
     description: flutter
     source: sdk
     version: "0.0.0"
@@ -782,7 +782,7 @@ packages:
       path: "../open_ui"
       relative: true
     source: path
-    version: "13.2.0"
+    version: "13.2.1"
   package_config:
     dependency: transitive
     description:
