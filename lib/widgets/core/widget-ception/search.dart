@@ -52,7 +52,7 @@ class SearchWidget extends StatefulWidget {
           int.tryParse(details[1]) ?? Icons.search.codePoint,
           fontFamily: matIcons,
         ),
-        package: details[2],
+        id: details[2],
         base: details[3],
         path: details[4],
         query: details[5],
@@ -74,7 +74,7 @@ class SearchWidget extends StatefulWidget {
                 int.tryParse(details[1]) ?? Icons.search.codePoint,
                 fontFamily: matIcons,
               ),
-              package: details[2],
+              id: details[2],
               base: details[3],
               path: details[4],
               query: details[5],
@@ -731,7 +731,7 @@ Future<void> _openEdits(
                                         Engine(
                                           name: nameCon.text,
                                           icon: icon,
-                                          package: 'zz_custom_${nameCon.text}',
+                                          id: 'zz_custom_${nameCon.text}',
                                           base: baseCon.text,
                                           path: pathCon.text,
                                           query: queryCon.text,
@@ -855,7 +855,7 @@ class _EditSearch extends StatelessWidget {
 class Engine implements Comparable<Engine> {
   final String name;
   final IconData icon;
-  final String package;
+  final String id;
   final String base;
   final String path;
   final String query;
@@ -864,7 +864,7 @@ class Engine implements Comparable<Engine> {
   const Engine({
     required this.name,
     required this.icon,
-    required this.package,
+    required this.id,
     required this.base,
     required this.path,
     required this.query,
@@ -940,24 +940,24 @@ class Engine implements Comparable<Engine> {
   };
 
   String get value => defaultSet.contains(this)
-      ? package
-      : <String>[name, icon.codePoint.toString(), package, base, path, query].join(engineSplit);
+      ? id
+      : <String>[name, icon.codePoint.toString(), id, base, path, query].join(engineSplit);
 
   @override
-  int compareTo(Engine other) => package.compareTo(other.package);
+  int compareTo(Engine other) => id.compareTo(other.id);
 
   @override
-  bool operator ==(Object other) => other is Engine && other.package == package;
+  bool operator ==(Object other) => other is Engine && other.id == id;
 
   @override
-  int get hashCode => package.hashCode;
+  int get hashCode => id.hashCode;
 }
 
 const String _amazon = 'amazon';
 const Engine amazon = Engine(
   name: 'Amazon',
   icon: LineIcons.amazon,
-  package: _amazon,
+  id: _amazon,
   base: 'amazon.com',
   path: '/s',
   query: 'k',
@@ -967,7 +967,7 @@ const String _archive = 'archive';
 const Engine archive = Engine(
   name: 'Archive.org',
   icon: Icons.archive,
-  package: _archive,
+  id: _archive,
   base: 'archive.org',
   path: '/search',
   query: 'query',
@@ -977,7 +977,7 @@ const String _baidu = 'baidu';
 const Engine baidu = Engine(
   name: 'Baidu',
   icon: LineIcons.paw,
-  package: _baidu,
+  id: _baidu,
   base: 'baidu.com',
   path: '/s',
   query: 'wd',
@@ -987,7 +987,7 @@ const String _bilibili = 'bilibili';
 const Engine bilibili = Engine(
   name: 'Bilibili',
   icon: Icons.ondemand_video,
-  package: _bilibili,
+  id: _bilibili,
   base: 'search.bilibili.com',
   path: '/all',
   query: 'keyword',
@@ -997,7 +997,7 @@ const String _bing = 'bing';
 const Engine bing = Engine(
   name: 'Bing',
   icon: Icons.search,
-  package: _bing,
+  id: _bing,
   base: 'bing.com',
   path: '/search',
   query: 'q',
@@ -1007,7 +1007,7 @@ const String _ducks = 'ducks';
 const Engine ducks = Engine(
   name: 'DuckDuckGo',
   icon: Icons.bathtub,
-  package: _ducks,
+  id: _ducks,
   base: 'duckduckgo.com',
   path: '/',
   query: 'q',
@@ -1017,7 +1017,7 @@ const String _ebay = 'ebay';
 const Engine ebay = Engine(
   name: 'eBay',
   icon: LineIcons.ebay,
-  package: _ebay,
+  id: _ebay,
   base: 'ebay.com',
   path: '/sch/i.html',
   query: '_nkw',
@@ -1027,7 +1027,7 @@ const String _ecosia = 'ecosia';
 const Engine ecosia = Engine(
   name: 'Ecosia',
   icon: LineIcons.tree,
-  package: _ecosia,
+  id: _ecosia,
   base: 'ecosia.org',
   path: '/search',
   query: 'q',
@@ -1037,7 +1037,7 @@ const String _fiverr = 'fiverr';
 const Engine fiverr = Engine(
   name: 'Fiverr',
   icon: Icons.work,
-  package: _fiverr,
+  id: _fiverr,
   base: 'fiverr.com',
   path: '/search/gigs',
   query: 'query',
@@ -1047,7 +1047,7 @@ const String _google = 'google';
 const Engine google = Engine(
   name: 'Google',
   icon: LineIcons.googleLogo,
-  package: _google,
+  id: _google,
   base: 'google.com',
   path: '/search',
   query: 'q',
@@ -1057,7 +1057,7 @@ const String _hulu = 'hulu';
 const Engine hulu = Engine(
   name: 'Hulu',
   icon: Icons.live_tv,
-  package: _hulu,
+  id: _hulu,
   base: 'hulu.com',
   path: '/search',
   query: 'q',
@@ -1067,7 +1067,7 @@ const String _naver = 'naver';
 const Engine naver = Engine(
   name: 'Naver',
   icon: LineIcons.neos,
-  package: _naver,
+  id: _naver,
   base: 'search.naver.com',
   path: '/search.naver',
   query: 'query',
@@ -1077,7 +1077,7 @@ const String _netflix = 'netflix';
 const Engine netflix = Engine(
   name: 'Netflix',
   icon: Icons.movie,
-  package: _netflix,
+  id: _netflix,
   base: 'netflix.com',
   path: '/search',
   query: 'q',
@@ -1087,7 +1087,7 @@ const String _qwant = 'qwant';
 const Engine qwant = Engine(
   name: 'Qwant',
   icon: LineIcons.quora,
-  package: _qwant,
+  id: _qwant,
   base: 'qwant.com',
   path: '/',
   query: 'q',
@@ -1097,7 +1097,7 @@ const String _spotify = 'spotify';
 const Engine spotify = Engine(
   name: 'Spotify',
   icon: LineIcons.spotify,
-  package: _spotify,
+  id: _spotify,
   base: 'open.spotify.com',
   path: '/search',
   query: 'q',
@@ -1107,7 +1107,7 @@ const String _wikipedia = 'wikipedia';
 const Engine wikipedia = Engine(
   name: 'Wikipedia',
   icon: LineIcons.wikipediaW,
-  package: _wikipedia,
+  id: _wikipedia,
   base: 'wikipedia.org',
   path: '/w/index.php',
   query: 'search',
@@ -1117,7 +1117,7 @@ const String _wolframAlpha = 'wolframAlpha';
 const Engine wolframAlpha = Engine(
   name: 'Wolfram Alpha',
   icon: LineIcons.equals,
-  package: _wolframAlpha,
+  id: _wolframAlpha,
   base: 'wolframalpha.com',
   path: '/input',
   query: 'i',
@@ -1127,7 +1127,7 @@ const String _yahoo = 'yahoo';
 const Engine yahoo = Engine(
   name: 'Yahoo',
   icon: LineIcons.yahooLogo,
-  package: _yahoo,
+  id: _yahoo,
   base: 'search.yahoo.com',
   path: '/search',
   query: 'p',
@@ -1137,7 +1137,7 @@ const String _yandex = 'yandex';
 const Engine yandex = Engine(
   name: 'Yandex',
   icon: LineIcons.yandex,
-  package: _yandex,
+  id: _yandex,
   base: 'yandex.com',
   path: '/search/',
   query: 'text',
@@ -1147,7 +1147,7 @@ const String _youTube = 'youTube';
 const Engine youTube = Engine(
   name: 'YouTube',
   icon: LineIcons.youtube,
-  package: _youTube,
+  id: _youTube,
   base: 'youtube.com',
   path: '/results',
   query: 'search_query',
