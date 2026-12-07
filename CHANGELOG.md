@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.1] - 2026-12-07
+## [Added]
+- Reposition and spacer tutorials
+- Dedicated buttons for both folder edit sub-pages
+
+## [Fixed]
+- Bugs
+  - Folders should re-arrange consistently
+    - Simplified app ID, now just uses package
+      - Old versions of Android sometimes used the same package for system apps. So, the original ID used both the package and the label. But, overlap is unlikely these days and the label portion was causing trouble.
+    - Legacy folders may need to be cleared, added a reset button for this
+
 ## [1.2.0] - 2026-11-21
 ## [Updated]
 - Welcome modal overhaul

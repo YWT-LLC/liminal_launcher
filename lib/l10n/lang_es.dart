@@ -193,6 +193,12 @@ class LangEs extends Lang {
   String get fldApps => 'Aplicaciones';
 
   @override
+  String get fldBoth => 'Ambas';
+
+  @override
+  String get fldResetWhat => '¿Restablecer...?';
+
+  @override
   String get gAdd => 'Agregar';
 
   @override
@@ -661,6 +667,12 @@ class LangEs extends Lang {
   String get mcDone => 'Listo';
 
   @override
+  String get mcEditHome => 'Editar inicio';
+
+  @override
+  String get mcEditSpacer => 'Editar espaciador';
+
+  @override
   String get mcHide => 'Ocultar';
 
   @override
@@ -850,6 +862,43 @@ class LangEs extends Lang {
   String get togTitle => 'Controles multimedia';
 
   @override
+  String get tutHide =>
+      'Usa el botón de la esquina para mostrar/ocultar los controles superiores.';
+
+  @override
+  String get tutKey =>
+      'Usa esto para seleccionar rápidamente un valor basado en tus ajustes de diseño predeterminados o en el tamaño de tu pantalla.';
+
+  @override
+  String get tutMove =>
+      'Usa estos botones para mover el espaciador hacia arriba o hacia abajo en su carril.';
+
+  @override
+  String get tutMoveLanes =>
+      'Usa estos botones para mover el espaciador hacia arriba/abajo en su carril, o hacia la izquierda/derecha a otros carriles.';
+
+  @override
+  String get tutRepo =>
+      '¡Te damos la bienvenida a tu primer reposicionamiento!\n\nNota: reposicionar sirve para ajustar el relleno con precisión.\nEl relleno predeterminado se puede configurar en los ajustes de disposición de los botones.\nSi quieres reorganizar tu pantalla, normalmente es mejor usar espaciadores y carriles.\n\nTodos los botones estarán desactivados hasta que completes el tutorial.\nAsí funciona todo...\n\nUsa esto para elegir qué lado ajustar.\n\nUsa el control deslizante de la parte inferior para cambiar el valor.';
+
+  @override
+  String get tutSpacer =>
+      '¡Te damos la bienvenida a tu primer espaciador!\nTodos los botones estarán desactivados hasta que completes el tutorial.\nAsí funciona todo...\n\nUsa esto para elegir qué dimensión ajustar.\n\nUsa el control deslizante de la parte inferior para cambiar el valor.';
+
+  @override
+  String get tutSpacerEdits =>
+      'Usa esto para terminar...\n\nListo: guardar y salir\n\nDuplicar: guardar el actual, crear y editar una copia\n\nRestablecer: deshacer todo desde el último guardado\n\nEliminar: quitar el espaciador';
+
+  @override
+  String tutStep(Object step, Object total) {
+    return 'Paso $step de $total. Continuar...';
+  }
+
+  @override
+  String get tutTileEdits =>
+      'Usa esto para terminar...\n\nListo: guardar y salir\n\nRestablecer: deshacer todo desde el último guardado';
+
+  @override
   String get wsBothThemes =>
       'Por ahora, esto actualizará ambos temas.\nPuedes cambiar cualquiera de ellos en cualquier momento.';
 
@@ -859,6 +908,10 @@ class LangEs extends Lang {
 
   @override
   String get wsDarkWallpaper => 'Fondo\noscuro';
+
+  @override
+  String get wsDragDesc =>
+      'Algo que puede resultar inusual es que Liminal solo usa arrastrar y soltar para reordenar listas.\n\nSi quieres añadir apps a una carpeta, hay botones específicos para eso.\nSi quieres cambiar la posición de una app, hay botones específicos para eso.\n\nAunque arrastrar y soltar es rápido, también es impreciso.\nLa personalización de Liminal es perfecta al píxel.';
 
   @override
   String get wsGetStarted => 'Empecemos con algunos ajustes generales.';

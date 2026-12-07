@@ -191,6 +191,12 @@ class LangEn extends Lang {
   String get fldApps => 'Apps';
 
   @override
+  String get fldBoth => 'Both';
+
+  @override
+  String get fldResetWhat => 'Reset...?';
+
+  @override
   String get gAdd => 'Add';
 
   @override
@@ -657,6 +663,12 @@ class LangEn extends Lang {
   String get mcDone => 'Done';
 
   @override
+  String get mcEditHome => 'Edit home';
+
+  @override
+  String get mcEditSpacer => 'Edit spacer';
+
+  @override
   String get mcHide => 'Hide';
 
   @override
@@ -846,6 +858,41 @@ class LangEn extends Lang {
   String get togTitle => 'Media controls';
 
   @override
+  String get tutHide => 'Use the corner button to show/hide the top controls.';
+
+  @override
+  String get tutKey =>
+      'Use this to quick select a value based on your default layout settings, or the size of your screen.';
+
+  @override
+  String get tutMove => 'Use these to move the spacer up or down its lane.';
+
+  @override
+  String get tutMoveLanes =>
+      'Use these to move the spacer up/down its lane, or move left/right to other lanes.';
+
+  @override
+  String get tutRepo =>
+      'Welcome to your first reposition!\n\nNote: reposition is for fine tuning padding.\nDefault padding can be set in the button layout settings.\nIf you want to re-arrange your screen, it\'s usually better to use spacers and lanes.\n\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.';
+
+  @override
+  String get tutSpacer =>
+      'Welcome to your first spacer!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which dimension should be adjusted.\n\nUse the slider at the bottom to change the value.';
+
+  @override
+  String get tutSpacerEdits =>
+      'Use this to wrap up...\n\nDone: save and exit\n\nDuplicate: save current, create and edit a copy\n\nReset: undo everything since the last save\n\nDelete: remove the spacer';
+
+  @override
+  String tutStep(Object step, Object total) {
+    return 'Step $step of $total. Continue...';
+  }
+
+  @override
+  String get tutTileEdits =>
+      'Use this to wrap up...\n\nDone: save and exit\n\nReset: undo everything since the last save';
+
+  @override
   String get wsBothThemes =>
       'This will update both themes for now.\nYou can update either at any point.';
 
@@ -855,6 +902,10 @@ class LangEn extends Lang {
 
   @override
   String get wsDarkWallpaper => 'Dark\nwallpaper';
+
+  @override
+  String get wsDragDesc =>
+      'One thing that may be unusual, is Liminal only uses drag & drop for re-arranging lists.\n\nIf you want to add apps to a folder, there are dedicated buttons for that.\nIf you want to reposition an app, there are dedicated buttons for that.\n\nWhile drag and drop is fast, it\'s also imprecise.\nLiminal customization is pixel perfect.';
 
   @override
   String get wsGetStarted => 'Let\'s get started with some general settings.';
@@ -1109,6 +1160,12 @@ class LangEnUs extends LangEn {
   String get fldApps => 'Apps';
 
   @override
+  String get fldBoth => 'Both';
+
+  @override
+  String get fldResetWhat => 'Reset...?';
+
+  @override
   String get gAdd => 'Add';
 
   @override
@@ -1575,6 +1632,12 @@ class LangEnUs extends LangEn {
   String get mcDone => 'Done';
 
   @override
+  String get mcEditHome => 'Edit home';
+
+  @override
+  String get mcEditSpacer => 'Edit spacer';
+
+  @override
   String get mcHide => 'Hide';
 
   @override
@@ -1764,6 +1827,41 @@ class LangEnUs extends LangEn {
   String get togTitle => 'Media controls';
 
   @override
+  String get tutHide => 'Use the corner button to show/hide the top controls.';
+
+  @override
+  String get tutKey =>
+      'Use this to quick select a value based on your default layout settings, or the size of your screen.';
+
+  @override
+  String get tutMove => 'Use these to move the spacer up or down its lane.';
+
+  @override
+  String get tutMoveLanes =>
+      'Use these to move the spacer up/down its lane, or move left/right to other lanes.';
+
+  @override
+  String get tutRepo =>
+      'Welcome to your first reposition!\n\nNote: reposition is for fine tuning padding.\nDefault padding can be set in the button layout settings.\nIf you want to re-arrange your screen, it\'s usually better to use spacers and lanes.\n\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.';
+
+  @override
+  String get tutSpacer =>
+      'Welcome to your first spacer!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which dimension should be adjusted.\n\nUse the slider at the bottom to change the value.';
+
+  @override
+  String get tutSpacerEdits =>
+      'Use this to wrap up...\n\nDone: save and exit\n\nDuplicate: save current, create and edit a copy\n\nReset: undo everything since the last save\n\nDelete: remove the spacer';
+
+  @override
+  String tutStep(Object step, Object total) {
+    return 'Step $step of $total. Continue...';
+  }
+
+  @override
+  String get tutTileEdits =>
+      'Use this to wrap up...\n\nDone: save and exit\n\nReset: undo everything since the last save';
+
+  @override
   String get wsBothThemes =>
       'This will update both themes for now.\nYou can update either at any point.';
 
@@ -1773,6 +1871,10 @@ class LangEnUs extends LangEn {
 
   @override
   String get wsDarkWallpaper => 'Dark\nwallpaper';
+
+  @override
+  String get wsDragDesc =>
+      'One thing that may be unusual, is Liminal only uses drag & drop for re-arranging lists.\n\nIf you want to add apps to a folder, there are dedicated buttons for that.\nIf you want to reposition an app, there are dedicated buttons for that.\n\nWhile drag and drop is fast, it\'s also imprecise.\nLiminal customization is pixel perfect.';
 
   @override
   String get wsGetStarted => 'Let\'s get started with some general settings.';

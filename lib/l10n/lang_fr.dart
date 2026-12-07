@@ -193,6 +193,12 @@ class LangFr extends Lang {
   String get fldApps => 'Applications';
 
   @override
+  String get fldBoth => 'Les deux';
+
+  @override
+  String get fldResetWhat => 'Réinitialiser... ?';
+
+  @override
   String get gAdd => 'Ajouter';
 
   @override
@@ -666,6 +672,12 @@ class LangFr extends Lang {
   String get mcDone => 'Terminé';
 
   @override
+  String get mcEditHome => 'Modifier l\'accueil';
+
+  @override
+  String get mcEditSpacer => 'Modifier l\'espaceur';
+
+  @override
   String get mcHide => 'Masquer';
 
   @override
@@ -855,6 +867,43 @@ class LangFr extends Lang {
   String get togTitle => 'Contrôles multimédias';
 
   @override
+  String get tutHide =>
+      'Utilisez le bouton dans le coin pour afficher/masquer les commandes du haut.';
+
+  @override
+  String get tutKey =>
+      'Utilisez ceci pour sélectionner rapidement une valeur basée sur vos paramètres de mise en page par défaut, ou sur la taille de votre écran.';
+
+  @override
+  String get tutMove =>
+      'Utilisez ces boutons pour déplacer l\'espaceur vers le haut ou le bas dans sa colonne.';
+
+  @override
+  String get tutMoveLanes =>
+      'Utilisez ces boutons pour déplacer l\'espaceur vers le haut/bas dans sa colonne, ou vers la gauche/droite dans d\'autres colonnes.';
+
+  @override
+  String get tutRepo =>
+      'Bienvenue dans votre premier repositionnement !\n\nRemarque : le repositionnement sert à ajuster précisément la marge intérieure.\nLa marge intérieure par défaut peut être définie dans les paramètres de mise en page des boutons.\nSi vous voulez réorganiser votre écran, il est généralement préférable d\'utiliser des espaceurs et des colonnes.\n\nTous les boutons seront désactivés jusqu\'à la fin du tutoriel.\nVoici comment tout fonctionne...\n\nUtilisez ceci pour choisir le côté à ajuster.\n\nUtilisez le curseur en bas pour modifier la valeur.';
+
+  @override
+  String get tutSpacer =>
+      'Bienvenue dans votre premier espaceur !\nTous les boutons seront désactivés jusqu\'à la fin du tutoriel.\nVoici comment tout fonctionne...\n\nUtilisez ceci pour choisir la dimension à ajuster.\n\nUtilisez le curseur en bas pour modifier la valeur.';
+
+  @override
+  String get tutSpacerEdits =>
+      'Utilisez ceci pour terminer...\n\nTerminé : enregistrer et quitter\n\nDupliquer : enregistrer l\'actuel, créer et modifier une copie\n\nRéinitialiser : annuler tout depuis le dernier enregistrement\n\nSupprimer : retirer l\'espaceur';
+
+  @override
+  String tutStep(Object step, Object total) {
+    return 'Étape $step sur $total. Continuer...';
+  }
+
+  @override
+  String get tutTileEdits =>
+      'Utilisez ceci pour terminer...\n\nTerminé : enregistrer et quitter\n\nRéinitialiser : annuler tout depuis le dernier enregistrement';
+
+  @override
   String get wsBothThemes =>
       'Cela mettra à jour les deux thèmes pour l\'instant.\nVous pourrez modifier l\'un ou l\'autre à tout moment.';
 
@@ -864,6 +913,10 @@ class LangFr extends Lang {
 
   @override
   String get wsDarkWallpaper => 'Fond d\'écran\nsombre';
+
+  @override
+  String get wsDragDesc =>
+      'Une chose qui peut surprendre : Liminal n\'utilise le glisser-déposer que pour réorganiser les listes.\n\nSi vous voulez ajouter des applications à un dossier, il y a des boutons dédiés pour cela.\nSi vous voulez repositionner une application, il y a des boutons dédiés pour cela.\n\nLe glisser-déposer est rapide, mais il est aussi imprécis.\nLa personnalisation de Liminal est précise au pixel près.';
 
   @override
   String get wsGetStarted => 'Commençons par quelques réglages généraux.';

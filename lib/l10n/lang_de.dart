@@ -193,6 +193,12 @@ class LangDe extends Lang {
   String get fldApps => 'Apps';
 
   @override
+  String get fldBoth => 'Beides';
+
+  @override
+  String get fldResetWhat => 'Zurücksetzen...?';
+
+  @override
   String get gAdd => 'Hinzufügen';
 
   @override
@@ -662,6 +668,12 @@ class LangDe extends Lang {
   String get mcDone => 'Fertig';
 
   @override
+  String get mcEditHome => 'Startbildschirm bearbeiten';
+
+  @override
+  String get mcEditSpacer => 'Abstandshalter bearbeiten';
+
+  @override
   String get mcHide => 'Ausblenden';
 
   @override
@@ -851,6 +863,43 @@ class LangDe extends Lang {
   String get togTitle => 'Mediensteuerung';
 
   @override
+  String get tutHide =>
+      'Mit dem Button in der Ecke kannst du die oberen Bedienelemente ein-/ausblenden.';
+
+  @override
+  String get tutKey =>
+      'Wähle hiermit schnell einen Wert, der auf deinen Standard-Layouteinstellungen oder der Größe deines Bildschirms basiert.';
+
+  @override
+  String get tutMove =>
+      'Verschiebe hiermit den Abstandshalter in seiner Spur nach oben oder unten.';
+
+  @override
+  String get tutMoveLanes =>
+      'Verschiebe hiermit den Abstandshalter in seiner Spur nach oben/unten, oder nach links/rechts in andere Spuren.';
+
+  @override
+  String get tutRepo =>
+      'Willkommen bei deiner ersten Neupositionierung!\n\nHinweis: Neupositionieren ist für die Feinabstimmung des Innenabstands gedacht.\nDer Standard-Innenabstand kann in den Layout-Einstellungen der Buttons festgelegt werden.\nWenn du deinen Bildschirm neu anordnen möchtest, sind Abstandshalter und Spuren meist die bessere Wahl.\n\nAlle Buttons sind deaktiviert, bis das Tutorial abgeschlossen ist.\nSo funktioniert alles...\n\nWähle hiermit, welche Seite angepasst werden soll.\n\nMit dem Schieberegler unten änderst du den Wert.';
+
+  @override
+  String get tutSpacer =>
+      'Willkommen bei deinem ersten Abstandshalter!\nAlle Buttons sind deaktiviert, bis das Tutorial abgeschlossen ist.\nSo funktioniert alles...\n\nWähle hiermit, welche Dimension angepasst werden soll.\n\nMit dem Schieberegler unten änderst du den Wert.';
+
+  @override
+  String get tutSpacerEdits =>
+      'Schließe hiermit ab...\n\nFertig: speichern und beenden\n\nDuplizieren: aktuellen speichern, Kopie erstellen und bearbeiten\n\nZurücksetzen: alles seit dem letzten Speichern rückgängig machen\n\nLöschen: den Abstandshalter entfernen';
+
+  @override
+  String tutStep(Object step, Object total) {
+    return 'Schritt $step von $total. Weiter...';
+  }
+
+  @override
+  String get tutTileEdits =>
+      'Schließe hiermit ab...\n\nFertig: speichern und beenden\n\nZurücksetzen: alles seit dem letzten Speichern rückgängig machen';
+
+  @override
   String get wsBothThemes =>
       'Dies aktualisiert vorerst beide Themes.\nDu kannst jedes jederzeit einzeln anpassen.';
 
@@ -860,6 +909,10 @@ class LangDe extends Lang {
 
   @override
   String get wsDarkWallpaper => 'Dunkles\nHintergrundbild';
+
+  @override
+  String get wsDragDesc =>
+      'Was vielleicht ungewohnt ist: Liminal nutzt Drag & Drop nur zum Umsortieren von Listen.\n\nWenn du Apps zu einem Ordner hinzufügen möchtest, gibt es dafür eigene Buttons.\nWenn du eine App neu positionieren möchtest, gibt es dafür eigene Buttons.\n\nDrag & Drop ist zwar schnell, aber auch ungenau.\nDie Anpassung in Liminal ist pixelgenau.';
 
   @override
   String get wsGetStarted =>

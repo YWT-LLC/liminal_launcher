@@ -228,7 +228,7 @@ class _AppListScreenState extends State<AppListScreen> {
                   kid: Padding(
                     padding: EdgeInsets.only(top: config.spacing),
                     child: EzTextField(
-                      constraints: ezTextFieldConstraints(context, prop: 0.5),
+                      constraints: ezTextFieldConstraints(context, ratio: 0.5),
                       controller: searchControl,
                       hintText: l10n(config).gSearch,
                       onChanged: (_) => setState(() {}),
@@ -304,7 +304,7 @@ class _AppListScreenState extends State<AppListScreen> {
                                   .where((AppInfo app) =>
                                       (appInfo
                                               .hybridIDs(config, widget.listConfig)
-                                              .contains(app.id) ==
+                                              .contains(app.package) ==
                                           widget.listConfig.include) &&
                                       (searching
                                           ? app.label
@@ -313,7 +313,7 @@ class _AppListScreenState extends State<AppListScreen> {
                                           : true))
                                   .map((AppInfo app) => ezWrap(
                                         config,
-                                        key: ValueKey<String>(app.id),
+                                        key: ValueKey<String>(app.package),
                                         child: AppTile(
                                           config,
                                           appInfo: appInfo,
@@ -340,7 +340,7 @@ class _AppListScreenState extends State<AppListScreen> {
                                 .where((AppInfo app) =>
                                     (appInfo
                                             .hybridIDs(config, widget.listConfig)
-                                            .contains(app.id) ==
+                                            .contains(app.package) ==
                                         widget.listConfig.include) &&
                                     (searching
                                         ? app.label
@@ -348,7 +348,7 @@ class _AppListScreenState extends State<AppListScreen> {
                                             .contains(searchControl.text.toLowerCase())
                                         : true))
                                 .map((AppInfo app) => Container(
-                                      key: ValueKey<String>(app.id),
+                                      key: ValueKey<String>(app.package),
                                       padding: EdgeInsets.symmetric(vertical: config.spacing / 2),
                                       width: wideTiles(config) ? null : double.infinity,
                                       child: AppTile(

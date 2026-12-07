@@ -109,7 +109,8 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
                       include: false,
                       onSelected: (AppInfo app) => appInfo.addApp(
                         config,
-                        id: app.id,
+                        package: app.package,
+                        name: app.label,
                         lane: lane,
                         editNew: () => editApp(
                           config,
@@ -515,15 +516,15 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
         case idSplit:
           final List<String> items = entry.split(idSplit);
 
-          final AppInfo? app = appInfo.appMap[<String>[items[0], items[1]].join(idSplit)];
+          final AppInfo? app = appInfo.appMap[items[0]];
           if (app == null) continue;
 
-          final List<String> data = items[2].split(configSplit);
+          final List<String> data = items[1].split(configSplit);
 
           tiles.add(
             marked.value == pos
                 ? ValueListenableBuilder<EdgeInsets>(
-                    key: ValueKey<String>('$lane-$index-${app.id}'),
+                    key: ValueKey<String>('$lane-$index-${app.package}'),
                     valueListenable: editTilePadding,
                     builder: (_, EdgeInsets padding, __) => Container(
                       padding: padding,
@@ -548,7 +549,7 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
                     ),
                   )
                 : Padding(
-                    key: ValueKey<String>('$lane-$index-${app.id}'),
+                    key: ValueKey<String>('$lane-$index-${app.package}'),
                     padding: tilePadding(config, data[0], editing),
                     child: AppTile(
                       config,
@@ -681,6 +682,7 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
                 state: editing ? TileState.groupEdit : TileState.standard,
                 rippleProgress: rippleProgress,
                 stateCheck: () => setState(() => editing = false),
+                editToggle: () => setState(() => editing = !editing),
               ),
             ),
           );
@@ -834,6 +836,14 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
   }
 
   // Init //
+
+  void _onMarked() => mounted ? setState(() {}) : doNothing();
+
+  @override
+  void initState() {
+    super.initState();
+    marked.addListener(_onMarked);
+  }
 
   @override
   Future<void> afterFirstLayout(BuildContext context) async {
@@ -1036,5 +1046,11 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
         },
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    marked.removeListener(_onMarked);
+    super.dispose();
   }
 }

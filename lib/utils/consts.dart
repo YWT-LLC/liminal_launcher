@@ -19,12 +19,12 @@ const String appName = 'Liminal Launcher';
 const String androidPackage = 'llc.ywt.liminal_launcher';
 
 /// Liminal Launcher [AppInfo]
-final AppInfo self = AppInfo(
+const AppInfo self = AppInfo(
   label: appName,
   package: androidPackage,
-  removable: false,
   installDate: 0,
   packageSize: 0,
+  removable: false,
 );
 
 /// Delay for home screen navigation when reaching the edge of a list
@@ -57,12 +57,17 @@ const String lightHiddenIDsKey = 'lightHiddenIDs';
 const String lightBanishIDsKey = 'lightBanishIDs';
 
 const String shownIntroKey = 'shownIntro';
+const String shownRepoTutorialKey = 'shownRepoTutorial';
+const String shownSpacerTutorialKey = 'shownSpacerTutorial';
 
 const String listSortKey = 'listSort';
 const String ascListKey = 'ascList';
 const String wrapListKey = 'wrapList';
 
-/// Intro, ID lists, and sorting keys
+const String modelVersionKey = 'modelVersion';
+const int currModelVersion = 1;
+
+/// Behind the scenes keys, not to be reset
 const Map<String, Type> limBTSKeys = <String, Type>{
   // ID lists
   darkHomeDataKey: List<String>,
@@ -73,13 +78,18 @@ const Map<String, Type> limBTSKeys = <String, Type>{
   lightHiddenIDsKey: List<String>,
   lightBanishIDsKey: List<String>,
 
-  // Intro
+  // Intro/tutorial
   shownIntroKey: bool,
+  shownRepoTutorialKey: bool,
+  shownSpacerTutorialKey: bool,
 
   // App list screen
   listSortKey: String,
   ascListKey: bool,
   wrapListKey: bool,
+
+  // "Schema"
+  modelVersionKey: int,
 };
 
 // List //
@@ -231,13 +241,18 @@ final Map<String, Object> liminalDefault = <String, Object>{
   lightHiddenIDsKey: <String>[],
   lightBanishIDsKey: <String>[],
 
-  // Intro
+  // Intro/tutorial
   shownIntroKey: false,
+  shownRepoTutorialKey: false,
+  shownSpacerTutorialKey: false,
 
   // App list screen
   listSortKey: ListSort.name.value,
   ascListKey: true,
   wrapListKey: false,
+
+  // "Schema"
+  modelVersionKey: 0,
 
   // List //
   // Home

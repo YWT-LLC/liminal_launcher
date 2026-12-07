@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'lang_de.dart' deferred as lang_de;
@@ -78,8 +78,7 @@ abstract class Lang {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class Lang {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -448,6 +445,18 @@ abstract class Lang {
   /// In en, this message translates to:
   /// **'Apps'**
   String get fldApps;
+
+  /// No description provided for @fldBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get fldBoth;
+
+  /// No description provided for @fldResetWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset...?'**
+  String get fldResetWhat;
 
   /// No description provided for @gAdd.
   ///
@@ -1343,6 +1352,18 @@ abstract class Lang {
   /// **'Done'**
   String get mcDone;
 
+  /// No description provided for @mcEditHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit home'**
+  String get mcEditHome;
+
+  /// No description provided for @mcEditSpacer.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit spacer'**
+  String get mcEditSpacer;
+
   /// No description provided for @mcHide.
   ///
   /// In en, this message translates to:
@@ -1685,6 +1706,60 @@ abstract class Lang {
   /// **'Media controls'**
   String get togTitle;
 
+  /// No description provided for @tutHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the corner button to show/hide the top controls.'**
+  String get tutHide;
+
+  /// No description provided for @tutKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this to quick select a value based on your default layout settings, or the size of your screen.'**
+  String get tutKey;
+
+  /// No description provided for @tutMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these to move the spacer up or down its lane.'**
+  String get tutMove;
+
+  /// No description provided for @tutMoveLanes.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these to move the spacer up/down its lane, or move left/right to other lanes.'**
+  String get tutMoveLanes;
+
+  /// No description provided for @tutRepo.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to your first reposition!\n\nNote: reposition is for fine tuning padding.\nDefault padding can be set in the button layout settings.\nIf you want to re-arrange your screen, it\'s usually better to use spacers and lanes.\n\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which side should be adjusted.\n\nUse the slider at the bottom to change the value.'**
+  String get tutRepo;
+
+  /// No description provided for @tutSpacer.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to your first spacer!\nAll the buttons will be disabled until the tutorial is complete.\nHere\'s how everything works...\n\nUse this to choose which dimension should be adjusted.\n\nUse the slider at the bottom to change the value.'**
+  String get tutSpacer;
+
+  /// No description provided for @tutSpacerEdits.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this to wrap up...\n\nDone: save and exit\n\nDuplicate: save current, create and edit a copy\n\nReset: undo everything since the last save\n\nDelete: remove the spacer'**
+  String get tutSpacerEdits;
+
+  /// No description provided for @tutStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}. Continue...'**
+  String tutStep(Object step, Object total);
+
+  /// No description provided for @tutTileEdits.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this to wrap up...\n\nDone: save and exit\n\nReset: undo everything since the last save'**
+  String get tutTileEdits;
+
   /// No description provided for @wsBothThemes.
   ///
   /// In en, this message translates to:
@@ -1702,6 +1777,12 @@ abstract class Lang {
   /// In en, this message translates to:
   /// **'Dark\nwallpaper'**
   String get wsDarkWallpaper;
+
+  /// No description provided for @wsDragDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'One thing that may be unusual, is Liminal only uses drag & drop for re-arranging lists.\n\nIf you want to add apps to a folder, there are dedicated buttons for that.\nIf you want to reposition an app, there are dedicated buttons for that.\n\nWhile drag and drop is fast, it\'s also imprecise.\nLiminal customization is pixel perfect.'**
+  String get wsDragDesc;
 
   /// No description provided for @wsGetStarted.
   ///
