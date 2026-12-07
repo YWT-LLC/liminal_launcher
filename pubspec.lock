@@ -867,10 +867,10 @@ packages:
     dependency: transitive
     description:
       name: permission_handler
-      sha256: f63125e1b87226946be36929025ad4b5bbe462d8242a943b9b8ad603832e4e1a
+      sha256: "92a4974876c5481afe75e7e08a368eac3e4a6983ec8932236f97cb17a606b060"
       url: "https://pub.dev"
     source: hosted
-    version: "13.1.0"
+    version: "13.1.1"
   permission_handler_android:
     dependency: transitive
     description:
