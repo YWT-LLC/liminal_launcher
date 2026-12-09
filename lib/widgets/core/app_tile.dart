@@ -222,12 +222,12 @@ class _AppTileState extends State<AppTile> {
                     backgroundFill: widget._backgroundFill ?? widget.config.surfaceFill,
                     outlineFill: widget._outlineFill ?? widget.config.primaryContainerFill,
                     onPressed: () => widget.onSelected(widget.app),
-                    onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+                    onLongPress: () => canToggleMenu(widget.config, menuControl),
                   )
                 : WideTile(
                     widget.config,
                     onTap: () => widget.onSelected(widget.app),
-                    onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+                    onLongPress: () => canToggleMenu(widget.config, menuControl),
                     alignment: widget.pos == null
                         ? LAConfig.merge(h: widget.hAlign!, v: widget.vAlign!)
                         : widget.pos!.subAlign,
@@ -245,7 +245,7 @@ class _AppTileState extends State<AppTile> {
                       backgroundFill: widget._backgroundFill ?? widget.config.surfaceFill,
                       outlineFill: widget._outlineFill ?? widget.config.primaryContainerFill,
                       onPressed: () => widget.onSelected(widget.app),
-                      onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+                      onLongPress: () => canToggleMenu(widget.config, menuControl),
                     ),
                   ),
             menuChildren: _menuChildren(

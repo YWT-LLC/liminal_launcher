@@ -177,7 +177,7 @@ class _AppFolderState extends State<FolderTile> {
               builder: (_, __, ___) => WideTile(
                 widget.config,
                 onTap: showApps,
-                onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+                onLongPress: () => canToggleMenu(widget.config, menuControl),
                 alignment: widget.pos.subAlign,
                 child: FolderButton(
                   widget.config,
@@ -192,7 +192,7 @@ class _AppFolderState extends State<FolderTile> {
                   backgroundFill: widget._backgroundFill ?? widget.config.surfaceFill,
                   outlineFill: widget._outlineFill ?? widget.config.primaryContainerFill,
                   onPressed: showApps,
-                  onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+                  onLongPress: () => canToggleMenu(widget.config, menuControl),
                 ),
               ),
               menuChildren: _menuChildren(

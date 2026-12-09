@@ -220,14 +220,14 @@ class _SearchWidgetState extends State<SearchWidget> {
             builder: (_, __, ___) => WideTile(
               widget.config,
               alignment: widget.pos.subAlign,
-              onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+              onLongPress: () => canToggleMenu(widget.config, menuControl),
               child: (widget._size == WWGGSize.button)
                   ? EzIconButton(
                       widget.config,
                       icon: EzIcon(widget.config, widget._engine.icon),
                       tooltip: l10n(widget.config).gSearch,
                       onPressed: () => launchUrl(Uri.https(widget._engine.base, '/')),
-                      onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+                      onLongPress: () => canToggleMenu(widget.config, menuControl),
                     )
                   : EzScrollBlocker(EzScrollView(
                       widget.config,
@@ -255,7 +255,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                           icon: EzIcon(widget.config, widget._engine.icon),
                           tooltip: l10n(widget.config).gSearch,
                           onPressed: () => search(queryCon.text),
-                          onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+                          onLongPress: () => canToggleMenu(widget.config, menuControl),
                         ),
                       ],
                     )),

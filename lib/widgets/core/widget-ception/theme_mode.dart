@@ -103,7 +103,7 @@ class _ThemeModeWidgetState extends State<ThemeModeWidget> {
             builder: (_, __, ___) => WideTile(
               widget.config,
               alignment: widget.pos.subAlign,
-              onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+              onLongPress: () => canToggleMenu(widget.config, menuControl),
               child: (widget._size == WWGGSize.button)
                   ? GestureDetector(
                       onDoubleTap: () async {
