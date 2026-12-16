@@ -31,6 +31,9 @@ class AppTile extends StatefulWidget {
   final LimPos? pos;
   final void Function()? editReset;
 
+  // For folders
+  final void Function()? onRemove;
+
   // For app list
   final ListAlignment? hAlign;
   final ListAlignment? vAlign;
@@ -60,6 +63,7 @@ class AppTile extends StatefulWidget {
     this.rippleProgress,
     this.pos,
     this.editReset,
+    this.onRemove,
     this.hAlign,
     this.vAlign,
     this.verbStart,
@@ -256,6 +260,7 @@ class _AppTileState extends State<AppTile> {
               location: widget.location,
               state: state,
               editReset: widget.editReset,
+              onRemove: widget.onRemove,
               numLanes: numLanes,
               pos: widget.pos,
               initConfig: (widget.location == AppLocation.home)
@@ -346,6 +351,7 @@ class _AppTileState extends State<AppTile> {
               location: widget.location,
               state: state,
               editReset: widget.editReset,
+              onRemove: widget.onRemove,
               numLanes: numLanes,
               pos: widget.pos,
               initConfig: AppConfig(
@@ -399,6 +405,7 @@ List<Widget> _menuChildren(
   required AppLocation location,
   required TileState state,
   required void Function()? editReset,
+  required void Function()? onRemove,
   required int numLanes,
   required LimPos? pos,
   required AppConfig? initConfig,
@@ -453,7 +460,24 @@ List<Widget> _menuChildren(
           // Base
           ..._baseMC(config, appInfo, context: context, app: app),
         ],
-      _ => _baseMC(config, appInfo, context: context, app: app),
+      AppLocation.folder => <Widget>[
+          // Remove (from the folder)
+          EzMenuButton(
+            config,
+            label: l10n(config).mcRemove,
+            icon: EzIcon(config, Icons.remove),
+            onPressed: onRemove!,
+          ),
+
+          // Base
+          ..._baseMC(config, appInfo, context: context, app: app),
+        ],
+      AppLocation.list => _baseMC(
+          config,
+          appInfo,
+          context: context,
+          app: app,
+        ),
     };
 
 List<Widget> _baseMC(

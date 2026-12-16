@@ -114,6 +114,18 @@ class _AppFolderState extends State<FolderTile> {
     }
   }
 
+  Future<void> removeApp(String package) => ezNoTouch(
+        widget.config,
+        () => widget.appInfo.updateFolder(
+          widget.config,
+          lane: widget.pos.lane,
+          index: widget.pos.index,
+          name: widget.name,
+          extra: widget.data.join(configSplit),
+          ids: widget.appList.where((String entry) => entry != package).toList(),
+        ),
+      );
+
   Future<void> showApps() async {
     editingMarked
         ? (marked.value == widget.pos ? doNothing() : setState(() => marked.value = widget.pos))
@@ -137,6 +149,10 @@ class _AppFolderState extends State<FolderTile> {
                                 onSelected: (AppInfo app) async {
                                   Navigator.of(mCon).pop();
                                   await launchApp(app);
+                                },
+                                onRemove: () async {
+                                  Navigator.of(mCon).pop();
+                                  await removeApp(package);
                                 },
                                 hAlign: widget.pos.hAlign,
                                 vAlign: widget.pos.vAlign,
