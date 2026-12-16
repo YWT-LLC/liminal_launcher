@@ -614,7 +614,10 @@ Future<void> editFolder(
                 backgroundFill: backgroundFill,
                 outlineFill: outlineFill,
                 onPressed: doNothing,
-                onLongPress: doNothing,
+                onLongPress: () async {
+                  final IconData? choice = await chooseIcon(config, pContext);
+                  if (choice != null) setModal(() => icon = choice);
+                },
               ),
               EzDivider(config, height: config.spacing * 2),
 
