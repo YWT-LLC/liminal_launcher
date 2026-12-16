@@ -487,6 +487,24 @@ List<Widget> _baseMC(
   required AppInfo app,
 }) =>
     <Widget>[
+      // Show (if hidden)
+      if (appInfo.hidden(config).contains(app.package))
+        EzMenuButton(
+          config,
+          label: l10n(config).mcShow,
+          icon: EzIcon(config, Icons.visibility),
+          onPressed: () => appInfo.showApp(config, app.package),
+        ),
+
+      // Restore (if banished)
+      if (appInfo.banished(config).contains(app.package))
+        EzMenuButton(
+          config,
+          label: l10n(config).mcShow,
+          icon: EzIcon(config, Icons.visibility),
+          onPressed: () => appInfo.showApp(config, app.package), // TODO: will this work?
+        ),
+
       // Info
       EzMenuButton(
         config,
@@ -495,28 +513,23 @@ List<Widget> _baseMC(
         onPressed: () => openAppSettings(app),
       ),
 
-      // Show/hide
-      appInfo.hidden(config).contains(app.package)
-          ? EzMenuButton(
-              config,
-              label: l10n(config).mcShow,
-              icon: EzIcon(config, Icons.visibility),
-              onPressed: () => appInfo.showApp(config, app.package),
-            )
-          : EzMenuButton(
-              config,
-              label: l10n(config).mcHide,
-              icon: EzIcon(config, Icons.visibility_off),
-              onPressed: () => appInfo.hideApp(config, context, app.package),
-            ),
+      // Hide (if !hidden)
+      if (!appInfo.hidden(config).contains(app.package))
+        EzMenuButton(
+          config,
+          label: l10n(config).mcHide,
+          icon: EzIcon(config, Icons.visibility_off),
+          onPressed: () => appInfo.hideApp(config, context, app.package),
+        ),
 
-      // Banish
-      EzMenuButton(
-        config,
-        label: l10n(config).mcBanish,
-        icon: EzIcon(config, LineIcons.ghost),
-        onPressed: () => appInfo.banishApp(config, context, app),
-      ),
+      // Banish (if !banished)
+      if (!appInfo.hidden(config).contains(app.package))
+        EzMenuButton(
+          config,
+          label: l10n(config).mcBanish,
+          icon: EzIcon(config, LineIcons.ghost),
+          onPressed: () => appInfo.banishApp(config, context, app),
+        ),
 
       // Uninstall
       if (app.removable)
