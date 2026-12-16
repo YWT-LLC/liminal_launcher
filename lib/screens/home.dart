@@ -478,7 +478,6 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
           title: EzTextIconButton(
             config,
             onPressed: doNothing,
-            // onLongPress: blarg, TODO: switch to banished
             label: '${l10n(config).gHidden} (${appInfo.hidden(config).length})',
             icon: EzIcon(
               config,

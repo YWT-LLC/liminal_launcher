@@ -20,6 +20,8 @@ class AppListScreen extends StatefulWidget {
   State<AppListScreen> createState() => _AppListScreenState();
 }
 
+// TODO: clear hidden/banished, live length(s), banished management?
+
 class _AppListScreenState extends State<AppListScreen> {
   // Define the build data //
 
