@@ -502,7 +502,7 @@ List<Widget> _baseMC(
           config,
           label: l10n(config).mcShow,
           icon: EzIcon(config, Icons.visibility),
-          onPressed: () => appInfo.showApp(config, app.package), // TODO: will this work?
+          onPressed: () => appInfo.restoreApp(config, app.package),
         ),
 
       // Info
