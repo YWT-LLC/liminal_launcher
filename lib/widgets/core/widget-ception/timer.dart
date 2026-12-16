@@ -371,6 +371,14 @@ List<Widget> _menuChildren(
             },
           )),
 
+      // Open app
+      EzMenuButton(
+        config,
+        label: config.ezL10n.gOpen,
+        icon: EzIcon(config, Icons.launch),
+        onPressed: openTimers,
+      ),
+
       // Edit
       _EditTimer(
         config,

@@ -1,6 +1,7 @@
 package llc.ywt.liminal_launcher
 
 import android.app.WallpaperManager
+import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -195,6 +196,15 @@ class MainActivity : FlutterFragmentActivity() {
           }
         }
 
+        "openTimers" -> {
+          try {
+            openTimers()
+            result.success(true)
+          } catch (e: Exception) {
+            result.error("TIMER_ERROR", "Could not open timers", e.message)
+          }
+        }
+
         "rewind" -> {
           try {
             val audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
@@ -330,6 +340,20 @@ class MainActivity : FlutterFragmentActivity() {
     val settingsIntent = Intent(Settings.ACTION_SETTINGS)
     settingsIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     startActivity(settingsIntent)
+  }
+
+  private fun openTimers() {
+    val timersIntent = Intent(AlarmClock.ACTION_SHOW_TIMERS)
+    timersIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+    try {
+      startActivity(timersIntent)
+    } catch (e: ActivityNotFoundException) {
+      // Not every clock app supports SHOW_TIMERS
+      val alarmsIntent = Intent(AlarmClock.ACTION_SHOW_ALARMS)
+      alarmsIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+      startActivity(alarmsIntent)
+    }
   }
 
   private fun deleteApp(packageName: String) {
