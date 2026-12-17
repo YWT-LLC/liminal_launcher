@@ -252,7 +252,7 @@ class _EventWidgetState extends State<EventWidget> {
             builder: (_, __, ___) => WideTile(
               widget.config,
               alignment: widget.pos.subAlign,
-              onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+              onLongPress: () => canToggleMenu(widget.config, menuControl),
               child: (widget._size == WWGGSize.button)
                   ? GestureDetector(
                       child: icon,
@@ -280,7 +280,7 @@ class _EventWidgetState extends State<EventWidget> {
                               )
                             : await launchApp(widget._shareDest!);
                       },
-                      onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+                      onLongPress: () => canToggleMenu(widget.config, menuControl),
                     )
                   : EzScrollBlocker(EzScrollView(
                       widget.config,
@@ -324,7 +324,7 @@ class _EventWidgetState extends State<EventWidget> {
 
                             if (!success && context.mounted) await selfDestruct();
                           },
-                          onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+                          onLongPress: () => canToggleMenu(widget.config, menuControl),
                           child: icon,
                         ),
                       ],

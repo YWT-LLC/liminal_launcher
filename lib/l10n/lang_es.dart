@@ -12,10 +12,16 @@ class LangEs extends Lang {
   String get aplAsc => 'Orden: ascendente';
 
   @override
+  String get aplBanishedList => 'Lista desterrada';
+
+  @override
   String get aplDate => 'Fecha';
 
   @override
   String get aplDsc => 'Orden: descendente';
+
+  @override
+  String get aplHiddenList => 'Lista oculta';
 
   @override
   String get aplName => 'Nombre';

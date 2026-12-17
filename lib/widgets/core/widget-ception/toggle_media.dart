@@ -107,7 +107,7 @@ class _ToggleMediaWidgetState extends State<ToggleMediaWidget> {
             builder: (_, __, ___) => WideTile(
               widget.config,
               alignment: widget.pos.subAlign,
-              onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+              onLongPress: () => canToggleMenu(widget.config, menuControl),
               child: EzIconButton(
                 widget.config,
                 tooltip: l10n(widget.config).togTitle,
@@ -182,7 +182,7 @@ class _ToggleMediaWidgetState extends State<ToggleMediaWidget> {
                         ],
                       ),
                 onPressed: (widget._size == WWGGSize.button) ? toggleMedia : doNothing,
-                onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+                onLongPress: () => canToggleMenu(widget.config, menuControl),
               ),
             ),
             menuChildren: _menuChildren(

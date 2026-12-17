@@ -1,8 +1,10 @@
 {
   "@@locale": "en_US",
   "aplAsc": "Order: ascending",
+  "aplBanishedList": "Banished list",
   "aplDate": "Date",
   "aplDsc": "Order: descending",
+  "aplHiddenList": "Hidden list",
   "aplName": "Name",
   "aplPublisher": "Publisher",
   "aplSize": "Size",

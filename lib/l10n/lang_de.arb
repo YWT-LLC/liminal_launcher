@@ -1,8 +1,10 @@
 {
   "@@locale": "de",
   "aplAsc": "Reihenfolge: aufsteigend",
+  "aplBanishedList": "Verbannte Liste",
   "aplDate": "Datum",
   "aplDsc": "Reihenfolge: absteigend",
+  "aplHiddenList": "Versteckte Liste",
   "aplName": "Name",
   "aplPublisher": "Herausgeber",
   "aplSize": "Größe",

@@ -135,7 +135,7 @@ class _ClockWidgetState extends State<ClockWidget> {
             builder: (_, __, ___) => WideTile(
               widget.config,
               alignment: widget.pos.subAlign,
-              onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+              onLongPress: () => canToggleMenu(widget.config, menuControl),
               child: EzTextBackground(
                 widget.config,
                 shape: widget._shape,

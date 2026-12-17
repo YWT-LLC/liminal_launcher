@@ -104,6 +104,12 @@ abstract class Lang {
   /// **'Order: ascending'**
   String get aplAsc;
 
+  /// No description provided for @aplBanishedList.
+  ///
+  /// In en, this message translates to:
+  /// **'Banished list'**
+  String get aplBanishedList;
+
   /// No description provided for @aplDate.
   ///
   /// In en, this message translates to:
@@ -115,6 +121,12 @@ abstract class Lang {
   /// In en, this message translates to:
   /// **'Order: descending'**
   String get aplDsc;
+
+  /// No description provided for @aplHiddenList.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden list'**
+  String get aplHiddenList;
 
   /// No description provided for @aplName.
   ///

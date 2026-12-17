@@ -192,6 +192,14 @@ List<Widget> _menuChildren(
   required LimPos pos,
 }) =>
     <Widget>[
+      // Edit home
+      EzMenuButton(
+        config,
+        label: l10n(config).mcEditHome,
+        icon: EzIcon(config, Icons.home),
+        onPressed: editToggle,
+      ),
+
       // Edit spacer
       _EditSpacer(config, appInfo, pos: pos, stateCheck: stateCheck),
 
@@ -221,14 +229,6 @@ List<Widget> _menuChildren(
 
       // Remove
       removeItem(config, appInfo, pos),
-
-      // Edit home
-      EzMenuButton(
-        config,
-        label: l10n(config).mcEditHome,
-        icon: EzIcon(config, Icons.home),
-        onPressed: editToggle,
-      ),
     ];
 
 //* Edit Widget *//

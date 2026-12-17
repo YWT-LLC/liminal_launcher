@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.2] - 2026-12-17
+## [Added]
+- Bug fixes
+- More menu buttons
+
 ## [1.2.1] - 2026-12-07
 ## [Added]
 - Reposition and spacer tutorials

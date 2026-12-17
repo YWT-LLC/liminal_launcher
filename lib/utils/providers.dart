@@ -602,7 +602,11 @@ class AppInfoProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> moveItemUpLane(EzProvider config, {required int lane, required int index}) async {
+  Future<void> moveItemUpLane(
+    EzProvider config, {
+    required int lane,
+    required int index,
+  }) async {
     if (interlinked || config.isDark) {
       final String item = _darkHomeMatrix[lane].removeAt(index);
       _darkHomeMatrix[lane + 1].add(item);
@@ -620,7 +624,11 @@ class AppInfoProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> moveItemDownLane(EzProvider config, {required int lane, required int index}) async {
+  Future<void> moveItemDownLane(
+    EzProvider config, {
+    required int lane,
+    required int index,
+  }) async {
     if (interlinked || config.isDark) {
       final String item = _darkHomeMatrix[lane].removeAt(index);
       _darkHomeMatrix[lane - 1].add(item);
@@ -638,7 +646,11 @@ class AppInfoProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _reorderLanes(EzProvider config, int oldPos, int newPos) async {
+  Future<void> _reorderLanes(
+    EzProvider config,
+    int oldPos,
+    int newPos,
+  ) async {
     if (interlinked || config.isDark) {
       final List<String> lane = _darkHomeMatrix.removeAt(oldPos);
       _darkHomeMatrix.insert(newPos, lane);
@@ -676,7 +688,11 @@ class AppInfoProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> hideApp(EzProvider config, BuildContext context, String package) async {
+  Future<void> hideApp(
+    EzProvider config,
+    BuildContext context,
+    String package,
+  ) async {
     bool? both;
 
     if (interlinked || config.isDark) {
@@ -777,7 +793,11 @@ class AppInfoProvider extends ChangeNotifier {
     await _clearHomeOf(config, package, both ?? interlinked);
   }
 
-  Future<bool> showApp(EzProvider config, String package, {bool batch = false}) async {
+  Future<bool> showApp(
+    EzProvider config,
+    String package, {
+    bool batch = false,
+  }) async {
     if (interlinked || config.isDark) {
       if (!_darkHidden.contains(package)) return false;
       final bool worthAsk = !batch && !interlinked && _lightHidden.contains(package);
@@ -844,7 +864,11 @@ class AppInfoProvider extends ChangeNotifier {
     return true;
   }
 
-  Future<bool> banishApp(EzProvider config, BuildContext context, AppInfo app) async {
+  Future<bool> banishApp(
+    EzProvider config,
+    BuildContext context,
+    AppInfo app,
+  ) async {
     const String curr = 'curr'; // not for user, don't translate
     const String both = 'both';
 
@@ -914,7 +938,6 @@ class AppInfoProvider extends ChangeNotifier {
     return true;
   }
 
-  /// Does notify
   Future<void> cloneMatrix(bool keepDark) async {
     if (keepDark) {
       final List<List<String>> homeCopy =
@@ -970,7 +993,41 @@ class AppInfoProvider extends ChangeNotifier {
     if (!batch) notifyListeners();
   }
 
-  Future<void> _clearHomeOf(EzProvider? config, String package, bool both) async {
+  /// [both] is ignored when [interlinked]
+  Future<void> clearHidden(EzProvider config, {required bool both}) async {
+    if (interlinked || both || config.isDark) {
+      _darkHidden.clear();
+      unawaited(EzManager.setStringList(darkHiddenIDsKey, <String>[]));
+    }
+
+    if (interlinked || both || !config.isDark) {
+      _lightHidden.clear();
+      unawaited(EzManager.setStringList(lightHiddenIDsKey, <String>[]));
+    }
+
+    notifyListeners();
+  }
+
+  /// [both] is ignored when [interlinked]
+  Future<void> clearBanished(EzProvider config, {required bool both}) async {
+    if (interlinked || both || config.isDark) {
+      _darkBanished.clear();
+      unawaited(EzManager.setStringList(darkBanishIDsKey, <String>[]));
+    }
+
+    if (interlinked || both || !config.isDark) {
+      _lightBanished.clear();
+      unawaited(EzManager.setStringList(lightBanishIDsKey, <String>[]));
+    }
+
+    notifyListeners();
+  }
+
+  Future<void> _clearHomeOf(
+    EzProvider? config,
+    String package,
+    bool both,
+  ) async {
     await ezNoTouch(config, () async {
       if (config == null || both || config.isDark) {
         final List<List<String>> copy = List<List<String>>.from(_darkHomeMatrix);

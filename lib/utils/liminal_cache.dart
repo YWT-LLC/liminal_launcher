@@ -118,6 +118,8 @@ class LiminalCache extends EzAppCache {
   }
 }
 
+// Local caches //
+
 class DesignCache {
   final BoxDecoration? wallpaper;
   final bool pages;

@@ -107,6 +107,16 @@ Future<void> fastForward() async {
   }
 }
 
+/// Open the system clock app
+/// Directly to the timers page when supported
+Future<void> openTimers() async {
+  try {
+    await platform.invokeMethod('openTimers');
+  } catch (e) {
+    ezLog('Failed to open timers: $e');
+  }
+}
+
 Future<void> rewind() async {
   try {
     await platform.invokeMethod('rewind');

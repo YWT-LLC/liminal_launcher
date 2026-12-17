@@ -12,10 +12,16 @@ class LangEn extends Lang {
   String get aplAsc => 'Order: ascending';
 
   @override
+  String get aplBanishedList => 'Banished list';
+
+  @override
   String get aplDate => 'Date';
 
   @override
   String get aplDsc => 'Order: descending';
+
+  @override
+  String get aplHiddenList => 'Hidden list';
 
   @override
   String get aplName => 'Name';
@@ -981,10 +987,16 @@ class LangEnUs extends LangEn {
   String get aplAsc => 'Order: ascending';
 
   @override
+  String get aplBanishedList => 'Banished list';
+
+  @override
   String get aplDate => 'Date';
 
   @override
   String get aplDsc => 'Order: descending';
+
+  @override
+  String get aplHiddenList => 'Hidden list';
 
   @override
   String get aplName => 'Name';

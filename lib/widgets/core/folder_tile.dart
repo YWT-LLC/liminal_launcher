@@ -114,6 +114,18 @@ class _AppFolderState extends State<FolderTile> {
     }
   }
 
+  Future<void> removeApp(String package) => ezNoTouch(
+        widget.config,
+        () => widget.appInfo.updateFolder(
+          widget.config,
+          lane: widget.pos.lane,
+          index: widget.pos.index,
+          name: widget.name,
+          extra: widget.data.join(configSplit),
+          ids: widget.appList.where((String entry) => entry != package).toList(),
+        ),
+      );
+
   Future<void> showApps() async {
     editingMarked
         ? (marked.value == widget.pos ? doNothing() : setState(() => marked.value = widget.pos))
@@ -137,6 +149,10 @@ class _AppFolderState extends State<FolderTile> {
                                 onSelected: (AppInfo app) async {
                                   Navigator.of(mCon).pop();
                                   await launchApp(app);
+                                },
+                                onRemove: () async {
+                                  Navigator.of(mCon).pop();
+                                  await removeApp(package);
                                 },
                                 hAlign: widget.pos.hAlign,
                                 vAlign: widget.pos.vAlign,
@@ -177,7 +193,7 @@ class _AppFolderState extends State<FolderTile> {
               builder: (_, __, ___) => WideTile(
                 widget.config,
                 onTap: showApps,
-                onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+                onLongPress: () => canToggleMenu(widget.config, menuControl),
                 alignment: widget.pos.subAlign,
                 child: FolderButton(
                   widget.config,
@@ -192,7 +208,7 @@ class _AppFolderState extends State<FolderTile> {
                   backgroundFill: widget._backgroundFill ?? widget.config.surfaceFill,
                   outlineFill: widget._outlineFill ?? widget.config.primaryContainerFill,
                   onPressed: showApps,
-                  onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+                  onLongPress: () => canToggleMenu(widget.config, menuControl),
                 ),
               ),
               menuChildren: _menuChildren(
@@ -614,7 +630,10 @@ Future<void> editFolder(
                 backgroundFill: backgroundFill,
                 outlineFill: outlineFill,
                 onPressed: doNothing,
-                onLongPress: doNothing,
+                onLongPress: () async {
+                  final IconData? choice = await chooseIcon(config, pContext);
+                  if (choice != null) setModal(() => icon = choice);
+                },
               ),
               EzDivider(config, height: config.spacing * 2),
 

@@ -372,6 +372,69 @@ class _AppListScreenState extends State<AppListScreen> {
             ),
           ),
           fabs: <Widget>[
+            // Reset hidden/banished
+            if (widget.listConfig.include == true &&
+                widget.listConfig.listContent.contains(ListContent.hidden) &&
+                (appInfo.hidden(config).isNotEmpty ||
+                    appInfo.banished(config).isNotEmpty)) ...<Widget>[
+              config.spacer,
+              FloatingActionButton(
+                heroTag: 'reset_FAB',
+                onPressed: () => showDialog(
+                  context: context,
+                  builder: (_) {
+                    bool updateBoth = true;
+
+                    return StatefulBuilder(
+                      builder: (BuildContext dCon, StateSetter setDialog) => EzAlertDialog(
+                        config,
+                        title: Text(l10n(config).fldResetWhat, textAlign: TextAlign.center),
+                        content: interlinked
+                            ? null
+                            : EzSwitchPair(
+                                config,
+                                key: ValueKey<String>('rlb-$updateBoth'),
+                                value: updateBoth,
+                                text: config.ezL10n.ssResetBoth,
+                                onChanged: (bool? choice) {
+                                  if (choice == null) return;
+                                  setDialog(() => updateBoth = choice);
+                                },
+                              ),
+                        actions: <Widget>[
+                          EzAction(
+                            config,
+                            text: l10n(config).aplHiddenList,
+                            onPressed: () async {
+                              Navigator.of(dCon).pop();
+                              await appInfo.clearHidden(config, both: updateBoth);
+                            },
+                          ),
+                          EzAction(
+                            config,
+                            text: l10n(config).aplBanishedList,
+                            onPressed: () async {
+                              Navigator.of(dCon).pop();
+                              await appInfo.clearBanished(config, both: updateBoth);
+                            },
+                          ),
+                          EzAction(
+                            config,
+                            text: config.ezL10n.gCancel,
+                            onPressed: () => Navigator.of(dCon).pop(),
+                          ),
+                        ],
+                        needsClose: false,
+                      ),
+                    );
+                  },
+                ),
+                backgroundColor: config.secondaryFill.asColor,
+                foregroundColor: config.onSecondary,
+                child: EzIcon(config, Icons.refresh, fill: config.onSecondaryFiller),
+              ),
+            ],
+
             config.spacer,
 
             // Scroll to top

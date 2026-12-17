@@ -162,7 +162,7 @@ class _TimerWidgetState extends State<TimerWidget> {
             builder: (_, __, ___) => WideTile(
               widget.config,
               alignment: widget.pos.subAlign,
-              onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+              onLongPress: () => canToggleMenu(widget.config, menuControl),
               child: (widget._size == WWGGSize.button)
                   ? EzIconButton(
                       widget.config,
@@ -182,7 +182,7 @@ class _TimerWidgetState extends State<TimerWidget> {
                                 showCloseIcon: false,
                               );
                       },
-                      onLongPress: () async => await canToggleMenu(widget.config, menuControl),
+                      onLongPress: () => canToggleMenu(widget.config, menuControl),
                     )
                   : EzScrollBlocker(EzScrollView(
                       widget.config,
@@ -370,6 +370,14 @@ List<Widget> _menuChildren(
               await setTimer(parts.map((String p) => _toInt(p)).toList());
             },
           )),
+
+      // Open app
+      EzMenuButton(
+        config,
+        label: config.ezL10n.gOpen,
+        icon: EzIcon(config, Icons.launch),
+        onPressed: openTimers,
+      ),
 
       // Edit
       _EditTimer(
