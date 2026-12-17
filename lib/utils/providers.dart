@@ -872,7 +872,6 @@ class AppInfoProvider extends ChangeNotifier {
     const String curr = 'curr'; // not for user, don't translate
     const String both = 'both';
 
-    // TODO: update now that you can restore
     final String? choice = await showDialog(
       context: context,
       builder: (BuildContext dCon) => EzAlertDialog(
@@ -939,16 +938,6 @@ class AppInfoProvider extends ChangeNotifier {
     return true;
   }
 
-  // TODO: complete
-  Future<bool> restoreApp(
-    EzProvider config,
-    String package, {
-    bool batch = false,
-  }) async {
-    return true;
-  }
-
-  /// Does notify
   Future<void> cloneMatrix(bool keepDark) async {
     if (keepDark) {
       final List<List<String>> homeCopy =
@@ -1002,6 +991,36 @@ class AppInfoProvider extends ChangeNotifier {
     }
 
     if (!batch) notifyListeners();
+  }
+
+  /// [both] is ignored when [interlinked]
+  Future<void> clearHidden(EzProvider config, {required bool both}) async {
+    if (interlinked || both || config.isDark) {
+      _darkHidden.clear();
+      unawaited(EzManager.setStringList(darkHiddenIDsKey, <String>[]));
+    }
+
+    if (interlinked || both || !config.isDark) {
+      _lightHidden.clear();
+      unawaited(EzManager.setStringList(lightHiddenIDsKey, <String>[]));
+    }
+
+    notifyListeners();
+  }
+
+  /// [both] is ignored when [interlinked]
+  Future<void> clearBanished(EzProvider config, {required bool both}) async {
+    if (interlinked || both || config.isDark) {
+      _darkBanished.clear();
+      unawaited(EzManager.setStringList(darkBanishIDsKey, <String>[]));
+    }
+
+    if (interlinked || both || !config.isDark) {
+      _lightBanished.clear();
+      unawaited(EzManager.setStringList(lightBanishIDsKey, <String>[]));
+    }
+
+    notifyListeners();
   }
 
   Future<void> _clearHomeOf(
