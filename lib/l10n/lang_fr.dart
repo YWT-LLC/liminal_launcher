@@ -12,10 +12,16 @@ class LangFr extends Lang {
   String get aplAsc => 'Ordre : croissant';
 
   @override
+  String get aplBanishedList => 'Liste bannie';
+
+  @override
   String get aplDate => 'Date';
 
   @override
   String get aplDsc => 'Ordre : décroissant';
+
+  @override
+  String get aplHiddenList => 'Liste masquée';
 
   @override
   String get aplName => 'Nom';

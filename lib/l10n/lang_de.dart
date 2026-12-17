@@ -12,10 +12,16 @@ class LangDe extends Lang {
   String get aplAsc => 'Reihenfolge: aufsteigend';
 
   @override
+  String get aplBanishedList => 'Verbannte Liste';
+
+  @override
   String get aplDate => 'Datum';
 
   @override
   String get aplDsc => 'Reihenfolge: absteigend';
+
+  @override
+  String get aplHiddenList => 'Versteckte Liste';
 
   @override
   String get aplName => 'Name';
