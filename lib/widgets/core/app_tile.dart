@@ -496,15 +496,6 @@ List<Widget> _baseMC(
           onPressed: () => appInfo.showApp(config, app.package),
         ),
 
-      // Restore (if banished)
-      if (appInfo.banished(config).contains(app.package))
-        EzMenuButton(
-          config,
-          label: l10n(config).mcShow,
-          icon: EzIcon(config, Icons.visibility),
-          onPressed: () => appInfo.restoreApp(config, app.package),
-        ),
-
       // Info
       EzMenuButton(
         config,
