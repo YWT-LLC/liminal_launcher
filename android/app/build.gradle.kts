@@ -29,8 +29,6 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         multiDexEnabled = true
-        
-        manifestPlaceholders["appName"] = "Liminal Launcher"
     }
 
     signingConfigs {
@@ -40,7 +38,7 @@ android {
             storeFile = keystoreProperties["storeFile"]?.let { file(it) }
             storePassword = keystoreProperties["storePassword"] as String
         }
-   }
+    }
 
     buildTypes {
         getByName("release") {
@@ -49,7 +47,6 @@ android {
         
         getByName("debug") {
             applicationIdSuffix = ".debug"
-            manifestPlaceholders["appName"] = "Liminal Debugger"
         }
     }
 }
