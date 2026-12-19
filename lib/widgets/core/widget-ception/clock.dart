@@ -487,38 +487,36 @@ Future<void> _openEdits(
                 style: config.labelStyle,
               ),
               EzWrap(
+                config,
                 children: <EzButtonShape>[
                   EzButtonShape.pill,
                   EzButtonShape.rect,
                   EzButtonShape.roundRect,
                   EzButtonShape.jewel,
                 ]
-                    .map((EzButtonShape bs) => ezWrap(
-                          config,
-                          child: EzCol(
-                            children: <Widget>[
-                              EzElevatedButton(
-                                config,
-                                text: bs.name(config.ezL10n),
-                                textStyle: bs == shape
-                                    ? config.bodyStyle?.copyWith(color: config.onPrimary)
-                                    : config.bodyStyle,
-                                style: bs == shape
-                                    ? ElevatedButton.styleFrom(
-                                        backgroundBuilder: config.smartLayer(
-                                          fill: config.primaryFill,
-                                          borderRadius: bs.radius,
-                                          shape: bs.shape,
-                                        ),
-                                        backgroundColor: config.primaryFill.asColor,
-                                        foregroundColor: config.onPrimary,
+                    .map((EzButtonShape bs) => EzCol(
+                          children: <Widget>[
+                            EzElevatedButton(
+                              config,
+                              text: bs.name(config.ezL10n),
+                              textStyle: bs == shape
+                                  ? config.bodyStyle?.copyWith(color: config.onPrimary)
+                                  : config.bodyStyle,
+                              style: bs == shape
+                                  ? ElevatedButton.styleFrom(
+                                      backgroundBuilder: config.smartLayer(
+                                        fill: config.primaryFill,
+                                        borderRadius: bs.radius,
                                         shape: bs.shape,
-                                      )
-                                    : ElevatedButton.styleFrom(shape: bs.shape),
-                                onPressed: () => setModal(() => shape = bs),
-                              ),
-                            ],
-                          ),
+                                      ),
+                                      backgroundColor: config.primaryFill.asColor,
+                                      foregroundColor: config.onPrimary,
+                                      shape: bs.shape,
+                                    )
+                                  : ElevatedButton.styleFrom(shape: bs.shape),
+                              onPressed: () => setModal(() => shape = bs),
+                            ),
+                          ],
                         ))
                     .toList(),
               ),

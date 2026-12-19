@@ -297,6 +297,7 @@ class _AppListScreenState extends State<AppListScreen> {
                             mainAxisAlignment: vAlign.mainAxis,
                             crossAxisAlignment: hAlign.crossAxis,
                             child: EzWrap(
+                              config,
                               alignment: hAlign.wrapAxis,
                               runAlignment: vAlign.wrapAxis,
                               crossAxisAlignment: vAlign.wrapCrossAxis,
@@ -311,21 +312,18 @@ class _AppListScreenState extends State<AppListScreen> {
                                               .toLowerCase()
                                               .contains(searchControl.text.toLowerCase())
                                           : true))
-                                  .map((AppInfo app) => ezWrap(
+                                  .map((AppInfo app) => AppTile(
                                         config,
-                                        key: ValueKey<String>(app.package),
-                                        child: AppTile(
-                                          config,
-                                          appInfo: appInfo,
-                                          state: TileState.standard,
-                                          rippleProgress: rippleProgress,
-                                          app: app,
-                                          location: AppLocation.list,
-                                          onSelected: widget.listConfig.onSelected,
-                                          hAlign: hAlign,
-                                          vAlign: vAlign,
-                                          verbStart: listSort,
-                                        ),
+                                        // TODO: test (removed key layer (literal key... not the synonym of important))
+                                        appInfo: appInfo,
+                                        state: TileState.standard,
+                                        rippleProgress: rippleProgress,
+                                        app: app,
+                                        location: AppLocation.list,
+                                        onSelected: widget.listConfig.onSelected,
+                                        hAlign: hAlign,
+                                        vAlign: vAlign,
+                                        verbStart: listSort,
                                       ))
                                   .toList(),
                             ),

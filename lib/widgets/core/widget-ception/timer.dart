@@ -774,19 +774,17 @@ Future<void> _openEdits(
 
         // List
         EzWrap(
+          config,
           children: quick
-              .map((String time) => ezWrap(
+              .map((String time) => EzElevatedButton(
                     config,
-                    child: EzElevatedButton(
-                      config,
-                      key: ValueKey<String>(time),
-                      text: time,
-                      onPressed: () {
-                        quick.remove(time);
-                        quick.sort();
-                        setModal(() {});
-                      },
-                    ),
+                    key: ValueKey<String>(time),
+                    text: time,
+                    onPressed: () {
+                      quick.remove(time);
+                      quick.sort();
+                      setModal(() {});
+                    },
                   ))
               .toList(),
         ),

@@ -544,11 +544,9 @@ Future<void> _openEdits(
 
           Text(l10n(config).gShown, textAlign: TextAlign.center, style: config.labelStyle),
           EzWrap(
+            config,
             children: <Widget>[
-              ...shown.map(
-                (Engine e) => ezWrap(
-                  config,
-                  child: EzElevatedIconButton(
+              ...shown.map((Engine e) => EzElevatedIconButton(
                     config,
                     key: ValueKey<Engine>(e),
                     enabled: shown.length > 1,
@@ -567,198 +565,193 @@ Future<void> _openEdits(
                             if (initConfig.engine == e) curr = shown.first;
                             setModal(() {});
                           },
-                  ),
-                ),
-              ),
-              ezWrap(
+                  )),
+              EzElevatedIconButton(
+                key: const ValueKey<String>('addNew'),
                 config,
-                child: EzElevatedIconButton(
-                  key: const ValueKey<String>('addNew'),
-                  config,
-                  icon: EzIcon(config, Icons.add),
-                  label: l10n(config).srcCustom,
-                  onPressed: () async {
-                    final TextEditingController nameCon = TextEditingController();
-                    IconData icon = Icons.search;
-                    final TextEditingController baseCon = TextEditingController();
-                    final TextEditingController pathCon = TextEditingController();
-                    final TextEditingController queryCon = TextEditingController();
+                icon: EzIcon(config, Icons.add),
+                label: l10n(config).srcCustom,
+                onPressed: () async {
+                  final TextEditingController nameCon = TextEditingController();
+                  IconData icon = Icons.search;
+                  final TextEditingController baseCon = TextEditingController();
+                  final TextEditingController pathCon = TextEditingController();
+                  final TextEditingController queryCon = TextEditingController();
 
-                    final double fieldHeight = appIconSize(config);
-                    final double fieldWidth = widthOf(mCon) / 2;
-                    double bottomSpace = config.spacing * 2;
+                  final double fieldHeight = appIconSize(config);
+                  final double fieldWidth = widthOf(mCon) / 2;
+                  double bottomSpace = config.spacing * 2;
 
-                    final Engine? custom = await ezModal(
-                      config,
-                      context: pContext,
-                      builder: (_) => StatefulBuilder(
-                        builder: (BuildContext customCon, StateSetter setCustom) {
-                          void shrink(_) => setCustom(() => bottomSpace = (config.spacing * 2));
+                  final Engine? custom = await ezModal(
+                    config,
+                    context: pContext,
+                    builder: (_) => StatefulBuilder(
+                      builder: (BuildContext customCon, StateSetter setCustom) {
+                        void shrink(_) => setCustom(() => bottomSpace = (config.spacing * 2));
 
-                          Future<void> grow() async {
-                            // Wait a bit for the keyboard to open
-                            await Future<void>.delayed(keyTime);
-                            setCustom(
-                              () => bottomSpace = ((config.spacing * 2) +
-                                  MediaQuery.of(pContext).viewInsets.bottom),
-                            );
-                          }
-
-                          return ezModalScroll(
-                            config,
-                            children: <Widget>[
-                              // Name && icon
-                              EzRow(
-                                config,
-                                children: <Widget>[
-                                  EzTextField(
-                                    controller: nameCon,
-                                    constraints: BoxConstraints.tightFor(
-                                      height: fieldHeight,
-                                      width: fieldWidth,
-                                    ),
-                                    errorConstraints: BoxConstraints.tightFor(width: fieldWidth),
-                                    hintText: '${l10n(config).srcName}(Ecosia)',
-                                    onFieldSubmitted: shrink,
-                                    onTap: grow,
-                                    validator: (String? check) => validateName(config, check),
-                                  ),
-                                  config.rowMargin,
-                                  EzIconButton(
-                                    config,
-                                    icon: EzIcon(config, icon),
-                                    tooltip: l10n(config).gPreview,
-                                    onPressed: () async {
-                                      final IconData? choice = await chooseIcon(config, pContext);
-                                      if (choice != null) setCustom(() => icon = choice);
-                                    },
-                                  ),
-                                ],
-                              ),
-                              config.spacer,
-
-                              // Base site
-                              EzTextField(
-                                controller: baseCon,
-                                constraints: BoxConstraints.tightFor(
-                                  height: fieldHeight,
-                                  width: fieldWidth,
-                                ),
-                                errorConstraints: BoxConstraints.tightFor(width: fieldWidth),
-                                hintText: '${l10n(config).srcBase}(ecosia.org)',
-                                onFieldSubmitted: shrink,
-                                onTap: grow,
-                                validator: (String? check) => validateName(config, check),
-                              ),
-                              config.spacer,
-
-                              // Path
-                              EzTextField(
-                                controller: pathCon,
-                                constraints: BoxConstraints.tightFor(
-                                  height: fieldHeight,
-                                  width: fieldWidth,
-                                ),
-                                errorConstraints: BoxConstraints.tightFor(width: fieldWidth),
-                                hintText: '${l10n(config).srcPath}(/search)',
-                                onFieldSubmitted: shrink,
-                                onTap: grow,
-                                validator: (String? check) => validateName(config, check),
-                              ),
-                              config.spacer,
-
-                              // Parameter
-                              EzTextField(
-                                controller: queryCon,
-                                constraints: BoxConstraints.tightFor(
-                                  height: fieldHeight,
-                                  width: fieldWidth,
-                                ),
-                                errorConstraints: BoxConstraints.tightFor(width: fieldWidth),
-                                hintText: '${l10n(config).srcParameter}(q)',
-                                onFieldSubmitted: shrink,
-                                onTap: grow,
-                                validator: (String? check) => validateName(config, check),
-                              ),
-                              config.separator,
-
-                              // Add/cancel
-                              EzRow(
-                                config,
-                                children: <Widget>[
-                                  EzTextIconButton(
-                                    config,
-                                    icon: EzIcon(config, Icons.cancel_outlined),
-                                    label: config.ezL10n.gCancel,
-                                    style: TextButton.styleFrom(
-                                      padding: EdgeInsets.zero,
-                                      backgroundColor: config.surfaceContainerFill.asColor,
-                                    ),
-                                    onPressed: () => Navigator.of(customCon).pop(),
-                                  ),
-                                  config.rowSpacer,
-                                  EzTextIconButton(
-                                    config,
-                                    icon: EzIcon(config, Icons.done),
-                                    label: l10n(config).gAdd,
-                                    style: TextButton.styleFrom(
-                                      padding: EdgeInsets.zero,
-                                      backgroundColor: config.surfaceContainerFill.asColor,
-                                    ),
-                                    onPressed: () {
-                                      if (nameCon.text.trim().isEmpty) {
-                                        ezSnackBar(
-                                          config,
-                                          context: customCon,
-                                          message: l10n(config).srcNonEmpty,
-                                        );
-                                        return;
-                                      }
-
-                                      if (shown.any(
-                                        (Engine e) => (!Engine.defaultSet.contains(e) &&
-                                            e.name == nameCon.text),
-                                      )) {
-                                        ezSnackBar(
-                                          config,
-                                          context: customCon,
-                                          message: l10n(config).srcSameName,
-                                        );
-                                        return;
-                                      }
-
-                                      Navigator.of(customCon).pop(
-                                        Engine(
-                                          name: nameCon.text,
-                                          icon: icon,
-                                          id: 'zz_custom_${nameCon.text}',
-                                          base: baseCon.text,
-                                          path: pathCon.text,
-                                          query: queryCon.text,
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ],
-                              ),
-                              config.spacer,
-
-                              // Warning
-                              Text(
-                                l10n(config).srcPlayResponsibly,
-                                textAlign: TextAlign.center,
-                                style: config.labelStyle,
-                              ),
-                              EzSpacer(bottomSpace),
-                            ],
+                        Future<void> grow() async {
+                          // Wait a bit for the keyboard to open
+                          await Future<void>.delayed(keyTime);
+                          setCustom(
+                            () => bottomSpace =
+                                ((config.spacing * 2) + MediaQuery.of(pContext).viewInsets.bottom),
                           );
-                        },
-                      ),
-                    );
+                        }
 
-                    if (custom != null) shown.add(custom);
-                  },
-                ),
+                        return ezModalScroll(
+                          config,
+                          children: <Widget>[
+                            // Name && icon
+                            EzRow(
+                              config,
+                              children: <Widget>[
+                                EzTextField(
+                                  controller: nameCon,
+                                  constraints: BoxConstraints.tightFor(
+                                    height: fieldHeight,
+                                    width: fieldWidth,
+                                  ),
+                                  errorConstraints: BoxConstraints.tightFor(width: fieldWidth),
+                                  hintText: '${l10n(config).srcName}(Ecosia)',
+                                  onFieldSubmitted: shrink,
+                                  onTap: grow,
+                                  validator: (String? check) => validateName(config, check),
+                                ),
+                                config.rowMargin,
+                                EzIconButton(
+                                  config,
+                                  icon: EzIcon(config, icon),
+                                  tooltip: l10n(config).gPreview,
+                                  onPressed: () async {
+                                    final IconData? choice = await chooseIcon(config, pContext);
+                                    if (choice != null) setCustom(() => icon = choice);
+                                  },
+                                ),
+                              ],
+                            ),
+                            config.spacer,
+
+                            // Base site
+                            EzTextField(
+                              controller: baseCon,
+                              constraints: BoxConstraints.tightFor(
+                                height: fieldHeight,
+                                width: fieldWidth,
+                              ),
+                              errorConstraints: BoxConstraints.tightFor(width: fieldWidth),
+                              hintText: '${l10n(config).srcBase}(ecosia.org)',
+                              onFieldSubmitted: shrink,
+                              onTap: grow,
+                              validator: (String? check) => validateName(config, check),
+                            ),
+                            config.spacer,
+
+                            // Path
+                            EzTextField(
+                              controller: pathCon,
+                              constraints: BoxConstraints.tightFor(
+                                height: fieldHeight,
+                                width: fieldWidth,
+                              ),
+                              errorConstraints: BoxConstraints.tightFor(width: fieldWidth),
+                              hintText: '${l10n(config).srcPath}(/search)',
+                              onFieldSubmitted: shrink,
+                              onTap: grow,
+                              validator: (String? check) => validateName(config, check),
+                            ),
+                            config.spacer,
+
+                            // Parameter
+                            EzTextField(
+                              controller: queryCon,
+                              constraints: BoxConstraints.tightFor(
+                                height: fieldHeight,
+                                width: fieldWidth,
+                              ),
+                              errorConstraints: BoxConstraints.tightFor(width: fieldWidth),
+                              hintText: '${l10n(config).srcParameter}(q)',
+                              onFieldSubmitted: shrink,
+                              onTap: grow,
+                              validator: (String? check) => validateName(config, check),
+                            ),
+                            config.separator,
+
+                            // Add/cancel
+                            EzRow(
+                              config,
+                              children: <Widget>[
+                                EzTextIconButton(
+                                  config,
+                                  icon: EzIcon(config, Icons.cancel_outlined),
+                                  label: config.ezL10n.gCancel,
+                                  style: TextButton.styleFrom(
+                                    padding: EdgeInsets.zero,
+                                    backgroundColor: config.surfaceContainerFill.asColor,
+                                  ),
+                                  onPressed: () => Navigator.of(customCon).pop(),
+                                ),
+                                config.rowSpacer,
+                                EzTextIconButton(
+                                  config,
+                                  icon: EzIcon(config, Icons.done),
+                                  label: l10n(config).gAdd,
+                                  style: TextButton.styleFrom(
+                                    padding: EdgeInsets.zero,
+                                    backgroundColor: config.surfaceContainerFill.asColor,
+                                  ),
+                                  onPressed: () {
+                                    if (nameCon.text.trim().isEmpty) {
+                                      ezSnackBar(
+                                        config,
+                                        context: customCon,
+                                        message: l10n(config).srcNonEmpty,
+                                      );
+                                      return;
+                                    }
+
+                                    if (shown.any(
+                                      (Engine e) => (!Engine.defaultSet.contains(e) &&
+                                          e.name == nameCon.text),
+                                    )) {
+                                      ezSnackBar(
+                                        config,
+                                        context: customCon,
+                                        message: l10n(config).srcSameName,
+                                      );
+                                      return;
+                                    }
+
+                                    Navigator.of(customCon).pop(
+                                      Engine(
+                                        name: nameCon.text,
+                                        icon: icon,
+                                        id: 'zz_custom_${nameCon.text}',
+                                        base: baseCon.text,
+                                        path: pathCon.text,
+                                        query: queryCon.text,
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ],
+                            ),
+                            config.spacer,
+
+                            // Warning
+                            Text(
+                              l10n(config).srcPlayResponsibly,
+                              textAlign: TextAlign.center,
+                              style: config.labelStyle,
+                            ),
+                            EzSpacer(bottomSpace),
+                          ],
+                        );
+                      },
+                    ),
+                  );
+
+                  if (custom != null) shown.add(custom);
+                },
               ),
             ],
           ),
@@ -772,28 +765,26 @@ Future<void> _openEdits(
           // Hidden //
 
           EzWrap(
+            config,
             children: hidden
-                .map((Engine e) => ezWrap(
+                .map((Engine e) => EzElevatedIconButton(
                       config,
-                      child: EzElevatedIconButton(
-                        config,
-                        key: ValueKey<Engine>(e),
-                        icon: EzIcon(config, e.icon),
-                        label: e.name,
-                        onPressed: () {
-                          hidden.remove(e);
-                          shown.add(e);
-                          shown.sort();
-                          setModal(() {});
-                        },
-                        onLongPress: Engine.defaultSet.contains(e)
-                            ? null
-                            : () {
-                                shown.remove(e);
-                                if (initConfig.engine == e) curr = shown.first;
-                                setModal(() {});
-                              },
-                      ),
+                      key: ValueKey<Engine>(e),
+                      icon: EzIcon(config, e.icon),
+                      label: e.name,
+                      onPressed: () {
+                        hidden.remove(e);
+                        shown.add(e);
+                        shown.sort();
+                        setModal(() {});
+                      },
+                      onLongPress: Engine.defaultSet.contains(e)
+                          ? null
+                          : () {
+                              shown.remove(e);
+                              if (initConfig.engine == e) curr = shown.first;
+                              setModal(() {});
+                            },
                     ))
                 .toList(),
           ),

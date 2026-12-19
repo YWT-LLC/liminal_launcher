@@ -136,27 +136,25 @@ class _AppFolderState extends State<FolderTile> {
               widget.config,
               children: <Widget>[
                 EzWrap(
+                  widget.config,
                   children: widget.appList
                       .map((String package) => widget.appInfo.appMap.containsKey(package)
-                          ? ezWrap(
+                          ? AppTile(
                               widget.config,
-                              child: AppTile(
-                                widget.config,
-                                appInfo: widget.appInfo,
-                                state: state,
-                                app: widget.appInfo.appMap[package]!,
-                                location: AppLocation.folder,
-                                onSelected: (AppInfo app) async {
-                                  Navigator.of(mCon).pop();
-                                  await launchApp(app);
-                                },
-                                onRemove: () async {
-                                  Navigator.of(mCon).pop();
-                                  await removeApp(package);
-                                },
-                                hAlign: widget.pos.hAlign,
-                                vAlign: widget.pos.vAlign,
-                              ),
+                              appInfo: widget.appInfo,
+                              state: state,
+                              app: widget.appInfo.appMap[package]!,
+                              location: AppLocation.folder,
+                              onSelected: (AppInfo app) async {
+                                Navigator.of(mCon).pop();
+                                await launchApp(app);
+                              },
+                              onRemove: () async {
+                                Navigator.of(mCon).pop();
+                                await removeApp(package);
+                              },
+                              hAlign: widget.pos.hAlign,
+                              vAlign: widget.pos.vAlign,
                             )
                           : const SizedBox.shrink())
                       .where((Widget entry) => entry.runtimeType != SizedBox)
@@ -786,170 +784,157 @@ Future<void> editFolder(
                   config.spacer,
 
                   // Color wrap
-                  EzWrap(children: <Widget>[
+                  EzWrap(config, children: <Widget>[
                     // Text
-                    ezWrap(
+                    EzElevatedIconButton(
                       config,
-                      child: EzElevatedIconButton(
-                        config,
-                        onPressed: () async {
-                          final String? picked = await ezColorPicker(
-                            config,
-                            context: pContext,
-                            picking: textColor.toARGB32().toString(),
-                            allowGradient: false,
-                          );
+                      onPressed: () async {
+                        final String? picked = await ezColorPicker(
+                          config,
+                          context: pContext,
+                          picking: textColor.toARGB32().toString(),
+                          allowGradient: false,
+                        );
 
-                          if (picked != null) {
-                            final int? cv = int.tryParse(picked);
-                            if (cv != null) setModal(() => textColor = Color(cv));
-                          }
-                        },
-                        onLongPress: () => setModal(() => textColor = config.onSurface),
-                        icon: Container(
-                          decoration: config.boxDeco(
-                            border: config.boxBorder(),
-                            shape: BoxShape.circle,
-                          ),
-                          child: textColor == Colors.transparent
-                              ? EzAvatar(
-                                  config,
-                                  fill: config.surfaceFill,
-                                  foregroundColor: config.onSurface,
-                                  radius: iconRadius + config.padding,
-                                  child: EzIcon(config, Icons.visibility_off),
-                                )
-                              : EzAvatar(
-                                  config,
-                                  fill: EzSwitchColor(color: textColor),
-                                  radius: iconRadius + config.padding,
-                                ),
+                        if (picked != null) {
+                          final int? cv = int.tryParse(picked);
+                          if (cv != null) setModal(() => textColor = Color(cv));
+                        }
+                      },
+                      onLongPress: () => setModal(() => textColor = config.onSurface),
+                      icon: Container(
+                        decoration: config.boxDeco(
+                          border: config.boxBorder(),
+                          shape: BoxShape.circle,
                         ),
-                        label: config.ezL10n.csOnSurface,
-                        textAlign: TextAlign.center,
+                        child: textColor == Colors.transparent
+                            ? EzAvatar(
+                                config,
+                                fill: config.surfaceFill,
+                                foregroundColor: config.onSurface,
+                                radius: iconRadius + config.padding,
+                                child: EzIcon(config, Icons.visibility_off),
+                              )
+                            : EzAvatar(
+                                config,
+                                fill: EzSwitchColor(color: textColor),
+                                radius: iconRadius + config.padding,
+                              ),
                       ),
+                      label: config.ezL10n.csOnSurface,
+                      textAlign: TextAlign.center,
                     ),
 
                     // Icon
-                    ezWrap(
+                    EzElevatedIconButton(
                       config,
-                      child: EzElevatedIconButton(
-                        config,
-                        onPressed: () async {
-                          final String? picked = await ezColorPicker(
-                            config,
-                            context: pContext,
-                            picking: iconFill.toString(),
-                          );
+                      onPressed: () async {
+                        final String? picked = await ezColorPicker(
+                          config,
+                          context: pContext,
+                          picking: iconFill.toString(),
+                        );
 
-                          if (picked != null) setModal(() => iconFill = ezCOG(picked) ?? iconFill);
-                        },
-                        onLongPress: () => setModal(() => iconFill = config.primaryFill),
-                        icon: Container(
-                          decoration: config.boxDeco(
-                            border: config.boxBorder(),
-                            shape: BoxShape.circle,
-                          ),
-                          child: (iconFill.asColor == Colors.transparent)
-                              ? EzAvatar(
-                                  config,
-                                  fill: config.surfaceFill,
-                                  foregroundColor: config.onSurface,
-                                  radius: iconRadius + config.padding,
-                                  child: EzIcon(config, Icons.visibility_off),
-                                )
-                              : EzAvatar(
-                                  config,
-                                  fill: iconFill,
-                                  radius: iconRadius + config.padding,
-                                ),
+                        if (picked != null) setModal(() => iconFill = ezCOG(picked) ?? iconFill);
+                      },
+                      onLongPress: () => setModal(() => iconFill = config.primaryFill),
+                      icon: Container(
+                        decoration: config.boxDeco(
+                          border: config.boxBorder(),
+                          shape: BoxShape.circle,
                         ),
-                        label: config.ezL10n.csPrimary,
-                        textAlign: TextAlign.center,
+                        child: (iconFill.asColor == Colors.transparent)
+                            ? EzAvatar(
+                                config,
+                                fill: config.surfaceFill,
+                                foregroundColor: config.onSurface,
+                                radius: iconRadius + config.padding,
+                                child: EzIcon(config, Icons.visibility_off),
+                              )
+                            : EzAvatar(
+                                config,
+                                fill: iconFill,
+                                radius: iconRadius + config.padding,
+                              ),
                       ),
+                      label: config.ezL10n.csPrimary,
+                      textAlign: TextAlign.center,
                     ),
 
                     // Background
-                    ezWrap(
+                    EzElevatedIconButton(
                       config,
-                      child: EzElevatedIconButton(
-                        config,
-                        onPressed: () async {
-                          final String? picked = await ezColorPicker(
-                            config,
-                            context: pContext,
-                            picking: backgroundFill.toString(),
-                          );
+                      onPressed: () async {
+                        final String? picked = await ezColorPicker(
+                          config,
+                          context: pContext,
+                          picking: backgroundFill.toString(),
+                        );
 
-                          if (picked != null) {
-                            setModal(() => backgroundFill = ezCOG(picked) ?? backgroundFill);
-                          }
-                        },
-                        onLongPress: () => setModal(() => backgroundFill = config.surfaceFill),
-                        icon: Container(
-                          decoration: config.boxDeco(
-                            border: config.boxBorder(),
-                            shape: BoxShape.circle,
-                          ),
-                          child: backgroundFill.asColor == Colors.transparent
-                              ? EzAvatar(
-                                  config,
-                                  fill: config.surfaceFill,
-                                  foregroundColor: config.onSurface,
-                                  radius: iconRadius + config.padding,
-                                  child: EzIcon(config, Icons.visibility_off),
-                                )
-                              : EzAvatar(
-                                  config,
-                                  fill: backgroundFill,
-                                  radius: iconRadius + config.padding,
-                                ),
+                        if (picked != null) {
+                          setModal(() => backgroundFill = ezCOG(picked) ?? backgroundFill);
+                        }
+                      },
+                      onLongPress: () => setModal(() => backgroundFill = config.surfaceFill),
+                      icon: Container(
+                        decoration: config.boxDeco(
+                          border: config.boxBorder(),
+                          shape: BoxShape.circle,
                         ),
-                        label: config.ezL10n.csSurface,
-                        textAlign: TextAlign.center,
+                        child: backgroundFill.asColor == Colors.transparent
+                            ? EzAvatar(
+                                config,
+                                fill: config.surfaceFill,
+                                foregroundColor: config.onSurface,
+                                radius: iconRadius + config.padding,
+                                child: EzIcon(config, Icons.visibility_off),
+                              )
+                            : EzAvatar(
+                                config,
+                                fill: backgroundFill,
+                                radius: iconRadius + config.padding,
+                              ),
                       ),
+                      label: config.ezL10n.csSurface,
+                      textAlign: TextAlign.center,
                     ),
 
                     // Outline
-                    ezWrap(
+                    EzElevatedIconButton(
                       config,
-                      child: EzElevatedIconButton(
-                        config,
-                        onPressed: () async {
-                          final String? picked = await ezColorPicker(
-                            config,
-                            context: pContext,
-                            picking: outlineFill.toString(),
-                          );
+                      onPressed: () async {
+                        final String? picked = await ezColorPicker(
+                          config,
+                          context: pContext,
+                          picking: outlineFill.toString(),
+                        );
 
-                          if (picked != null) {
-                            setModal(() => outlineFill = ezCOG(picked) ?? outlineFill);
-                          }
-                        },
-                        onLongPress: () =>
-                            setModal(() => outlineFill = config.primaryContainerFill),
-                        icon: Container(
-                          decoration: config.boxDeco(
-                            border: config.boxBorder(),
-                            shape: BoxShape.circle,
-                          ),
-                          child: outlineFill.asColor == Colors.transparent
-                              ? EzAvatar(
-                                  config,
-                                  fill: config.surfaceFill,
-                                  foregroundColor: config.onSurface,
-                                  radius: iconRadius + config.padding,
-                                  child: EzIcon(config, Icons.visibility_off),
-                                )
-                              : EzAvatar(
-                                  config,
-                                  fill: outlineFill,
-                                  radius: iconRadius + config.padding,
-                                ),
+                        if (picked != null) {
+                          setModal(() => outlineFill = ezCOG(picked) ?? outlineFill);
+                        }
+                      },
+                      onLongPress: () => setModal(() => outlineFill = config.primaryContainerFill),
+                      icon: Container(
+                        decoration: config.boxDeco(
+                          border: config.boxBorder(),
+                          shape: BoxShape.circle,
                         ),
-                        label: config.ezL10n.csPrimaryContainer,
-                        textAlign: TextAlign.center,
+                        child: outlineFill.asColor == Colors.transparent
+                            ? EzAvatar(
+                                config,
+                                fill: config.surfaceFill,
+                                foregroundColor: config.onSurface,
+                                radius: iconRadius + config.padding,
+                                child: EzIcon(config, Icons.visibility_off),
+                              )
+                            : EzAvatar(
+                                config,
+                                fill: outlineFill,
+                                radius: iconRadius + config.padding,
+                              ),
                       ),
+                      label: config.ezL10n.csPrimaryContainer,
+                      textAlign: TextAlign.center,
                     ),
                   ]),
                 ],

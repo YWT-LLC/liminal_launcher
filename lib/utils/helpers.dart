@@ -88,6 +88,7 @@ Future<IconData?> chooseIcon(EzProvider config, BuildContext context) {
                 config,
                 child: grid
                     ? EzWrap(
+                        config,
                         children: (outlined
                                 ? outlinedIconChoices(config)
                                 : solidIconChoices(config))
@@ -97,14 +98,11 @@ Future<IconData?> chooseIcon(EzProvider config, BuildContext context) {
                                 : entry.key
                                     .toLowerCase()
                                     .contains(searchControl.text.toLowerCase()))
-                            .map((MapEntry<String, IconData> entry) => ezWrap(
+                            .map((MapEntry<String, IconData> entry) => EzIconButton(
                                   config,
-                                  child: EzIconButton(
-                                    config,
-                                    icon: EzIcon(config, entry.value),
-                                    tooltip: entry.key,
-                                    onPressed: () => Navigator.of(mCon).pop(entry.value),
-                                  ),
+                                  icon: EzIcon(config, entry.value),
+                                  tooltip: entry.key,
+                                  onPressed: () => Navigator.of(mCon).pop(entry.value),
                                 ))
                             .toList(),
                       )

@@ -96,215 +96,207 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
         config,
         children: <Widget>[
           EzWrap(
+            config,
             children: <Widget>[
               // Apps
-              ezWrap(
+              EzElevatedIconButton(
                 config,
-                child: EzElevatedIconButton(
-                  config,
-                  onPressed: () => context.goNamed(
-                    appListScreenName,
-                    extra: ListConfig(
-                      listContent: <ListContent>{ListContent.hidden, ListContent.banished},
-                      include: false,
-                      onSelected: (AppInfo app) => appInfo.addApp(
+                onPressed: () => context.goNamed(
+                  appListScreenName,
+                  extra: ListConfig(
+                    listContent: <ListContent>{ListContent.hidden, ListContent.banished},
+                    include: false,
+                    onSelected: (AppInfo app) => appInfo.addApp(
+                      config,
+                      package: app.package,
+                      name: app.label,
+                      lane: lane,
+                      editNew: () => editApp(
                         config,
-                        package: app.package,
-                        name: app.label,
-                        lane: lane,
-                        editNew: () => editApp(
-                          config,
-                          appInfo: appInfo,
-                          pContext: context,
-                          initConfig: AppConfig(
-                            tp: nullTPS,
-                            app: app,
-                            name: app.label,
-                            icon: null,
-                            iconSize: null,
-                            buttonType: null,
-                            labelType: null,
-                            labelStyle: null,
-                            textColor: null,
-                            iconFill: null,
-                            backgroundFill: null,
-                            outlineFill: null,
-                          ),
-                          lane: lane,
-                          index: appInfo.homeLane(config, lane).length - 1,
+                        appInfo: appInfo,
+                        pContext: context,
+                        initConfig: AppConfig(
+                          tp: nullTPS,
+                          app: app,
+                          name: app.label,
+                          icon: null,
+                          iconSize: null,
+                          buttonType: null,
+                          labelType: null,
+                          labelStyle: null,
+                          textColor: null,
+                          iconFill: null,
+                          backgroundFill: null,
+                          outlineFill: null,
                         ),
-                      ),
-                      title: EzTextIconButton(
-                        config,
-                        onPressed: doNothing,
-                        label: l10n(config).hsHome,
-                        icon: EzIcon(config, Icons.add, fill: config.onSurfaceFiller),
-                        textStyle: config.labelStyle,
+                        lane: lane,
+                        index: appInfo.homeLane(config, lane).length - 1,
                       ),
                     ),
+                    title: EzTextIconButton(
+                      config,
+                      onPressed: doNothing,
+                      label: l10n(config).hsHome,
+                      icon: EzIcon(config, Icons.add, fill: config.onSurfaceFiller),
+                      textStyle: config.labelStyle,
+                    ),
                   ),
-                  label: l10n(config).hsApp,
-                  icon: EzIcon(config, Icons.apps),
                 ),
+                label: l10n(config).hsApp,
+                icon: EzIcon(config, Icons.apps),
               ),
 
               // Folder
-              ezWrap(
+
+              EzElevatedIconButton(
                 config,
-                child: EzElevatedIconButton(
+                onPressed: () => appInfo.addFolder(
                   config,
-                  onPressed: () => appInfo.addFolder(
+                  lane: lane,
+                  editNew: () => editFolder(
                     config,
-                    lane: lane,
-                    editNew: () => editFolder(
-                      config,
-                      appInfo: appInfo,
-                      pContext: context,
-                      initConfig: FolderConfig(
-                        tp: nullTPS,
-                        appList: <String>[],
-                        name: l10n(config).hsFolder,
-                        icon: Icons.folder_outlined,
-                        iconSize: null,
-                        buttonType: null,
-                        labelType: null,
-                        labelStyle: null,
-                        textColor: null,
-                        iconFill: null,
-                        backgroundFill: null,
-                        outlineFill: null,
-                      ),
-                      lane: lane,
-                      index: appInfo.homeLane(config, lane).length - 1,
-                      appearance: false,
+                    appInfo: appInfo,
+                    pContext: context,
+                    initConfig: FolderConfig(
+                      tp: nullTPS,
+                      appList: <String>[],
+                      name: l10n(config).hsFolder,
+                      icon: Icons.folder_outlined,
+                      iconSize: null,
+                      buttonType: null,
+                      labelType: null,
+                      labelStyle: null,
+                      textColor: null,
+                      iconFill: null,
+                      backgroundFill: null,
+                      outlineFill: null,
                     ),
+                    lane: lane,
+                    index: appInfo.homeLane(config, lane).length - 1,
+                    appearance: false,
                   ),
-                  label: l10n(config).hsFolder,
-                  icon: EzIcon(config, Icons.folder_outlined),
                 ),
+                label: l10n(config).hsFolder,
+                icon: EzIcon(config, Icons.folder_outlined),
               ),
 
               // Widgets
-              ezWrap(
+
+              EzElevatedIconButton(
                 config,
-                child: EzElevatedIconButton(
+                onPressed: () => ezModal(
                   config,
-                  onPressed: () => ezModal(
-                    config,
-                    context: context,
-                    builder: (_) {
-                      WWGGSize size = WWGGSize.tile;
+                  context: context,
+                  builder: (_) {
+                    WWGGSize size = WWGGSize.tile;
 
-                      return StatefulBuilder(
-                        builder: (BuildContext wmCon, StateSetter setModal) => ezModalScroll(
-                          config,
-                          children: <Widget>[
-                            // Clock
-                            AddClock(
+                    return StatefulBuilder(
+                      builder: (BuildContext wmCon, StateSetter setModal) => ezModalScroll(
+                        config,
+                        children: <Widget>[
+                          // Clock
+                          AddClock(
+                            config,
+                            appInfo: appInfo,
+                            pContext: context,
+                            lane: lane,
+                            hAlign: hAlign,
+                            vAlign: vAlign,
+                          ),
+
+                          // Divider (con size selector)
+                          EzTitledDivider(
+                            config,
+                            title: EzFlipFlop(
                               config,
-                              appInfo: appInfo,
-                              pContext: context,
-                              lane: lane,
-                              hAlign: hAlign,
-                              vAlign: vAlign,
+                              onLabel: l10n(config).gTile,
+                              offLabel: l10n(config).gButton,
+                              init: true,
+                              onChanged: (bool tile) =>
+                                  setModal(() => size = tile ? WWGGSize.tile : WWGGSize.button),
                             ),
+                            height: config.spacing * 2,
+                          ),
+                          config.spacer,
 
-                            // Divider (con size selector)
-                            EzTitledDivider(
-                              config,
-                              title: EzFlipFlop(
-                                config,
-                                onLabel: l10n(config).gTile,
-                                offLabel: l10n(config).gButton,
-                                init: true,
-                                onChanged: (bool tile) =>
-                                    setModal(() => size = tile ? WWGGSize.tile : WWGGSize.button),
-                              ),
-                              height: config.spacing * 2,
-                            ),
-                            config.spacer,
+                          // Event
+                          AddEvent(
+                            config,
+                            appInfo: appInfo,
+                            pContext: context,
+                            lane: lane,
+                            size: size,
+                          ),
+                          config.spacer,
 
-                            // Event
-                            AddEvent(
-                              config,
-                              appInfo: appInfo,
-                              pContext: context,
-                              lane: lane,
-                              size: size,
-                            ),
-                            config.spacer,
+                          // Search
+                          AddSearch(
+                            config,
+                            appInfo: appInfo,
+                            pContext: context,
+                            lane: lane,
+                            size: size,
+                          ),
+                          config.spacer,
 
-                            // Search
-                            AddSearch(
-                              config,
-                              appInfo: appInfo,
-                              pContext: context,
-                              lane: lane,
-                              size: size,
-                            ),
-                            config.spacer,
+                          // Timer
+                          AddTimer(
+                            config,
+                            appInfo: appInfo,
+                            pContext: context,
+                            lane: lane,
+                            size: size,
+                          ),
+                          config.spacer,
 
-                            // Timer
-                            AddTimer(
-                              config,
-                              appInfo: appInfo,
-                              pContext: context,
-                              lane: lane,
-                              size: size,
-                            ),
-                            config.spacer,
+                          // Toggle media
+                          AddToggleMedia(
+                            config,
+                            appInfo: appInfo,
+                            pContext: context,
+                            lane: lane,
+                            size: size,
+                          ),
+                          config.spacer,
 
-                            // Toggle media
-                            AddToggleMedia(
-                              config,
-                              appInfo: appInfo,
-                              pContext: context,
-                              lane: lane,
-                              size: size,
-                            ),
-                            config.spacer,
-
-                            // Theme mode
-                            AddThemeMode(config, appInfo: appInfo, lane: lane, size: size),
-                            config.separator,
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                  label: l10n(config).hsWidget,
-                  icon: EzIcon(config, Icons.widgets),
+                          // Theme mode
+                          AddThemeMode(config, appInfo: appInfo, lane: lane, size: size),
+                          config.separator,
+                        ],
+                      ),
+                    );
+                  },
                 ),
+                label: l10n(config).hsWidget,
+                icon: EzIcon(config, Icons.widgets),
               ),
 
               // Spacer
-              ezWrap(
+
+              EzElevatedIconButton(
                 config,
-                child: EzElevatedIconButton(
-                  config,
-                  onPressed: () async {
-                    if (mCon.mounted) Navigator.of(mCon).pop();
+                onPressed: () async {
+                  if (mCon.mounted) Navigator.of(mCon).pop();
 
-                    final int index = await appInfo.addSpacer(config, lane: lane);
-                    setState(() => editing = false);
+                  final int index = await appInfo.addSpacer(config, lane: lane);
+                  setState(() => editing = false);
 
-                    if (mounted) {
-                      setState(() => marked.value = LimPos(
-                            lane: lane,
-                            index: index,
-                            hAlign: hAlign,
-                            vAlign: vAlign,
-                          ));
-                      await editSpacing(config, appInfo: appInfo, context: context);
-                    }
-                  },
-                  label: l10n(config).hsSpacer,
-                  icon: EzIcon(config, Icons.space_bar),
-                ),
+                  if (mounted) {
+                    setState(() => marked.value = LimPos(
+                          lane: lane,
+                          index: index,
+                          hAlign: hAlign,
+                          vAlign: vAlign,
+                        ));
+                    await editSpacing(config, appInfo: appInfo, context: context);
+                  }
+                },
+                label: l10n(config).hsSpacer,
+                icon: EzIcon(config, Icons.space_bar),
               ),
 
               // Lane
-              ezWrap(config, child: AddLane(config, appInfo: appInfo)),
+              AddLane(config, appInfo: appInfo),
             ],
           ),
           config.halfSpacer,

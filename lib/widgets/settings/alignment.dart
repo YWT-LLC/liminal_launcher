@@ -82,51 +82,45 @@ class _AlignmentSelectorsState extends State<AlignmentSelectors> {
           widget.config.spacer,
 
           // Controls
-          EzWrap(children: <Widget>[
-            ezWrap(
+          EzWrap(widget.config, children: <Widget>[
+            EzSegmentedButton<ListAlignment>(
               widget.config,
-              child: EzSegmentedButton<ListAlignment>(
-                widget.config,
-                segments: alignmentSegments,
-                selected: <ListAlignment>{h},
-                showSelectedIcon: false,
-                onSelectionChanged: (Set<ListAlignment>? choice) async {
-                  if (choice?.first == null) return;
-                  final ListAlignment selected = choice!.first;
+              segments: alignmentSegments,
+              selected: <ListAlignment>{h},
+              showSelectedIcon: false,
+              onSelectionChanged: (Set<ListAlignment>? choice) async {
+                if (choice?.first == null) return;
+                final ListAlignment selected = choice!.first;
 
-                  if (EzManager.updateBoth || widget.config.isDark) {
-                    await EzManager.setString(darkHorizontalAlignKey, selected.value);
-                  }
-                  if (EzManager.updateBoth || !widget.config.isDark) {
-                    await EzManager.setString(lightHorizontalAlignKey, selected.value);
-                  }
+                if (EzManager.updateBoth || widget.config.isDark) {
+                  await EzManager.setString(darkHorizontalAlignKey, selected.value);
+                }
+                if (EzManager.updateBoth || !widget.config.isDark) {
+                  await EzManager.setString(lightHorizontalAlignKey, selected.value);
+                }
 
-                  setState(() => h = selected);
-                },
-              ),
+                setState(() => h = selected);
+              },
             ),
-            ezWrap(
+            EzSegmentedButton<ListAlignment>(
               widget.config,
-              child: EzSegmentedButton<ListAlignment>(
-                widget.config,
-                segments: alignmentSegments,
-                direction: Axis.vertical,
-                selected: <ListAlignment>{v},
-                showSelectedIcon: false,
-                onSelectionChanged: (Set<ListAlignment>? choice) async {
-                  if (choice?.first == null) return;
-                  final ListAlignment selected = choice!.first;
+              segments: alignmentSegments,
+              direction: Axis.vertical,
+              selected: <ListAlignment>{v},
+              showSelectedIcon: false,
+              onSelectionChanged: (Set<ListAlignment>? choice) async {
+                if (choice?.first == null) return;
+                final ListAlignment selected = choice!.first;
 
-                  if (EzManager.updateBoth || widget.config.isDark) {
-                    await EzManager.setString(darkVerticalAlignKey, selected.value);
-                  }
-                  if (EzManager.updateBoth || !widget.config.isDark) {
-                    await EzManager.setString(lightVerticalAlignKey, selected.value);
-                  }
+                if (EzManager.updateBoth || widget.config.isDark) {
+                  await EzManager.setString(darkVerticalAlignKey, selected.value);
+                }
+                if (EzManager.updateBoth || !widget.config.isDark) {
+                  await EzManager.setString(lightVerticalAlignKey, selected.value);
+                }
 
-                  setState(() => v = selected);
-                },
-              ),
+                setState(() => v = selected);
+              },
             ),
           ]),
         ],

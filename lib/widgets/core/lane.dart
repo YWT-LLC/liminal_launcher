@@ -383,33 +383,28 @@ Future<void> _editLane(
 
             // Controls
             EzWrap(
+              config,
               children: <Widget>[
-                ezWrap(
+                EzSegmentedButton<ListAlignment>(
                   config,
-                  child: EzSegmentedButton<ListAlignment>(
-                    config,
-                    segments: alignmentSegments,
-                    selected: <ListAlignment>{hA},
-                    showSelectedIcon: false,
-                    onSelectionChanged: (Set<ListAlignment>? choice) {
-                      if (choice?.first == null) return;
-                      setModal(() => hA = choice!.first);
-                    },
-                  ),
+                  segments: alignmentSegments,
+                  selected: <ListAlignment>{hA},
+                  showSelectedIcon: false,
+                  onSelectionChanged: (Set<ListAlignment>? choice) {
+                    if (choice?.first == null) return;
+                    setModal(() => hA = choice!.first);
+                  },
                 ),
-                ezWrap(
+                EzSegmentedButton<ListAlignment>(
                   config,
-                  child: EzSegmentedButton<ListAlignment>(
-                    config,
-                    segments: alignmentSegments,
-                    direction: Axis.vertical,
-                    selected: <ListAlignment>{vA},
-                    showSelectedIcon: false,
-                    onSelectionChanged: (Set<ListAlignment>? choice) {
-                      if (choice?.first == null) return;
-                      setModal(() => vA = choice!.first);
-                    },
-                  ),
+                  segments: alignmentSegments,
+                  direction: Axis.vertical,
+                  selected: <ListAlignment>{vA},
+                  showSelectedIcon: false,
+                  onSelectionChanged: (Set<ListAlignment>? choice) {
+                    if (choice?.first == null) return;
+                    setModal(() => vA = choice!.first);
+                  },
                 ),
               ],
             ),
