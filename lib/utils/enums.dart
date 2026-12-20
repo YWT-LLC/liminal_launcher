@@ -80,6 +80,35 @@ extension BTConfig on ButtonType {
       };
 }
 
+// Clock Type //
+
+enum ClockType { analog, digital, none }
+
+const String esAnalog = 'analog';
+const String esDigital = 'digital';
+
+extension CTConfig on ClockType {
+  String get value => switch (this) {
+        ClockType.analog => esAnalog,
+        ClockType.digital => esDigital,
+        ClockType.none => esNone,
+      };
+
+  String name(EzProvider config) => switch (this) {
+        ClockType.analog => l10n(config).clkAnalog,
+        ClockType.digital => l10n(config).clkDigital,
+        ClockType.none => config.ezL10n.dsNone,
+      };
+
+  /// Defaults to [ClockType.digital]
+  /// 'false' is legacy; entries used to store a show time [bool]
+  static ClockType safeLookup(String? value) => switch (value) {
+        esAnalog => ClockType.analog,
+        esNone || 'false' => ClockType.none,
+        _ => ClockType.digital,
+      };
+}
+
 // Date Type //
 
 enum DateType { none, compact, short, medium, long }
