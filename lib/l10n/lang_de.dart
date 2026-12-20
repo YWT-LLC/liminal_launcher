@@ -38,6 +38,9 @@ class LangDe extends Lang {
   }
 
   @override
+  String get clkAnalog => 'Analog';
+
+  @override
   String get clkBackground => 'Hintergrund';
 
   @override
@@ -62,6 +65,9 @@ class LangDe extends Lang {
   String get clkDateType => 'Datumstyp';
 
   @override
+  String get clkDigital => 'Digital';
+
+  @override
   String get clkLong => 'Lang';
 
   @override
@@ -71,19 +77,19 @@ class LangDe extends Lang {
   String get clkShort => 'Kurz';
 
   @override
+  String get clkTextColor => 'Textfarbe';
+
+  @override
+  String get clkTextStyle => 'Textstil';
+
+  @override
   String get clkTime => 'Zeit';
 
   @override
-  String get clkTimeBool => 'Zeit anzeigen';
-
-  @override
-  String get clkTimeColor => 'Zeitfarbe';
-
-  @override
-  String get clkTimeStyle => 'Zeitstil';
-
-  @override
   String get clkTitle => 'Uhr';
+
+  @override
+  String get clkType => 'Uhrtyp';
 
   @override
   String get dbsApp => 'Liminal-App';

@@ -38,6 +38,9 @@ class LangFr extends Lang {
   }
 
   @override
+  String get clkAnalog => 'Analogique';
+
+  @override
   String get clkBackground => 'Arrière-plan';
 
   @override
@@ -62,6 +65,9 @@ class LangFr extends Lang {
   String get clkDateType => 'Format de la date';
 
   @override
+  String get clkDigital => 'Numérique';
+
+  @override
   String get clkLong => 'Long';
 
   @override
@@ -71,19 +77,19 @@ class LangFr extends Lang {
   String get clkShort => 'Court';
 
   @override
+  String get clkTextColor => 'Couleur du texte';
+
+  @override
+  String get clkTextStyle => 'Style du texte';
+
+  @override
   String get clkTime => 'Heure';
 
   @override
-  String get clkTimeBool => 'Afficher l\'heure';
-
-  @override
-  String get clkTimeColor => 'Couleur de l\'heure';
-
-  @override
-  String get clkTimeStyle => 'Style de l\'heure';
-
-  @override
   String get clkTitle => 'Horloge';
+
+  @override
+  String get clkType => 'Type d\'horloge';
 
   @override
   String get dbsApp => 'Application Liminal';

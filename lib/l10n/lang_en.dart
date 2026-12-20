@@ -38,6 +38,9 @@ class LangEn extends Lang {
   }
 
   @override
+  String get clkAnalog => 'Analog';
+
+  @override
   String get clkBackground => 'Background';
 
   @override
@@ -62,6 +65,9 @@ class LangEn extends Lang {
   String get clkDateType => 'Date type';
 
   @override
+  String get clkDigital => 'Digital';
+
+  @override
   String get clkLong => 'Long';
 
   @override
@@ -71,19 +77,19 @@ class LangEn extends Lang {
   String get clkShort => 'Short';
 
   @override
+  String get clkTextColor => 'Text color';
+
+  @override
+  String get clkTextStyle => 'Text style';
+
+  @override
   String get clkTime => 'Time';
 
   @override
-  String get clkTimeBool => 'Show time';
-
-  @override
-  String get clkTimeColor => 'Time color';
-
-  @override
-  String get clkTimeStyle => 'Time style';
-
-  @override
   String get clkTitle => 'Clock';
+
+  @override
+  String get clkType => 'Clock type';
 
   @override
   String get dbsApp => 'Liminal App';
@@ -1013,6 +1019,9 @@ class LangEnUs extends LangEn {
   }
 
   @override
+  String get clkAnalog => 'Analog';
+
+  @override
   String get clkBackground => 'Background';
 
   @override
@@ -1037,6 +1046,9 @@ class LangEnUs extends LangEn {
   String get clkDateType => 'Date type';
 
   @override
+  String get clkDigital => 'Digital';
+
+  @override
   String get clkLong => 'Long';
 
   @override
@@ -1046,19 +1058,19 @@ class LangEnUs extends LangEn {
   String get clkShort => 'Short';
 
   @override
+  String get clkTextColor => 'Text color';
+
+  @override
+  String get clkTextStyle => 'Text style';
+
+  @override
   String get clkTime => 'Time';
 
   @override
-  String get clkTimeBool => 'Show time';
-
-  @override
-  String get clkTimeColor => 'Time color';
-
-  @override
-  String get clkTimeStyle => 'Time style';
-
-  @override
   String get clkTitle => 'Clock';
+
+  @override
+  String get clkType => 'Clock type';
 
   @override
   String get dbsApp => 'Liminal App';

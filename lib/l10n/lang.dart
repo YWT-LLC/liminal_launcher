@@ -152,6 +152,12 @@ abstract class Lang {
   /// **'Sort: {type}'**
   String aplSort(Object type);
 
+  /// No description provided for @clkAnalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Analog'**
+  String get clkAnalog;
+
   /// No description provided for @clkBackground.
   ///
   /// In en, this message translates to:
@@ -200,6 +206,12 @@ abstract class Lang {
   /// **'Date type'**
   String get clkDateType;
 
+  /// No description provided for @clkDigital.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital'**
+  String get clkDigital;
+
   /// No description provided for @clkLong.
   ///
   /// In en, this message translates to:
@@ -218,35 +230,35 @@ abstract class Lang {
   /// **'Short'**
   String get clkShort;
 
+  /// No description provided for @clkTextColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Text color'**
+  String get clkTextColor;
+
+  /// No description provided for @clkTextStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Text style'**
+  String get clkTextStyle;
+
   /// No description provided for @clkTime.
   ///
   /// In en, this message translates to:
   /// **'Time'**
   String get clkTime;
 
-  /// No description provided for @clkTimeBool.
-  ///
-  /// In en, this message translates to:
-  /// **'Show time'**
-  String get clkTimeBool;
-
-  /// No description provided for @clkTimeColor.
-  ///
-  /// In en, this message translates to:
-  /// **'Time color'**
-  String get clkTimeColor;
-
-  /// No description provided for @clkTimeStyle.
-  ///
-  /// In en, this message translates to:
-  /// **'Time style'**
-  String get clkTimeStyle;
-
   /// No description provided for @clkTitle.
   ///
   /// In en, this message translates to:
   /// **'Clock'**
   String get clkTitle;
+
+  /// No description provided for @clkType.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock type'**
+  String get clkType;
 
   /// No description provided for @dbsApp.
   ///
