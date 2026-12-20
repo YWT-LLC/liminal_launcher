@@ -244,6 +244,16 @@ class _HomeScreenState extends State<HomeScreen> with AfterLayoutMixin<HomeScree
                             config,
                             appInfo: appInfo,
                             pContext: context,
+                            numConstraints: BoxConstraints.tightFor(
+                              height: appIconSize(config),
+                              width: ezTextSize(
+                                    config,
+                                    text: '000',
+                                    style: config.bodyStyle,
+                                    textScaler: MediaQuery.textScalerOf(context),
+                                  ).width +
+                                  (2 * config.padding),
+                            ),
                             lane: lane,
                             size: size,
                           ),

@@ -487,6 +487,7 @@ class AddTimer extends StatelessWidget {
   final EzProvider config;
   final AppInfoProvider appInfo;
   final BuildContext pContext;
+  final BoxConstraints numConstraints;
   final int lane;
   final WWGGSize size;
 
@@ -495,6 +496,7 @@ class AddTimer extends StatelessWidget {
     super.key,
     required this.appInfo,
     required this.pContext,
+    required this.numConstraints,
     required this.lane,
     required this.size,
   });
@@ -510,16 +512,7 @@ class AddTimer extends StatelessWidget {
           initConfig: _TimerConfig(
             tp: nullTPS,
             size: size,
-            constraints: BoxConstraints.tightFor(
-              height: appIconSize(config),
-              width: ezTextSize(
-                    config,
-                    text: '000',
-                    style: config.bodyStyle,
-                    textScaler: MediaQuery.textScalerOf(pContext),
-                  ).width +
-                  (2 * config.padding),
-            ),
+            constraints: numConstraints,
             auto: _noTime,
             quick: _defaultQuick,
           ),
@@ -533,16 +526,8 @@ class AddTimer extends StatelessWidget {
   Widget build(BuildContext context) {
     late final Widget fauxTimerField = ExcludeSemantics(
       child: EzTextField(
-        constraints: BoxConstraints(
-          maxHeight: appIconSize(config),
-          maxWidth: ezTextSize(
-                config,
-                text: '00',
-                style: config.bodyStyle,
-                textScaler: MediaQuery.textScalerOf(context),
-              ).width +
-              config.padding,
-        ),
+        constraints: numConstraints,
+        initialValue: '00',
         hintText: '00',
         onTap: onTap,
         readOnly: true,
